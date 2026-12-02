@@ -61,17 +61,19 @@
   border-radius: calc(var(--shape-card) - var(--space-component-px-2xs));
   object-fit: cover;
 }
+/* Tags at the bottom left of the photo (#221; Figma: Deal, node 976:11089; earlier — top right, #129). */
 .card__tags {
   position: absolute;
-  top: 0;
   right: 0;
+  bottom: 0;
   left: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: var(--space-component-gap-sm);
   margin: 0;
-  padding: var(--space-component-py-sm) var(--space-component-px-sm); /* 12 from the media edge (Figma: 8; #129) */
+  /* space.component.py.sm / px.sm from the photo edge, as in Figma (#221): the photo is space.component.px.2xs inside the media. */
+  padding: calc(var(--space-component-py-sm) + var(--space-component-px-2xs)) calc(var(--space-component-px-sm) + var(--space-component-px-2xs));
   list-style: none;
 }
 
