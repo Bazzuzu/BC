@@ -1,0 +1,204 @@
+/* How we work section — a heading and the four steps between photos (Figma: BCDS – Token Studio, Sections Old,
+   Type=How we work, node 272:14105; #146). Made of collection parts: the heading group lg (#132) and the icon cards
+   (#146); the photos are decoration. Desktop: four columns, two rows, the steps in a zigzag — the markup keeps them in
+   order (1–4) in one <ol>, the grid areas place them; tablet and mobile — after the design (BACKLOG.md).
+   Markup: <section class="section how-we-work" aria-labelledby="title">
+             <div class="how-we-work__inner">
+               <hgroup class="heading-group heading-group--lg"> heading, text </hgroup>
+               <ol class="how-we-work__grid">
+                 <li class="icon-card [icon-card--subtle]"> … </li> × 4, in order
+                 <li class="how-we-work__photo" aria-hidden="true"><img src="…" alt=""></li> × 4
+               </ol>
+             </div>
+           </section>
+   The background — .section (#155). Semantic tokens only (#82). */
+
+.how-we-work {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-section-py-md) var(--space-section-px-md);
+}
+.how-we-work__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}
+
+/* Steps in order in the markup; on screen 1 and 3 in the first row, 2 and 4 in the second, photos between. */
+.how-we-work__grid {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--size-container-width-240), 1fr) minmax(var(--size-container-width-240), 1fr)
+    minmax(var(--size-container-width-240), 1fr) minmax(var(--size-container-width-240), 1fr);
+  grid-template-areas:
+    "first photo-a third photo-b"
+    "photo-c second photo-d fourth";
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.how-we-work__grid > .icon-card { min-height: var(--size-container-height-240); } /* the row height (Figma: 240) */
+.how-we-work__grid > :nth-child(1) { grid-area: first; }
+.how-we-work__grid > :nth-child(2) { grid-area: second; }
+.how-we-work__grid > :nth-child(3) { grid-area: third; }
+.how-we-work__grid > :nth-child(4) { grid-area: fourth; }
+.how-we-work__grid > :nth-child(5) { grid-area: photo-a; }
+.how-we-work__grid > :nth-child(6) { grid-area: photo-b; }
+.how-we-work__grid > :nth-child(7) { grid-area: photo-c; }
+.how-we-work__grid > :nth-child(8) { grid-area: photo-d; }
+
+/* The photo fills its cell but does not set the row height: the cards do. */
+.how-we-work__photo { position: relative; }
+.how-we-work__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--shape-card);
+  object-fit: cover;
+}
+
+/* Steps on a timeline (.how-we-work--timeline, #197; Figma: BC Offline – Home page, Info section, node 9102:11601) —
+   another layout of the same section: the heading group lg and four steps in equal columns
+   (space.container.gap.lg apart, each from size.container.width.240). A step, parts space.component.gap.xl apart:
+   the photo (size.container.height.240, shape.image.sm, object-fit: cover), the marker — the number in a box
+   (typography.title.lg color.text.inverse.primary on color.bg.surface.inverse.default, space.component.px.xs around,
+   shape.icon-container.sm) and the line after it (size.border.default color.border.default, space.container.gap.md
+   from the box, to the end of the column) — and the heading group sm. The line runs on past the first and the last
+   step to the edges of the page (the section clips it), as in Figma.
+   Markup: <section class="section section--subtle how-we-work how-we-work--timeline" aria-labelledby="title">
+             <div class="how-we-work__inner">
+               <hgroup class="heading-group heading-group--lg"> h2, p </hgroup>
+               <ol class="how-we-work__steps">
+                 <li class="how-we-work__step"><img class="how-we-work__step-photo" src="…" alt="">
+                   <div class="how-we-work__marker" aria-hidden="true"><span class="how-we-work__number">1</span></div>
+                   <hgroup class="heading-group heading-group--sm"> h3, p </hgroup></li> × 4
+               </ol>
+             </div>
+           </section>
+   The number is the place in the <ol>: the box only shows it (aria-hidden). Tablet and mobile (#213) — below. */
+.how-we-work--timeline { overflow-x: clip; }
+.how-we-work__steps {
+  position: relative; /* the lines past the first and the last step are placed against the list */
+  display: grid;
+  min-width: min-content; /* a row wider than the screen widens the list too: the last line starts after the last step */
+  grid-template-columns:
+    minmax(var(--size-container-width-240), 1fr) minmax(var(--size-container-width-240), 1fr)
+    minmax(var(--size-container-width-240), 1fr) minmax(var(--size-container-width-240), 1fr);
+  gap: var(--space-container-gap-lg);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.how-we-work__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+  min-width: 0;
+}
+.how-we-work__step-photo {
+  display: block;
+  width: 100%;
+  height: var(--size-container-height-240);
+  border-radius: var(--shape-image-sm);
+  object-fit: cover;
+}
+.how-we-work__marker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-md);
+}
+.how-we-work__number {
+  display: flex;
+  justify-content: center;
+  min-width: calc(var(--size-icon-md) + var(--space-component-px-xs) + var(--space-component-px-xs));
+  padding: var(--space-component-py-xs) var(--space-component-px-xs);
+  border-radius: var(--shape-icon-container-sm);
+  background: var(--color-bg-surface-inverse-default);
+  color: var(--color-text-inverse-primary);
+  font-family: var(--typography-title-lg-font-family);
+  font-size: var(--typography-title-lg-font-size);
+  font-weight: var(--typography-title-lg-font-weight);
+  line-height: var(--typography-title-lg-line-height);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.how-we-work__marker::after {
+  content: "";
+  flex: auto;
+  border-top: var(--size-border-default) solid var(--color-border-default);
+}
+/* Past the first and the last step: absolute against the list, at the height of the marker (the static position in
+   the centered row); the section clips them at the edge of the page. */
+.how-we-work__step:first-child .how-we-work__marker::before,
+.how-we-work__step:last-child .how-we-work__marker::before {
+  content: "";
+  position: absolute;
+  border-top: var(--size-border-default) solid var(--color-border-default);
+}
+.how-we-work__step:first-child .how-we-work__marker::before { right: calc(100% + var(--space-container-gap-md)); left: -50%; }
+.how-we-work__step:last-child .how-we-work__marker::before { right: -50%; left: 100%; }
+/* On a phone and a tablet the section scrolls sideways (#176, #200), and a line past the edge would widen the scroll:
+   the lines go only to the edge of the section, space.section.px.md past the list (the screen is narrower than
+   size.content.max-width, so this is the edge of the page). */
+:is([data-breakpoint="mobile"], [data-breakpoint="tablet"]) .how-we-work__step:first-child .how-we-work__marker::before {
+  left: calc(var(--space-section-px-md) - var(--space-section-px-md) - var(--space-section-px-md));
+}
+:is([data-breakpoint="mobile"], [data-breakpoint="tablet"]) .how-we-work__step:last-child .how-we-work__marker::before {
+  right: calc(var(--space-section-px-md) - var(--space-section-px-md) - var(--space-section-px-md));
+}
+
+/* Tablet and mobile (#213; Figma: Sections — How we work, Info section — Duo, node 1999:5653; Info section — Tablet,
+   node 2031:38277; Info section — Mobile, node 2003:7460). 720–1199: the same row, tighter — four equal columns
+   space.container.gap.md apart (no minimum), the photos size.container.height.160. */
+:is([data-tablet="md"], [data-tablet="lg"]) .how-we-work__steps {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-container-gap-md);
+}
+:is([data-tablet="md"], [data-tablet="lg"]) .how-we-work__step-photo { height: var(--size-container-height-160); }
+
+/* Below 720: the steps one under another, space.container.gap.md apart. A step: on the left the marker — the number
+   and under it, space.container.gap.md lower, a line down to the end of the step; on the right,
+   space.component.gap.md away, the heading group (space.component.py.xs lower, to the middle of the number) and the
+   photo under it (space.component.gap.md): on tablet up to size.container.width.480 × size.container.height.240, on
+   mobile as wide as the column × size.container.height.160. No lines past the first and the last step. The markup
+   keeps its order (photo, marker, heading): the grid places them. */
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__steps {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-container-gap-md);
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__step {
+  display: grid;
+  grid-template-areas:
+    "marker heading"
+    "marker photo";
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-component-gap-md);
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__step .heading-group {
+  grid-area: heading;
+  padding-top: var(--space-component-py-xs);
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__step-photo { grid-area: photo; }
+[data-tablet="sm"] .how-we-work__step-photo { max-width: var(--size-container-width-480); }
+[data-breakpoint="mobile"] .how-we-work__step-photo { height: var(--size-container-height-160); }
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__marker {
+  grid-area: marker;
+  flex-direction: column;
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__marker::after {
+  border-top: 0;
+  border-left: var(--size-border-default) solid var(--color-border-default);
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__step .how-we-work__marker::before { content: none; }
+
+@media (forced-colors: active) {
+  .how-we-work__number { border: var(--size-border-default) solid CanvasText; }
+}

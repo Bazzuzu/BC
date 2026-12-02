@@ -1,0 +1,147 @@
+/* Price row — a fare in one line: airline logo, title and labels, the old price, the price and the View link (Figma:
+   Custom Landing Page, Price Row, node 162:10594; formats — node 1135:22683; #140). The logo, the labels, the old price
+   and the note over the price are optional: the markup decides, there are no modifiers (#80). The whole row is one link
+   (.price-row__link), as in the card (#130): its ::before covers the row, the icon-brand button inside is a
+   <span class="button"> drawn above that layer, so it gets its hover only under the pointer; the row has no hover of
+   its own. As wide as its container (Figma: 640).
+   Markup: <article class="price-row" aria-labelledby="title">
+             <span class="price-row__logo"><img src="…" alt="American Airlines"></span>
+             <div class="price-row__text">
+               <h3 class="price-row__title" id="title">New York – London</h3>
+               <p class="price-row__labels"><span>Business</span><span class="price-row__slash" aria-hidden="true">/</span>
+                 <span>One-way</span></p>
+             </div>
+             <s class="price-row__was">$4,321</s>
+             <p class="price-row__price"><span class="price-row__note">From</span>   or <span class="price-row__note"><s>$4,321</s></span>
+               <span class="price-row__amount">$1,234<span class="price-row__mark" aria-hidden="true">*</span></span></p>
+             <a class="price-row__link" href="…" aria-label="View New York – London">
+               <span class="button button--sm button--brand price-row__action">
+               <span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></span></a>
+           </article>
+   A list: <ul class="price-list" aria-label="…"><li> a row </li> …</ul> — the rows share the list's columns (subgrid):
+   the old prices and the prices take the width of the widest one in the list, so the lines and the prices stand in
+   one column. A row on its own takes its own widths. The heading level follows the page. Semantic tokens only (#82). */
+
+/* The columns: logo, text (the rest), old price, price, link. An empty column takes no room: the space between parts
+   is a margin of the part, not a gap of the grid. */
+.price-row, .price-list {
+  grid-template-columns: [row-start logo] auto [text] minmax(0, 1fr) [was] auto [price] auto [action] auto [row-end];
+}
+.price-row {
+  position: relative; /* the link's hit area covers the row */
+  display: grid;
+  align-items: center;
+}
+
+.price-row__logo {
+  grid-column: logo;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+  margin-right: var(--space-component-gap-xl);
+  border-radius: var(--shape-icon-container-sm);
+  background: var(--color-bg-surface-subtle);
+}
+.price-row__logo img { display: block; }
+
+.price-row__text { grid-column: text; min-width: 0; }
+.price-row__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-lg-font-family);
+  font-size: var(--typography-title-lg-font-size);
+  font-weight: var(--typography-title-lg-font-weight);
+  line-height: var(--typography-title-lg-line-height);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.price-row__labels {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-component-gap-sm);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.price-row__slash { color: var(--color-text-disabled); }
+
+/* The old price beside the price: to the right of its column. */
+.price-row__was {
+  grid-column: was;
+  justify-self: end;
+  margin-left: var(--space-component-gap-xl);
+  color: var(--color-text-tertiary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+  white-space: nowrap;
+}
+
+/* The price behind a line as tall as the price block (Figma: 32 in a 40 frame). */
+.price-row__price {
+  grid-column: price;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 0 var(--space-component-gap-xl);
+  padding-left: var(--space-component-px-lg);
+  border-left: var(--size-border-default) solid var(--color-border-subtle);
+  white-space: nowrap;
+}
+.price-row__note {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.price-row__amount {
+  display: flex;
+  align-items: flex-start;
+  color: var(--color-text-primary);
+  font-family: var(--typography-headline-sm-font-family);
+  font-size: var(--typography-headline-sm-font-size);
+  font-weight: var(--typography-headline-sm-font-weight);
+  line-height: var(--typography-headline-sm-line-height);
+  letter-spacing: var(--typography-headline-sm-letter-spacing);
+}
+.price-row__mark {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-label-lg-font-family);
+  font-size: var(--typography-label-lg-font-size);
+  font-weight: var(--typography-label-lg-font-weight);
+  line-height: var(--typography-label-lg-line-height);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+
+/* The link: its ::before covers the row; the button span comes later in the markup, so it paints above that layer. */
+.price-row__link { grid-column: action; display: flex; margin-left: var(--space-component-gap-xl); color: inherit; text-decoration: none; }
+.price-row__link::before { content: ""; position: absolute; inset: 0; }
+/* On hover the button turns its icon white, as in the card (#130). */
+.price-row__action:hover, .price-row__action.is-hover { --button-fg: var(--color-text-on-action); --button-icon: var(--color-icon-on-action); }
+
+/* The focus ring goes around the whole row: the link covers it. */
+.price-row__link:focus-visible { outline: none; }
+.price-row:has(.price-row__link:focus-visible), .price-row.is-focus {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+/* A list of rows (Figma: Deals Table, Data): lines between the rows (color.border.subtlest), the rows share the
+   columns. */
+.price-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.price-list > li {
+  display: grid;
+  grid-column: row-start / row-end;
+  grid-template-columns: subgrid;
+  padding: var(--space-component-py-sm) 0;
+}
+.price-list > li + li { border-top: var(--size-border-default) solid var(--color-border-subtlest); }
+.price-list .price-row { grid-column: row-start / row-end; grid-template-columns: subgrid; }

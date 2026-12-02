@@ -1,0 +1,39 @@
+/* FAQ section — a heading and questions with answers in two columns (Figma: BCDS – Token Studio, Sections Old, Type=FAQ,
+   node 262:10578; #149). Made of collection parts: the heading group lg (#132) and the accordion (#149). The questions
+   go down the first column, then down the second: the reading order is the order of the markup.
+   Markup: <section class="section faq" aria-labelledby="title">
+             <div class="faq__inner">
+               <hgroup class="heading-group heading-group--lg"> heading, text with a link </hgroup>
+               <div class="faq__columns"> <div class="faq__column"> .accordion × 4 </div> <div class="faq__column"> … </div> </div>
+             </div>
+           </section>
+   Mobile (#184; Figma: Consolidator page, mobile, node 135:9406) — one column: the first column, then the second, as
+   in the markup, with a divider between them too. Tablet — the desktop layout (BACKLOG.md). The background — .section
+   (#155). Semantic tokens only (#82). */
+
+.faq {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-section-py-md) var(--space-section-px-md);
+}
+.faq__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}
+.faq__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-container-gap-xl);
+}
+
+/* Mobile (#184): one column; the first question of the second column gets the divider of the list (accordion.css). */
+[data-breakpoint="mobile"] .faq__columns { grid-template-columns: 1fr; gap: 0; }
+[data-breakpoint="mobile"] .faq__column + .faq__column > .accordion:first-child {
+  margin-top: var(--space-component-gap-2xl);
+  padding-top: var(--space-container-gap-md);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}

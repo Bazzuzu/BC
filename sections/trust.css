@@ -1,0 +1,303 @@
+/* Trust section — the Trustpilot rating, reviews, a video with quotes and the accreditations (Figma: Custom Landing
+   Page, Trust Section, node 167:4556; #147). Made of collection parts: the heading group (#132), the rating and the
+   reviews (review.css), the carousel with the buttons beside it (#133; icon-secondary sm or icon-inverse sm), the
+   quote (quote.css), the icon card with a logo (#146) and a YouTube video.
+   Sizes are compositions, the spacing is the same: SM — the heading group md, the rating and the reviews (a secondary
+   section, less room); LG — the heading group lg, the rating, the reviews, the video with quotes (it can be left out)
+   and the accreditation cards, rows apart by a divider.
+   Theme — the background of the section (#155) — light: .section (color.bg.section.default) | .section--subtle |
+   .section--accent; dark: .section--inverse — its parts take their own --inverse.
+   Markup: <section class="section [section--subtle | section--accent | section--inverse] trust" aria-labelledby="title">
+             <div class="trust__inner">
+               <div class="trust__head"> heading group, .rating </div>
+               <div class="trust__carousel" data-carousel> back, <ul class="carousel carousel--pages" aria-label="Reviews">
+                 pages of four .review </ul>, next </div>
+               LG: <hr class="trust__divider">
+                   <div class="trust__media"> <iframe class="trust__video" title="…"></iframe>
+                     <div class="trust__carousel" data-carousel> back, quotes, next </div> </div>   (optional)
+                   <hr class="trust__divider">
+                   <ul class="trust__cards" aria-label="Accreditations"> <li class="icon-card …"> logo, heading </li> × 3 </ul>
+             </div>
+           </section>
+   Desktop only; tablet and mobile — after the design (BACKLOG.md). Semantic tokens only (#82). */
+
+.trust {
+  display: flex;
+  justify-content: center;
+  min-width: min-content; /* the background covers the content when it is wider than the window (#153) */
+  padding: var(--space-section-py-md) var(--space-section-px-md);
+}
+
+.trust__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}
+
+.trust__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-lg);
+}
+.trust__head .heading-group { flex: auto; }
+/* The first words of the LG heading (Figma: Trustpilot green; the system green passes AA, #147). */
+.trust__highlight { color: var(--color-text-positive); }
+/* MISSING: a green for text on a dark section — color.text.positive is 2.89:1 there, below AA for large text
+   (BACKLOG.md); the highlight keeps the heading color. */
+.trust.section--inverse .trust__highlight { color: inherit; }
+
+/* A carousel with the buttons beside it: they are aria-disabled at the ends (carousel.js). */
+.trust__carousel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-lg);
+  min-width: 0;
+}
+.trust__carousel .carousel { flex: auto; min-width: 0; }
+.trust__carousel > .button { flex: none; }
+/* Four reviews on a page (Figma: 40 apart). */
+.trust__carousel .carousel__page { grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-container-gap-lg); }
+
+.trust__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+.trust.section--inverse .trust__divider { border-top-color: var(--color-border-inverse-subtle); }
+
+/* The video and the quotes in halves. */
+.trust__media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-container-gap-lg);
+}
+.trust__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--size-media-16x9);
+  border: 0;
+  border-radius: var(--shape-image-sm);
+}
+
+.trust__cards {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--size-container-width-320), 1fr) minmax(var(--size-container-width-320), 1fr)
+    minmax(var(--size-container-width-320), 1fr);
+  gap: var(--space-container-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trust__cards > .icon-card { min-height: var(--size-container-height-200); } /* Figma: 200 */
+
+/* Trust with video cards (.trust--videos, #195; Figma: BCDS – Token Studio, Trust, Size=LG Mode=Dark, node 1914:6606)
+   — another LG composition, dark; mobile and tablet (#211) — at the end of the file. Rows space.section.gap.md apart: the heading group lg and the rating
+   (its parts space.container.gap.md apart; the score «Reviews 16,414 | Rated 4.8»); the reviews four in view
+   (one list, the arrows move a view, #211) with Verified and the author (review.css), the arrows icon-inverse sm; a divider; the video cards (video-card.css)
+   in a row that scrolls sideways by finger, trackpad or Tab — no arrows, it opens in the middle, the ends cut by the
+   content edge as in Figma, and goes round (#196, video-card.js); a divider; the heading group md «Accredited, Registered and Rated» and the accreditations —
+   six cells in one row between lines (logo, heading group xs; space.component.py.xl / px.xl, parts
+   space.component.gap.xl apart, cells from size.container.width.160); «As Featured In» (typography.title.md,
+   centered) and six media logos (cells space.component.py.md / px.md). Accreditations and media logos —
+   state.opacity.muted, as in Figma. The logos are light pictures for a dark section.
+   Markup: <section class="section section--inverse trust trust--videos" aria-labelledby="title">
+             <div class="trust__inner"> head, reviews carousel (data-carousel-view, one list, #211), <hr class="trust__divider">,
+               <ul class="trust__videos" aria-label="Video reviews"> .video-card × 6 </ul>, <hr class="trust__divider">,
+               <hgroup class="heading-group heading-group--inverse"> h3, p </hgroup>,
+               <ul class="trust__badges" aria-label="Accreditations"><li class="trust__badge"> img, hgroup xs </li></ul>,
+               <h3 class="trust__featured-title" id="…">As Featured In</h3>,
+               <div class="marquee trust__press" data-marquee><div class="marquee__track">
+                 <ul class="marquee__list trust__media-logos" aria-labelledby="…"><li class="marquee__item"><img alt="Forbes"></li> …</ul>
+               </div></div>
+             </div>
+           </section> */
+.trust--videos .rating { gap: var(--space-container-gap-md); }
+
+.trust__videos {
+  display: flex;
+  gap: var(--space-container-gap-lg);
+  margin: 0;
+  /* Room for the card's focus ring above and below: the row clips what overflows. */
+  padding: calc(var(--size-focus-ring-width) + var(--size-focus-ring-offset)) 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.trust__badges {
+  display: grid;
+  grid-auto-columns: minmax(var(--size-container-width-160), 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trust__badges, .trust__press { opacity: var(--state-opacity-muted); }
+.trust__badges {
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+  border-bottom: var(--size-border-default) solid var(--color-border-subtle);
+}
+.trust__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-component-gap-xl);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+}
+.trust__badge + .trust__badge { border-left: var(--size-border-default) solid var(--color-border-subtle); }
+.trust__badge img, .trust__media-logos img { display: block; }
+/* The detail under the heading is a link to the organization's page, to check it yourself (#212; Figma: Trust card,
+   node 1993:5979): underlined, the color of the text (heading-group.css), the open-in-new icon (size.icon.sm)
+   space.component.gap.xs after it; the touch target is size.touch-target.min high. */
+.trust__badge-link {
+  position: relative;
+  display: flex;
+  gap: var(--space-component-gap-xs);
+  width: fit-content;
+  white-space: nowrap;
+}
+.trust__badge-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  min-height: var(--size-touch-target-min);
+  translate: -50% -50%;
+}
+.trust.section--inverse :is(.trust__badges, .trust__badge + .trust__badge) { border-color: var(--color-border-inverse-subtle); }
+
+.trust__featured-title {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+  text-align: center;
+}
+.trust.section--inverse .trust__featured-title { color: var(--color-text-inverse-secondary); }
+/* The media logos — a marquee (#145, #211): on desktop six equal cells in one row, as in Figma; narrower they do not
+   fit and run. */
+.trust__press { --marquee-gap: var(--space-container-gap-lg); }
+[data-breakpoint="desktop"] .trust__press { --marquee-gap: 0; }
+[data-breakpoint="desktop"] .trust__press:not([data-marquee="run"]) .trust__media-logos {
+  display: grid;
+  grid-auto-columns: minmax(var(--size-container-width-160), 1fr);
+  grid-auto-flow: column;
+}
+.trust__media-logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+}
+
+/* Trust with video cards — reviews (#211): one list, not pages. Four in view on desktop (space.container.gap.lg apart,
+   as before), two on tablet (space.container.gap.md: Figma 24 on both tablet frames), a row of
+   size.container.width.280 cards on mobile, scrolled by finger, without arrows (space.container.gap.lg). The arrows
+   move a view (data-carousel-view, carousel.js). A column is a share of the row (25%, 50%) with the gap as its right
+   padding; the row reaches one gap further, under the gap before the next arrow, so the last review of the view
+   ends at the row's edge. */
+.trust--videos .trust__carousel { --trust-gap: var(--space-container-gap-lg); gap: var(--trust-gap); }
+.trust--videos .trust__carousel .carousel {
+  grid-auto-columns: 25%;
+  gap: 0;
+  margin-right: calc(var(--trust-gap) - var(--trust-gap) - var(--trust-gap));
+}
+.trust--videos .trust__carousel .review { padding-right: var(--trust-gap); }
+[data-breakpoint="tablet"] .trust--videos .trust__carousel { --trust-gap: var(--space-container-gap-md); }
+[data-breakpoint="tablet"] .trust--videos .trust__carousel .carousel { grid-auto-columns: 50%; }
+[data-breakpoint="mobile"] .trust--videos .trust__carousel > .button { display: none; }
+[data-breakpoint="mobile"] .trust--videos .trust__carousel .carousel {
+  grid-auto-columns: var(--size-container-width-280);
+  gap: var(--space-container-gap-lg);
+  margin-right: 0;
+}
+[data-breakpoint="mobile"] .trust--videos .trust__carousel .review { padding-right: 0; }
+
+/* Trust with video cards on tablet and mobile (#211; Figma: Sections — Trust, Trust Tablet 481-719, node 1992:4787;
+   Trust Duo-Tablet 720-1199, node 1995:3381; Trust Mobile 360-480, node 1996:4207). The rows and their spacing stay;
+   the parts change:
+   — the heading group and the rating one under the other (tablet: space.container.gap.md; mobile: rows of the section,
+     space.section.gap.md); centered on tablet sm and mobile, at the left from 720;
+   — the rating on mobile in two lines: the logo (size.icon.md high) and the stars (size.icon.sm), space.component.gap.xl
+     apart, under them the score (space.component.gap.xl around the divider), space.component.gap.sm between the lines;
+   — the video cards on mobile size.container.width.280 × size.container.height.336, padding space.component.py.md /
+     px.md, the words typography.body.md; the row opens with the middle card at the left edge (video-card.js);
+   — the accreditations in a grid: on tablet as many columns as fit cells of size.container.width.200 (#212), two on
+     mobile, lines between the cells;
+     on mobile a cell has space.component.py.lg / px.lg padding, the logo size.icon.lg high, the heading
+     typography.title.sm;
+   — the media logos run (marquee). */
+.trust { --trust-line: var(--color-border-subtle); }
+.trust.section--inverse { --trust-line: var(--color-border-inverse-subtle); }
+
+:is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-container-gap-md);
+}
+[data-breakpoint="mobile"] .trust--videos .trust__head { gap: var(--space-section-gap-md); }
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .trust--videos :is(.trust__head, .trust__inner) > .heading-group {
+  align-items: center;
+  text-align: center;
+}
+:is([data-tablet="sm"], [data-breakpoint="mobile"]) .trust--videos .rating { justify-content: center; }
+
+[data-breakpoint="mobile"] .trust--videos .rating { gap: var(--space-component-gap-sm) var(--space-component-gap-xl); }
+[data-breakpoint="mobile"] .trust--videos .rating__logo {
+  width: auto;
+  height: calc(var(--size-icon-md) + var(--space-component-py-2xs));
+}
+[data-breakpoint="mobile"] .trust--videos .rating__stars img { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+[data-breakpoint="mobile"] .trust--videos .rating__score {
+  flex-basis: 100%;
+  justify-content: center;
+  gap: var(--space-component-gap-xl);
+}
+
+[data-breakpoint="mobile"] .trust--videos .video-card {
+  width: var(--size-container-width-280);
+  height: var(--size-container-height-336);
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+}
+[data-breakpoint="mobile"] .trust--videos .video-card__quote {
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+:is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__badges {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-container-width-200), 1fr));
+  overflow: hidden; /* the lines past the last column and the last row */
+}
+[data-breakpoint="mobile"] .trust--videos .trust__badges { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Every cell draws a line on its right and at its bottom, as in Figma: the grid clips the ones on its edges, a short
+   last row keeps the line after its last cell. */
+:is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__badge + .trust__badge { border-left: 0; }
+:is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__badge {
+  box-shadow:
+    var(--size-border-default) 0 0 0 var(--trust-line),
+    0 var(--size-border-default) 0 0 var(--trust-line);
+}
+[data-breakpoint="mobile"] .trust--videos .trust__badge { padding: var(--space-component-py-lg) var(--space-component-px-lg); }
+[data-breakpoint="mobile"] .trust--videos .trust__badge img { width: auto; height: var(--size-icon-lg); }
+[data-breakpoint="mobile"] .trust--videos .trust__badge .heading-group__title {
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+/* A narrow cell shrinks a wide logo (BBB) instead of letting it out. */
+:is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__badge img { max-width: 100%; object-fit: contain; }

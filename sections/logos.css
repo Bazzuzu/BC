@@ -1,0 +1,46 @@
+/* Airline logos section — a heading and a row of airline logos that runs as a marquee when it does not fit (Figma:
+   Custom Landing Page, Minor Components, Type=Logos as Row, node 98:2082; #145). Made of collection parts: the heading
+   group md, centred (#132), and the marquee (#145); the logos are images at their own size.
+   Markup: <section class="section logos" aria-labelledby="title">
+             <div class="logos__inner">
+               <hgroup class="heading-group heading-group--center"> heading, text </hgroup>
+               <div class="marquee" data-marquee> … <ul class="marquee__list" aria-label="Airlines">
+                 <li class="marquee__item"><img src="images/airline-….svg" alt="Qatar Airways"></li> … </ul> … </div>
+             </div>
+           </section>
+   The background — .section (#155). Semantic tokens only (#82). */
+
+.logos {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-section-py-sm) var(--space-section-px-md);
+}
+.logos__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}
+
+/* After the Home hero (#199 mobile, #209 tablet and desktop; Figma: BCDS – Token Studio, Mobile, Key Airlines; Container,
+   node 2024:37787): the section is a white sheet with rounded top corners that goes up onto the hero by its corner
+   (the margin is the radius below zero, counted from the token) and lies over it (layer.raised); padding
+   space.section.py.md / px.md; the heading — color.text.tertiary. The radius — shape.container.inset (24) on mobile and
+   tablet, shape.container.flush (40) on desktop: in Figma radius/xl, 24 / 24 / 40. The hero is that much taller, so
+   its visible part keeps its height (hero.css). */
+.hero--home + .logos {
+  --logos-sheet-radius: var(--shape-container-inset);
+  position: relative;
+  z-index: var(--layer-raised);
+  margin-top: calc(var(--logos-sheet-radius) - var(--logos-sheet-radius) - var(--logos-sheet-radius));
+  padding: var(--space-section-py-md) var(--space-section-px-md);
+  border-radius: var(--logos-sheet-radius) var(--logos-sheet-radius) 0 0;
+}
+[data-breakpoint="desktop"] .hero--home + .logos { --logos-sheet-radius: var(--shape-container-flush); }
+.hero--home + .logos .heading-group__title { color: var(--color-text-tertiary); }
+/* Desktop (#210; Figma: Minor components, node 2024:37826): the logos are space.container.gap.xl (64) apart and stand
+   in the centre, not spread to the edges; the row does not fit — it runs as before (marquee.js reads the gap). */
+[data-breakpoint="desktop"] .hero--home + .logos .marquee { --marquee-gap: var(--space-container-gap-xl); }
+[data-breakpoint="desktop"] .hero--home + .logos .marquee:not([data-marquee="run"]) .marquee__list { justify-content: center; }

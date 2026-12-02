@@ -1,0 +1,71 @@
+/* Route list — routes as links in columns (Figma: BC Offline – Home page, Deals Cards Section – Desktop, Top Routes,
+   node 9091:8223; #198). Each row is one link: the route typography.title.md color.text.primary and the chevron
+   (chevron-right, size.icon.xs, color.icon.link, space.component.px.xs around it, as the icon-ghost sm of the design);
+   rows space.container.gap.xs apart with a line size.border.default color.border.subtle between them. Columns are
+   equal, with a line between them, space.container.gap.lg from each column.
+   Markup: <div class="route-list">
+             <ul class="route-list__column" aria-label="…"> <li><a class="route-list__link" href="…">
+               <span class="route-list__text">New York (JFK) to London (LHR)</span>
+               <span class="icon icon--chevron-right route-list__icon" aria-hidden="true"></span></a></li> … </ul> × 3
+           </div>
+   The name of a link is its text; the chevron is hidden. Hover — the route underlined. Semantic tokens only (#82). */
+
+.route-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: calc(var(--space-container-gap-lg) + var(--space-container-gap-lg)); /* the line stands in the middle */
+  width: 100%;
+}
+.route-list__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-container-gap-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.route-list__column + .route-list__column { position: relative; }
+.route-list__column + .route-list__column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--space-container-gap-lg));
+  bottom: 0;
+  border-left: var(--size-border-default) solid var(--color-border-subtle);
+}
+.route-list__column > li + li {
+  padding-top: var(--space-container-gap-xs);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+
+.route-list__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-xl);
+  border-radius: var(--shape-button);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.route-list__text { flex: auto; min-width: 0; }
+.route-list__icon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  box-sizing: content-box;
+  padding: var(--space-component-px-xs);
+  color: var(--color-icon-link);
+}
+.route-list__link:hover .route-list__text { text-decoration: underline; }
+.route-list__link:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .route-list__icon { forced-color-adjust: none; background-color: LinkText; }
+}

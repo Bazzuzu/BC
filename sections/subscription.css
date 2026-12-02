@@ -1,0 +1,121 @@
+/* Subscription section — fare alerts by email (Figma: BC Offline – Home page, Subscription Section – Two steps, node
+   9112:12050; #198). Step one only: the email and «Get Fare Alerts»; what comes after sending — later (BACKLOG.md).
+   A box color.bg.surface.sunken with corners shape.container.inset, up to size.content.max-width: on the left a
+   column size.container.width.640 (padding space.container.px.xl on the left, space.container.py.xl above and below,
+   parts space.container.gap.lg apart) — the heading group lg and the form, both up to size.container.width.480; on
+   the right the picture of a phone, covering the rest of the box. The form: the text field lg (#89) and the primary
+   button md with arrow-right in a row, space.component.gap.lg apart; under them the note typography.body.sm
+   color.text.secondary with the link to the Privacy Policy (color.text.primary, underlined).
+   The section has no padding on top: it follows the section above it (Figma), below — space.section.py.md.
+   Markup: <section class="section subscription" aria-labelledby="title">
+             <div class="subscription__box">
+               <div class="subscription__content">
+                 <hgroup class="heading-group heading-group--lg"> h2, p </hgroup>
+                 <form class="subscribe-form" aria-labelledby="title" novalidate>
+                   <div class="subscribe-form__row"> <div class="input input--lg"> label Email, input type="email"
+                     name="email" autocomplete="email" required </div> <button class="button" type="submit"> </div>
+                   <p class="subscribe-form__note">No spam. Unsubscribe anytime. <a href="…">Privacy Policy</a>.</p>
+                 </form>
+               </div>
+               <img class="subscription__picture" src="images/subscription-phone.png" alt="" loading="lazy">
+             </div>
+           </section>
+   The email is checked on send as in the contact form (contact-form.js, #118). Semantic tokens only.
+   The picture (#214; Figma: Sections — Subscription, node 1983:2131) — the frame 640 : 420 of the Figma picture, cut
+   out of its source as Figma crops it (the phone without the stone): it covers its place without a zoom of its own.
+   Tablet and mobile (#214; Figma: Subscription Section Tablet 720-1199, node 2039:7552; Tablet 481-719, node
+   2041:7780; Mobile 360-480, node 2041:7936): md and lg — two equal columns, the form row wraps (the field not
+   narrower than size.container.width.240, the button under it), the picture fills its column, the phone cut on the
+   right (object-position 25%); sm — no picture, the text and the form up to 480 on the left; mobile — one column: the
+   heading group, the field, the button the full width and the note centered, space.container.gap.lg apart, padding
+   space.container.py.xl / px.xl, the picture under them the full width of the box. */
+
+.subscription {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-section-px-md) var(--space-section-py-md);
+}
+.subscription__box {
+  display: flex;
+  width: 100%;
+  max-width: var(--size-content-max-width);
+  overflow: hidden;
+  border-radius: var(--shape-container-inset);
+  background: var(--color-bg-surface-sunken);
+}
+.subscription__content {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-container-gap-lg);
+  width: var(--size-container-width-640);
+  padding: var(--space-container-py-xl) 0 var(--space-container-py-xl) var(--space-container-px-xl);
+}
+.subscription__content > * { max-width: var(--size-container-width-480); }
+.subscription__picture {
+  display: block;
+  flex: auto;
+  min-width: 0;
+  object-fit: cover;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-lg);
+  margin: 0;
+}
+.subscribe-form__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-component-gap-lg);
+}
+.subscribe-form__row .input { flex: auto; min-width: var(--size-container-width-160); }
+/* The button stands level with the field: the field is lg (56), the button md (48) — centered on the field. */
+.subscribe-form__row .button { flex: none; margin-top: var(--space-component-py-2xs); }
+.subscribe-form__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.subscribe-form__note a { color: var(--color-text-primary); text-decoration: underline; }
+.subscribe-form__note a:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+/* Tablet md and lg (720–1199, #214): two equal columns. The row wraps; under the field the button keeps its 4 px drop
+   (centered on the field), so the row gap is less by it: the button stands space.component.gap.lg under the field. */
+:is([data-tablet="md"], [data-tablet="lg"]) .subscription__box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+:is([data-tablet="md"], [data-tablet="lg"]) .subscription__content { width: auto; }
+:is([data-tablet="md"], [data-tablet="lg"]) .subscription__picture { align-self: stretch; width: 100%; height: 100%; object-position: 25%; }
+:is([data-tablet="md"], [data-tablet="lg"]) .subscribe-form__row {
+  flex-wrap: wrap;
+  row-gap: calc(var(--space-component-gap-lg) - var(--space-component-py-2xs));
+}
+:is([data-tablet="md"], [data-tablet="lg"]) .subscribe-form__row .input { min-width: var(--size-container-width-240); }
+
+/* Tablet sm (481–719): no picture (loading="lazy" — it is not downloaded); the text and the form on the left. */
+[data-tablet="sm"] .subscription__content { flex: auto; width: auto; padding-right: var(--space-container-px-xl); }
+[data-tablet="sm"] .subscription__picture { display: none; }
+
+/* Mobile: one column, the picture under the form. In Figma the right padding is space.section.px.md (16) — the left
+   one, space.container.px.xl (24), is on both sides (#214; BACKLOG.md). */
+[data-breakpoint="mobile"] .subscription__box { flex-direction: column; }
+[data-breakpoint="mobile"] .subscription__content {
+  width: auto;
+  padding: var(--space-container-py-xl) var(--space-container-px-xl);
+  gap: var(--space-container-gap-lg);
+}
+[data-breakpoint="mobile"] .subscribe-form,
+[data-breakpoint="mobile"] .subscribe-form__row { gap: var(--space-container-gap-lg); }
+[data-breakpoint="mobile"] .subscribe-form__row { flex-direction: column; align-items: stretch; }
+[data-breakpoint="mobile"] .subscribe-form__row .input { flex: none; min-width: 0; }
+[data-breakpoint="mobile"] .subscribe-form__row .button { margin-top: 0; }
+[data-breakpoint="mobile"] .subscribe-form__note { text-align: center; }
+[data-breakpoint="mobile"] .subscription__picture { flex: none; width: 100%; height: auto; }

@@ -1,0 +1,105 @@
+/* Rating and review — the Trustpilot summary and one customer review (Figma: Custom Landing Page, Trust Section,
+   node 167:4556; #147). Not interactive. The logo and the stars are Trustpilot's own images (sandbox/images).
+   Surface — default | --inverse (on a dark section; the logo is the light one, the heading group gets --inverse).
+   Rating: <div class="rating [rating--inverse]">
+             <img class="rating__logo" src="images/trustpilot-logo-32.svg" alt="Trustpilot">
+             <span class="rating__stars" aria-hidden="true"><img src="images/trustpilot-star-24.svg" alt=""> × 5</span>
+             <p class="rating__score"><span>Excellent</span><span class="rating__divider" aria-hidden="true"></span>
+               <span>Rated 4.8</span></p>
+           </div>
+   Review: <li class="review [review--inverse]">   (or <article aria-labelledby>)
+             <p class="review__date">Today</p>
+             <span class="review__stars" role="img" aria-label="Rated 5 out of 5"><img src="images/trustpilot-star.svg"
+               alt=""> × 5</span>
+             <hgroup class="heading-group heading-group--xs [heading-group--inverse]"> title, text </hgroup>
+           </li>
+   Optional (#195): the stars and «Verified» in one row — <div class="review__meta"> stars,
+             <span class="review__verified"><span class="icon icon--check" aria-hidden="true"></span>Verified</span>
+           </div>; the author after the text — <p class="review__author">Betsy Grant</p>.
+   Semantic tokens only (#82). */
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-container-gap-lg);
+}
+.rating__logo { display: block; padding-bottom: var(--space-component-py-2xs); } /* Figma: the logo sits 4 higher */
+.rating__stars, .review__stars { display: flex; gap: var(--space-component-gap-xs); }
+.rating__stars img, .review__stars img { display: block; }
+.rating__score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-2xl);
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+  white-space: nowrap;
+}
+.rating__divider { align-self: stretch; border-left: var(--size-border-default) solid var(--color-border-subtle); }
+.rating--inverse .rating__score { color: var(--color-text-inverse-primary); }
+.rating--inverse .rating__divider { border-left-color: var(--color-border-inverse-subtle); }
+
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-component-gap-md);
+  min-width: 0;
+}
+.review__date {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-label-md-font-family);
+  font-size: var(--typography-label-md-font-size);
+  font-weight: var(--typography-label-md-font-weight);
+  line-height: var(--typography-label-md-line-height);
+  letter-spacing: var(--typography-label-md-letter-spacing);
+}
+.review__stars { padding-bottom: var(--space-component-py-xs); }
+/* MISSING: the text is cut to three lines in Figma — line-clamp needs a number (BACKLOG.md); the full text shows. */
+.review--inverse .review__date { color: var(--color-text-inverse-secondary); }
+
+/* Verified and the author (#195; Figma: BCDS – Token Studio, Trust, Size=LG Mode=Dark, Homepage TP review, node
+   1914:6624): the stars and «Verified» (the check size.icon.sm and typography.body.md, space.component.gap.xs apart,
+   space.component.px.xs to the right) at the ends of one row; the author typography.label.lg color.text.secondary. */
+.review__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-md);
+  align-self: stretch;
+}
+.review__meta .review__stars { padding-bottom: 0; }
+.review__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-component-gap-xs);
+  padding-right: var(--space-component-px-xs);
+  color: var(--color-text-positive);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+  white-space: nowrap;
+}
+.review__verified .icon { color: var(--color-icon-positive); }
+.review__author {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-label-lg-font-family);
+  font-size: var(--typography-label-lg-font-size);
+  font-weight: var(--typography-label-lg-font-weight);
+  line-height: var(--typography-label-lg-line-height);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.review--inverse .review__author { color: var(--color-text-inverse-secondary); }
+/* MISSING: a green for text and icons on a dark section (Figma: Trustpilot #00B67A) — color.text.positive is 2.89:1
+   there, below AA (BACKLOG.md); «Verified» takes the secondary inverse text and icon colors. */
+.review--inverse .review__verified { color: var(--color-text-inverse-secondary); }
+.review--inverse .review__verified .icon { color: var(--color-icon-inverse-secondary); }

@@ -1,0 +1,138 @@
+/* Video card — a well-known person's video review (Figma: BCDS – Token Studio, Trust, Size=LG Mode=Dark, Cite and Cite
+   Hover, node 1914:6606; #195): a photo under color.bg.scrim.dark.default, at the top the name and who they are (the
+   heading group md, --inverse), at the bottom the words they said (typography.body.lg) in «» (#196, in the text). The whole card is one button
+   that opens the video in a dialog; on hover and on keyboard focus the scrim gets lighter
+   (color.bg.scrim.dark.subtle) and the play icon (play-circle, size.icon.2xl, color.icon.inverse.primary) shows in
+   the middle. Size: size.container.width.400 × size.container.height.480 (at least size.container.width.240 wide),
+   padding space.component.py.xl / px.xl, corners shape.card.
+   Markup: <li class="video-card">
+             <span class="video-card__media" aria-hidden="true"><img src="…" alt="" loading="lazy"></span>
+             <hgroup class="heading-group heading-group--inverse video-card__heading"> h3 name, p who </hgroup>
+             <blockquote class="video-card__quote"><p>…</p></blockquote>
+             <button class="video-card__play" type="button" aria-haspopup="dialog" aria-controls="video-dialog"
+               data-video="YouTube id" data-start="seconds" aria-label="Watch Robin Lord Taylor’s video review">
+               <span class="icon icon--play-circle video-card__icon" aria-hidden="true"></span></button>
+           </li>
+   The dialog (Figma: none yet): <dialog class="modal video-dialog" id="video-dialog" aria-labelledby="…-title">
+             <div class="video-dialog__header"> h2 title, close (icon-secondary sm) </div>
+             <iframe class="video-dialog__player" title="Video" allow="autoplay; …" allowfullscreen></iframe>
+           </dialog>
+   video-card.js puts the video of the card into the player — youtube-nocookie.com, from data-start, playing — and
+   takes it out when the dialog closes, so it stops. The photo turning into a few seconds of video on hover — later
+   (BACKLOG.md). Semantic tokens only (#82). */
+
+.video-card {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-component-gap-xl);
+  width: var(--size-container-width-400);
+  min-width: var(--size-container-width-240);
+  height: var(--size-container-height-480);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border-radius: var(--shape-card);
+  color: var(--color-text-inverse-primary);
+}
+
+/* The photo and its scrim fill the card; the text stands above them. The card itself does not clip: the focus ring
+   of its button is drawn outside. */
+.video-card__media {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.video-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-scrim-dark-default);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-move);
+}
+.video-card:has(.video-card__play:is(:hover, :focus-visible)) .video-card__media::after {
+  background: var(--color-bg-scrim-dark-subtle);
+}
+.video-card__heading, .video-card__quote { position: relative; }
+
+.video-card__quote {
+  margin: 0;
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+.video-card__quote p { margin: 0; }
+
+/* The button covers the whole card: one Tab stop, the whole card is the click. */
+.video-card__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--color-icon-inverse-primary);
+  cursor: pointer;
+}
+.video-card__play:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.video-card__icon {
+  width: var(--size-icon-2xl);
+  height: var(--size-icon-2xl);
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-move);
+}
+.video-card__play:not(:hover, :focus-visible) .video-card__icon { opacity: 0; }
+
+/* The video dialog: the shared modal (#102), as wide as the content allows; the player 16:9 under a header with the
+   name and the close button. A low window makes the player lower — YouTube letterboxes the video. */
+.video-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md));
+  max-width: var(--size-content-max-width);
+}
+.video-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-md);
+  padding: var(--space-component-py-sm) var(--space-component-px-sm) var(--space-component-py-sm) var(--space-component-px-md);
+}
+.video-dialog__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.video-dialog__player {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: var(--size-media-16x9);
+  border: 0;
+  background: var(--color-bg-surface-inverse-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-card__media::after, .video-card__icon { transition: none; }
+}
+
+/* Accessibility: forced colors drop the scrim — the card gets a border, the play icon a system color. */
+@media (forced-colors: active) {
+  .video-card { border: var(--size-border-default) solid CanvasText; }
+  .video-card__icon { forced-color-adjust: none; background-color: CanvasText; }
+  .video-card__play:focus-visible { outline-color: Highlight; }
+}

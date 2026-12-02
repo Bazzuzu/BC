@@ -1,0 +1,54 @@
+/* Marquee — a row of items that runs as a loop when it does not fit (#145; first used for the airline logos,
+   Figma: Custom Landing Page, Logos as Row, node 98:2082). The row fits — the items are spread across it
+   (space-between, at least --marquee-gap apart). It does not fit — marquee.js copies the list (the copy is aria-hidden)
+   and the track moves left without end: one item per motion.duration.marquee, so the speed does not depend on how
+   many items there are. Hover pauses it. Reduced motion — no movement, the items wrap into centred rows.
+   State (marquee.js): data-marquee="" (fits) | "run" | "wrap" (does not fit, reduced motion). Without the script the
+   row wraps.
+   Markup: <div class="marquee" data-marquee>
+             <div class="marquee__track">
+               <ul class="marquee__list" aria-label="Airlines"><li class="marquee__item">…</li> …</ul>
+             </div>
+           </div>
+   Semantic tokens only (#82). */
+
+.marquee {
+  --marquee-gap: var(--space-container-gap-lg);
+  --marquee-duration: var(--motion-duration-marquee); /* marquee.js: one step × the number of items */
+  width: 100%;
+  overflow: hidden;
+}
+.marquee__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--marquee-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee__item { display: flex; flex: none; }
+
+/* Run: both lists in one track; each list ends with the gap, so moving by half the track loops without a seam. */
+.marquee[data-marquee="run"] .marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run var(--marquee-duration) var(--motion-easing-linear) infinite;
+}
+.marquee[data-marquee="run"] .marquee__list {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding-right: var(--marquee-gap);
+}
+.marquee[data-marquee="run"]:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee-run {
+  to { translate: -50% 0; }
+}
+
+.marquee[data-marquee="wrap"] .marquee__list { justify-content: center; }
+
+/* Accessibility: reduced motion — no movement (marquee.js does not run it either). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee[data-marquee="run"] .marquee__track { animation: none; }
+}

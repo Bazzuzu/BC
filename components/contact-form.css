@@ -1,0 +1,55 @@
+/* Contact form — a request for a private price: title, name, email, phone and the send button (Figma: BCDS – Token
+   Studio, ContactForm, Type=Default, node 330:854; #118). Made of collection parts: text fields and the phone field
+   (lg, strong; #89, #108), the cta button (#95). The card is the same as the search form's (#117); width up to
+   size.container.width.400.
+   Markup: <form class="contact-form" aria-labelledby="contact-title" aria-describedby="contact-lead" novalidate>
+             <div class="contact-form__header">
+               <h3 class="contact-form__title" id="contact-title">Request your private Business Class pricing.</h3>
+               <p class="contact-form__lead" id="contact-lead">A dedicated travel expert will review…</p>
+             </div>
+             <div class="input input--strong input--lg"> <label for>Name<span aria-hidden="true">*</span></label>
+               <div class="input__field"><input class="input__control" type="text" name="name" autocomplete="name"
+                 placeholder="Your name" required></div> </div>
+             email — the same with type="email" autocomplete="email"; phone — .input.phone (phone.css)
+             <button class="button button--lg button--shadow-md contact-form__submit" type="submit">
+               <span class="button__label">Get My Quote</span></button>
+           </form>
+   The heading level follows the page. Checking on send — contact-form.js. Not built yet: the "or" divider with the
+   Call Us block and the hidden promo code link (BACKLOG.md). Semantic tokens only (#82). */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+  width: 100%;
+  max-width: var(--size-container-width-400);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-default);
+  box-shadow: var(--elevation-md); /* Figma Shadow/Medium is 0 6 12, elevation.md is 0 4 12 */
+}
+
+.contact-form__header { display: grid; color: var(--color-text-primary); text-align: center; }
+.contact-form__title {
+  margin: 0;
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.contact-form__lead {
+  margin: 0;
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+.contact-form__submit { width: 100%; }
+
+/* Accessibility: forced colors drop the background and the shadow — the form keeps a border. */
+@media (forced-colors: active) {
+  .contact-form { border: var(--size-border-default) solid CanvasText; }
+}

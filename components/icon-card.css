@@ -1,0 +1,71 @@
+/* Icon card — an icon over a heading and a paragraph (Figma: BCDS – Token Studio, How we work, node 272:14105; #146).
+   For steps, benefits, services and accreditations; not interactive. The heading and text are the heading group sm
+   (#132), set at the bottom of the card; at the top — the icon in a dark box, or a logo at its own size (Figma: Trust
+   card, node 1140:4774; #147).
+   Kind — outlined (default: a border) | .icon-card--subtle (filled, no border) | .icon-card--light (a lighter border and
+   a light icon box; Figma: Contact us, #151). Surface — default | .icon-card--inverse
+   (on a dark section: filled, light text; the heading group gets --inverse too).
+   As wide as its container; as tall as its content — the section sets the height of a row (How we work 240, Trust 200).
+   Markup: <article class="icon-card [icon-card--subtle | icon-card--light] [icon-card--inverse]" aria-labelledby="title">   or <li>
+             <span class="icon-card__icon"><span class="icon icon--counter-1" aria-hidden="true"></span></span>
+               or <img class="icon-card__logo" src="…" alt="BBB">
+             <hgroup class="heading-group heading-group--sm [heading-group--inverse]">
+               <h3 class="heading-group__title" id="title">Heading</h3><p class="heading-group__text">…</p></hgroup>
+             [<div class="icon-card__action"><button class="button button--text-brand" type="button"> label, icon </button></div>]
+           </article>
+   Action (Figma: How we work, Property 1=Action, node 1881:8863; #151): under a line, one text-brand button; with it
+   the icon gets space.container.py.md under it.
+   The heading level follows the page. Semantic tokens only (#82). */
+
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-component-gap-md);
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+  border: var(--size-border-default) solid var(--color-border-strong);
+  border-radius: var(--shape-card);
+}
+.icon-card--subtle {
+  border-color: transparent; /* keeps the size of the outlined card */
+  background: var(--color-bg-surface-subtle);
+}
+.icon-card--inverse {
+  border-color: transparent;
+  background: var(--color-bg-surface-light-subtle);
+}
+.icon-card--light { border-color: var(--color-border-default); }
+
+.icon-card__icon {
+  display: flex;
+  padding: var(--space-component-px-md);
+  border-radius: var(--shape-icon-container-sm);
+  background: var(--color-bg-surface-inverse-subtle);
+  color: var(--color-icon-inverse-primary);
+}
+.icon-card__icon .icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.icon-card--light .icon-card__icon {
+  padding: var(--space-component-px-sm);
+  background: var(--color-bg-surface-strong);
+  color: var(--color-icon-primary);
+}
+.icon-card__logo { display: block; flex: none; } /* at its own size (Figma: 32 tall) */
+
+/* The heading group goes to the bottom of the card. */
+.icon-card .heading-group { margin-top: auto; }
+
+/* The action: a line over it; with an action the icon stands a little apart (Figma: Icon Container, 24 under it). */
+.icon-card__action {
+  align-self: stretch;
+  padding-top: var(--space-component-gap-md);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+.icon-card:has(> .icon-card__action) > .icon-card__icon { margin-bottom: var(--space-container-py-md); }
+/* With an action the heading follows the icon and the action goes to the bottom: in a row of cards the actions line up. */
+.icon-card:has(> .icon-card__action) > .heading-group { margin-top: 0; }
+.icon-card__action { margin-top: auto; }
+
+/* Accessibility: forced colors drop the background — the filled card and the icon box get a border. */
+@media (forced-colors: active) {
+  .icon-card--subtle, .icon-card--inverse, .icon-card__icon { border: var(--size-border-default) solid CanvasText; }
+}

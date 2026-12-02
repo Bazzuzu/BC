@@ -1,0 +1,22 @@
+/* Top Routes section — popular business class routes from the US by region (Figma: BC Offline – Home page, Deals
+   Cards Section – Desktop, Top Routes, node 9091:8223; #198): the heading group md, the tabs of regions (#133) and in
+   each panel the route list (route-list.css). Padding space.section.py.md / px.md, parts space.section.gap.md apart,
+   content up to size.content.max-width; the background — .section (#155), on the Home page .section--subtle.
+   Markup: <section class="section section--subtle top-routes" aria-labelledby="title">
+             <div class="top-routes__inner"> hgroup, <div class="tabs__list" role="tablist">, panels with .route-list
+             </div>
+           </section>
+   Desktop only. Semantic tokens only (#82). */
+
+.top-routes {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-section-py-md) var(--space-section-px-md);
+}
+.top-routes__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap-md);
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}

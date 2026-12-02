@@ -1,0 +1,70 @@
+/* Floating menu button (#217) — the menu button of the header on desktop: at the start of the scroll it goes away with
+   the header; once the header is out of view, the button slides in from the top and stays at the top of the screen,
+   at its place on the right; when the header comes back to the place of the button, the button goes back into it.
+   Markup: <span class="floating-menu" data-floating-menu> the menu button (popovertarget="site-nav") </span> in the
+   header's actions. Out of the header the button keeps its look; the span keeps its place in the header (its size
+   and left edge — set by floating-menu.js). Floating: position fixed, space.component.py.xl from the top (the header's
+   own padding: 24 on desktop), layer.sticky; slides in by motion.duration.normal motion.easing.enter; with
+   prefers-reduced-motion — no slide. Desktop only (data-breakpoint); mobile — later (BACKLOG.md).
+   Its color follows what is under it (#218): on a light background — icon-primary (a dark fill, color.icon.on-action),
+   on a dark one (.is-on-dark: a .section--inverse or a hero on a dark photo under the button, floating-menu.js) —
+   icon-glass (white glass with effect.backdrop.default, color.icon.primary, focus ring color.border.inverse.focus);
+   the change takes motion.duration.fast. In the header the button keeps its own look.
+   Semantic tokens only (#82). */
+
+.floating-menu {
+  --floating-menu-left: 0; /* set by floating-menu.js: the left edge of the button's place in the header */
+  --floating-menu-width: auto; /* set by floating-menu.js: the button's size */
+  --floating-menu-height: auto;
+  display: contents; /* not floating — no box of its own: the header lays the button out as before */
+}
+.floating-menu.is-floating {
+  display: block;
+  flex: none;
+  width: var(--floating-menu-width);
+  height: var(--floating-menu-height);
+}
+.floating-menu.is-floating > .button {
+  position: fixed;
+  top: var(--space-component-py-xl);
+  left: var(--floating-menu-left);
+  z-index: var(--layer-sticky);
+  animation: floating-menu-in var(--motion-duration-normal) var(--motion-easing-enter);
+  /* On a light background: icon-primary. */
+  --button-bg: var(--color-bg-action-primary-default);
+  --button-bg-hover: var(--color-bg-action-primary-hover);
+  --button-bg-pressed: var(--color-bg-action-primary-pressed);
+  --button-icon: var(--color-icon-on-action);
+  --button-focus: var(--color-border-focus);
+  --button-border: transparent;
+  box-shadow: inset 0 0 0 var(--size-border-default) var(--button-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-move),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-move);
+}
+/* On a dark background: icon-glass with its blur. */
+.floating-menu.is-floating.is-on-dark > .button {
+  --button-bg: var(--color-bg-surface-glass-default);
+  --button-bg-hover: var(--color-bg-surface-glass-hover);
+  --button-bg-pressed: var(--color-bg-surface-glass-pressed);
+  --button-icon: var(--color-icon-primary);
+  --button-focus: var(--color-border-inverse-focus);
+  --button-border: var(--color-border-glass);
+  -webkit-backdrop-filter: blur(var(--effect-backdrop-default));
+  backdrop-filter: blur(var(--effect-backdrop-default));
+}
+.floating-menu.is-floating > .button > .button__icon {
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-move);
+}
+
+/* From just above the screen (its own height and the gap above it) down to its place. */
+@keyframes floating-menu-in {
+  from {
+    transform: translateY(calc(var(--space-component-py-xl) - var(--space-component-py-xl) - var(--space-component-py-xl) - 100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu.is-floating > .button, .floating-menu.is-floating > .button > .button__icon { animation: none; transition: none; }
+}

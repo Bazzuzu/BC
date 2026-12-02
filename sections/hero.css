@@ -1,0 +1,458 @@
+/* Home page hero — the first screen: photo, site header, the search form and the offer (Figma: BCDS – Token Studio,
+   Above the fold, node 1823:33279; #119). A section made of collection parts: currency and phone dropdowns on dark glass
+   (#112), the icon-glass button (#95), the search form (#117). Mobile (#199) and tablet (#200) — below.
+   Markup: <section class="hero" aria-labelledby="hero-title">
+             <div class="hero__media"><img class="hero__photo" src="images/home-hero.png" alt=""></div>
+             <div class="hero__inner">
+               <header class="hero__header"> logo link, <div class="hero__actions"> USD, phone, menu </div> </header>
+               <div class="hero__body">
+                 <div class="hero__text"> title (h1 on the home page), hr, lead, hr, rating, badges </div>
+                 <div class="hero__form"> the search form </div>
+               </div>
+             </div>
+           </section>
+   The text comes first in the markup (heading, then the form for screen readers); the grid shows the form on the left.
+   The text column has no controls, so the Tab order still follows what a person sees.
+   Variants — .hero--gift-card (#157): the text on the left, the gift voucher form on the right, a darker scrim; on
+   mobile (#186) — no form on the screen: the cta "Buy a Gift Card" opens it in a bottom panel (below);
+   .hero--light (#166): a light photo with no scrim and dark text, the text on the left, the form on the right; on
+   mobile (#174) — no form on the screen: the cta "Check Your Price" opens it in a bottom panel (below).
+   Semantic tokens only (#82). */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: min(100vh, var(--size-container-height-840)); /* the screen, up to 840; more only if the content needs it (#208) */
+  padding: var(--space-container-py-md) var(--space-section-px-md) 0;
+  overflow: hidden;
+  color: var(--color-text-inverse-primary);
+}
+
+/* The photo covers the section; the scrim over it keeps white text readable. */
+.hero__media { position: absolute; inset: 0; }
+.hero__media::after { content: ""; position: absolute; inset: 0; background: var(--color-bg-scrim-dark-subtle); }
+.hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Later in the markup, so it paints over the media without a z-index. */
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-content-max-width);
+}
+
+.hero__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-component-py-sm) 0;
+}
+.hero__logo { display: flex; border-radius: var(--shape-button); }
+.hero__logo img { display: block; }
+.hero__logo:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.hero__actions { display: flex; align-items: center; gap: var(--space-component-gap-md); }
+/* Over the photo the ring of the light glass button is white, as on every dark surface. */
+.hero .button--glass { --button-focus: var(--color-border-inverse-focus); }
+
+/* Two equal columns: the form centered on the left, the text on the right (or the other way, .hero--form-right). */
+.hero__body {
+  display: grid;
+  flex: auto;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "form text";
+  align-items: center;
+  gap: var(--space-section-gap-xl); /* Figma: space/section/gap/md; xl by the owner (#124) */
+  padding-bottom: var(--space-container-py-lg);
+}
+/* The form on the right (.hero--form-right, #201): the text on the left, the form on the right — the markup does not
+   change, the text stays first. Mobile and tablet set their own areas. */
+.hero--form-right .hero__body { grid-template-areas: "text form"; }
+.hero__form {
+  grid-area: form;
+  justify-self: center;
+  width: var(--size-container-width-400);
+  max-width: 100%;
+}
+
+.hero__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap-sm);
+}
+.hero__title, .hero__lead, .hero__divider { width: 100%; max-width: var(--size-text-width-sm); margin: 0; }
+.hero__title {
+  font-family: var(--typography-display-md-font-family);
+  font-size: var(--typography-display-md-font-size);
+  font-weight: var(--typography-display-md-font-weight);
+  line-height: var(--typography-display-md-line-height);
+  letter-spacing: var(--typography-display-md-letter-spacing);
+}
+.hero__divider { border: 0; border-top: var(--size-border-default) solid var(--color-border-inverse-default); }
+.hero__lead {
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+
+/* Trustpilot rating: stars, the count and the logo — pictures in their own colors, as the flags. */
+.hero__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-xs);
+  margin: 0;
+  font-family: var(--typography-label-lg-font-family);
+  font-size: var(--typography-label-lg-font-size);
+  font-weight: var(--typography-label-lg-font-weight);
+  line-height: var(--typography-label-lg-line-height);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.hero__stars { display: flex; gap: var(--space-component-gap-2xs); padding-right: var(--space-component-px-xs); }
+.hero__stars img, .hero__trustpilot { display: block; }
+
+.hero__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero__badges img { display: block; }
+
+/* Gift Card (Figma: Gift Card, Hero, node 1:5043; #157): the text on the left, space.container.px.lg from the edge,
+   the form on the right — the gift voucher form, size.container.width.480; a darker scrim for its photo
+   (color.bg.scrim.dark.default). The text comes first in the markup and on the screen. */
+.hero--gift-card .hero__media::after { background: var(--color-bg-scrim-dark-default); }
+:is(.hero--gift-card, .hero--light) .hero__body { grid-template-areas: "text form"; }
+:is(.hero--gift-card, .hero--light) .hero__text { padding-left: var(--space-container-px-lg); }
+.hero--gift-card .hero__form { width: var(--size-container-width-480); }
+
+/* Light (Figma: Consolidator page, Hero, node 1:5000; #166): a light photo needs no scrim — the text is dark
+   (color.text.primary), the lines color.border.subtle, the focus ring color.border.focus. The text on the left, the
+   form on the right, as on the Gift Card; the title up to size.text-width.md, as in Figma (the lead and the lines stay
+   at .sm). In the header: the color logo, the dropdowns on the default surface (no --inverse), the icon-primary menu
+   button; the rating and the badges — their on-light pictures (-on-light.svg). */
+.hero--light { color: var(--color-text-primary); }
+.hero--light .hero__title { max-width: var(--size-text-width-md); }
+.hero--light .hero__media::after { content: none; }
+.hero--light .hero__divider { border-top-color: var(--color-border-subtle); }
+.hero--light .hero__logo:focus-visible { outline-color: var(--color-border-focus); }
+
+/* On mobile — the light hero (Figma: Consolidator page, ATF, node 127:14168; #174, #178) and the Gift Card hero
+   (Figma: Gift Card, ATF, node 57:9101; #186). The parts of the mobile screen are in the markup and hidden elsewhere: a
+   photo for a phone, if the hero has one (.hero__photo--mobile — Consolidator: the wing at 50% over
+   color.bg.section.accent, one picture; Gift Card keeps its photo, cropped to the screen), the compact logo (sign and
+   two-line text, .hero__logo-compact: dark on the light hero, bronze on Gift Card), the call link (dropdown--call,
+   #175), the menu button sm (.hero__menu-compact: icon-glass over a photo, icon-secondary on Gift Card, #192) and the cta (.hero__cta) — it opens the form in a bottom
+   panel (Consolidator: .modal.search-dialog, search-form.css; Gift Card: .modal.gift-dialog, gift-form.css). Tablet
+   keeps the desktop layout for now. Both photos of the light hero are loading="lazy": the hidden one (display: none) is
+   not downloaded (#177). */
+.hero__photo--mobile, .hero__logo-compact, .hero__call, .hero__menu-compact, .hero__cta, .hero__picture,
+.hero__badges--on-light, .hero__trustpilot--on-light { display: none; }
+/* On a light photo the ring of the glass button is dark, as on every light surface. */
+.hero--light .button--glass { --button-focus: var(--color-border-focus); }
+
+/* No form on the screen: the header — the compact logo, the call link and the menu, space.container.gap.md apart; the
+   text at the bottom of the screen; the rating and the badges across the width.
+   The height (#179): the badges stand space.section.gap.md above the browser panel at its largest (100svh — the panel
+   unfolded), and the hero goes space.section.bleed below the screen (100vh): its photo also fills the strip under the
+   glass panel of Safari 26 that no viewport unit reaches (58 px). Where there is no such strip (an opaque panel), the
+   photo just goes on below the screen. 100vh − 100svh is the height of the panel; svh, not dvh — the content does not
+   move when the panel folds. */
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) {
+  min-height: calc(100vh + var(--space-section-bleed));
+  padding-bottom: calc(var(--space-section-gap-md) + 100vh - 100svh + var(--space-section-bleed));
+}
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__media:has(.hero__photo--mobile) .hero__photo:not(.hero__photo--mobile),
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__logo-full,
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__actions .dropdown:not(.hero__call),
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__actions .button:not(.hero__menu-compact),
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__form,
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__title + .hero__divider,
+[data-breakpoint="mobile"] .hero--gift-card .hero__title br { display: none; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__photo--mobile { display: block; }
+/* Narrower than the Figma frame (402) the logo scales down — both pictures by the same share, keeping their shape;
+   the call link and the menu keep their size. */
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__header { gap: var(--space-component-gap-sm); }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) :is(.hero__logo, .hero__logo-compact, .hero__logo-compact img) { min-width: 0; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__logo-compact { display: flex; align-items: center; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__logo-compact img { height: auto; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) :is(.hero__call, .hero__menu-compact) { display: inline-flex; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__actions { flex: none; gap: var(--space-container-gap-md); }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-section-py-xl) 0 0;
+}
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__text { gap: 0; padding-left: 0; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) :is(.hero__title, .hero__lead, .hero__divider) { max-width: none; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__title { margin-bottom: var(--space-container-gap-md); }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__cta {
+  display: flex;
+  width: 100%;
+  margin: var(--space-section-gap-md) 0;
+}
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__rating { justify-content: space-between; }
+[data-breakpoint="mobile"] :is(.hero--light, .hero--gift-card) .hero__badges { flex-wrap: wrap; justify-content: space-between; }
+
+/* Light (Consolidator): the lead, the cta, a line (color.border.default), the rating and the badges, space.section.gap.md
+   apart; the rating and the badges space.component.px.md from the edges. */
+[data-breakpoint="mobile"] .hero--light .hero__divider {
+  margin-bottom: var(--space-section-gap-md);
+  border-top-color: var(--color-border-default); /* Figma: black 16% on the photo; desktop keeps .subtle */
+}
+[data-breakpoint="mobile"] .hero--light .hero__rating {
+  margin-bottom: var(--space-section-gap-md);
+  padding: 0 var(--space-component-px-md);
+}
+[data-breakpoint="mobile"] .hero--light .hero__badges { padding: 0 var(--space-component-px-md); }
+
+/* Gift Card (#186): the lead, space.container.gap.md, the line, the cta (space.section.gap.md above and below), the
+   rating (space.component.px.xs from the edges), space.container.gap.md, the badges (px.sm). The title's line break is
+   for desktop.
+   Light on mobile (#187; Figma: Gift Card, ATF 2, node 70:9755): color.bg.section.accent instead of the photo (the
+   photo is loading="lazy" — not downloaded), color.text.primary; over the title the picture of three vouchers
+   (.hero__picture, size.media.3x2, space.section.gap.md under it, multiplied over the section as in Figma — its white
+   background takes the section's color); the title and the lead centered; the line
+   color.border.subtle; the bronze compact logo, the dark Trustpilot logo and badges (--on-light); the actions
+   space.container.gap.sm apart; dark focus rings, as on every light surface.
+   The header (#192; Figma: ATF 2, Heading, node 70:9758): 72 tall — the logo 56 with space.component.py.xs above and
+   below, from the top of the page; the call link and the menu (icon-secondary sm) 36 tall, centered on the logo. */
+[data-breakpoint="mobile"] .hero--gift-card {
+  padding-top: 0;
+  background: var(--color-bg-section-accent);
+  color: var(--color-text-primary);
+}
+[data-breakpoint="mobile"] .hero--gift-card .hero__header { padding: var(--space-component-py-xs) 0; }
+[data-breakpoint="mobile"] .hero--gift-card :is(.hero__media, .hero__badges:not(.hero__badges--on-light), .hero__trustpilot:not(.hero__trustpilot--on-light)) { display: none; }
+[data-breakpoint="mobile"] .hero--gift-card .hero__badges--on-light { display: flex; }
+[data-breakpoint="mobile"] .hero--gift-card .hero__trustpilot--on-light { display: block; }
+[data-breakpoint="mobile"] .hero--gift-card .hero__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-section-gap-md);
+  aspect-ratio: var(--size-media-3x2);
+  object-fit: cover;
+  mix-blend-mode: multiply; /* as in Figma: the white of the picture takes the color of the section */
+}
+[data-breakpoint="mobile"] .hero--gift-card :is(.hero__title, .hero__lead) { text-align: center; }
+[data-breakpoint="mobile"] .hero--gift-card .hero__divider { border-top-color: var(--color-border-subtle); }
+[data-breakpoint="mobile"] .hero--gift-card .hero__actions { gap: var(--space-container-gap-sm); }
+[data-breakpoint="mobile"] .hero--gift-card .hero__logo:focus-visible { outline-color: var(--color-border-focus); }
+[data-breakpoint="mobile"] .hero--gift-card .hero__lead { margin-bottom: var(--space-container-gap-md); }
+[data-breakpoint="mobile"] .hero--gift-card .hero__rating {
+  margin-bottom: var(--space-container-gap-md);
+  padding: 0 var(--space-component-px-xs);
+}
+[data-breakpoint="mobile"] .hero--gift-card .hero__badges { padding: 0 var(--space-component-px-sm); }
+
+/* Accessibility: forced colors drop the scrim but keep the photo; the browser puts a backplate behind the text. */
+
+/* Home on mobile (.hero--home, #199; Figma: BCDS – Token Studio, Mobile, node 2003:31346). Unlike the light and the
+   Gift Card heroes, the search form stays on the screen. Over the photo under color.bg.scrim.dark.default — the header
+   (space.component.py.sm / space.section.px.md): the compact white logo, the call link (dropdown--call, #175, #192)
+   and the menu icon-glass-inverse sm, space.component.gap.sm apart; under it a glass sheet
+   (color.bg.surface.glass.pressed, effect.backdrop.default, top corners shape.container.inset; padding
+   space.section.py.md above, space.section.py.xl below, space.section.px.md at the sides), its parts
+   space.section.gap.md apart: the title (typography.display.sm, centered; «Experience» and «Luxury» —
+   color.text.brand), the search form without its card — trip type and Class/Travelers in halves, the route, no dates
+   (they come after the destination — later, BACKLOG.md), «Check Your Price»; «or» and the call banner across the
+   width (call-deals.css); the Trustpilot rating with the dark logo. The lead, the lines and the badges are for
+   desktop. The order on the screen — grid areas; in the markup the text still comes first. The airline logos after
+   the hero go up onto the sheet by its corner (see logos.css). */
+.hero--home .hero__call-deals { display: none; }
+[data-breakpoint="mobile"] .hero--home {
+  min-height: 0;
+  padding: 0;
+}
+[data-breakpoint="mobile"] .hero--home .hero__media::after { background: var(--color-bg-scrim-dark-default); }
+[data-breakpoint="mobile"] .hero--home .hero__header { gap: var(--space-component-gap-sm); padding: var(--space-component-py-sm) var(--space-section-px-md); }
+[data-breakpoint="mobile"] .hero--home :is(.hero__logo-full, .hero__actions .dropdown:not(.hero__call), .hero__actions .button:not(.hero__menu-compact)) { display: none; }
+[data-breakpoint="mobile"] .hero--home .hero__logo-compact { display: flex; align-items: center; }
+[data-breakpoint="mobile"] .hero--home :is(.hero__call, .hero__menu-compact) { display: inline-flex; }
+[data-breakpoint="mobile"] .hero--home .hero__actions { gap: var(--space-component-gap-sm); }
+[data-breakpoint="mobile"] .hero--home .hero__body {
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "form" "rating";
+  gap: var(--space-section-gap-md);
+  padding: var(--space-section-py-md) var(--space-section-px-md) var(--space-section-py-xl);
+  border-radius: var(--shape-container-inset) var(--shape-container-inset) 0 0;
+  background: var(--color-bg-surface-glass-pressed);
+  -webkit-backdrop-filter: blur(var(--effect-backdrop-default));
+  backdrop-filter: blur(var(--effect-backdrop-default));
+  color: var(--color-text-primary);
+}
+[data-breakpoint="mobile"] .hero--home .hero__text { display: contents; }
+[data-breakpoint="mobile"] .hero--home .hero__title {
+  grid-area: title;
+  max-width: none;
+  font-family: var(--typography-display-sm-font-family);
+  font-size: var(--typography-display-sm-font-size);
+  font-weight: var(--typography-display-sm-font-weight);
+  line-height: var(--typography-display-sm-line-height);
+  letter-spacing: var(--typography-display-sm-letter-spacing);
+  text-align: center;
+}
+[data-breakpoint="mobile"] .hero--home .hero__accent { color: var(--color-text-brand); }
+[data-breakpoint="mobile"] .hero--home :is(.hero__divider, .hero__lead, .hero__badges, .hero__trustpilot:not(.hero__trustpilot--on-light)) { display: none; }
+[data-breakpoint="mobile"] .hero--home .hero__rating { grid-area: rating; justify-self: center; }
+[data-breakpoint="mobile"] .hero--home .hero__trustpilot--on-light { display: block; }
+[data-breakpoint="mobile"] .hero--home .hero__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-gap-md);
+  grid-area: form;
+  width: 100%;
+}
+[data-breakpoint="mobile"] .hero--home .search-form {
+  gap: var(--space-section-gap-md);
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+[data-breakpoint="mobile"] .hero--home .search-form__settings { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-container-gap-md); }
+[data-breakpoint="mobile"] .hero--home .search-form__settings .dropdown { min-width: 0; }
+[data-breakpoint="mobile"] .hero--home :is(.search-form__dates, .search-form__date) { display: none; }
+[data-breakpoint="mobile"] .hero--home .hero__call-deals { display: flex; }
+[data-breakpoint="mobile"] .hero--home .call-deals__link { align-self: stretch; justify-content: center; }
+/* Dark focus rings on the sheet; the header stays on the photo. */
+[data-breakpoint="mobile"] .hero--home .hero__body { --button-focus: var(--color-border-focus); }
+
+/* Home on tablet (.hero--home, #200; Figma: BCDS – Token Studio, Tablet Smaller 481-719, node 2012:36676; Tablet Small
+   720-840, node 2006:35727; Duo & Tablet 841-1199, node 2010:36273). Three layout steps inside tablet, from page.js
+   (data-tablet, size.breakpoint.tablet-*); the token values are the same on all three. Common: the scrim
+   color.bg.scrim.dark.default, the title typography.display.sm, white; the form column becomes the card of the search
+   form (color.bg.surface.default, shape.card, elevation.md, space.component.py.xl / px.xl, parts
+   space.component.gap.xl apart, size.container.width.400) and holds «or» and the call banner across its width; the
+   search form inside loses its own card (the card is the same on desktop, #202).
+   sm (481–719) and md (720–839) — one column in the middle: the title and the lead centered (up to size.text-width.md,
+   the lead space.component.gap.sm under the title), the form, the rating, the badges, space.section.gap.md apart; the
+   rating and the badges are one block, space.container.gap.md apart (#206); no lines. sm keeps the header of a phone: the full logo, the call link and the menu sm (.hero__menu-compact),
+   space.component.gap.sm apart; md — the desktop header (currency, phone, menu). On all three the logo shrinks when the
+   row is short (Figma: 36 high at 481, 48 at 720).
+   lg (840–1199) — two equal columns space.section.gap.xl apart: the text on the left (the title, the lead, a line, the
+   rating, the badges), the form on the right. The text is still first in the markup. */
+[data-breakpoint="tablet"] .hero--home .hero__media::after { background: var(--color-bg-scrim-dark-default); }
+[data-breakpoint="tablet"] .hero--home .hero__body { padding: var(--space-section-py-md) 0; }
+[data-breakpoint="tablet"] .hero--home .hero__title {
+  font-family: var(--typography-display-sm-font-family);
+  font-size: var(--typography-display-sm-font-size);
+  font-weight: var(--typography-display-sm-font-weight);
+  line-height: var(--typography-display-sm-line-height);
+  letter-spacing: var(--typography-display-sm-letter-spacing);
+}
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .hero__form {
+  --button-focus: var(--color-border-focus);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+  min-width: var(--size-container-width-240);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-default);
+  box-shadow: var(--elevation-md);
+  color: var(--color-text-primary);
+}
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .search-form {
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .hero__call-deals { display: flex; }
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .call-deals__link { align-self: stretch; justify-content: center; }
+
+/* sm and md: one column. */
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__body {
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "lead" "form" "rating" "badges";
+  justify-items: center;
+  gap: var(--space-section-gap-md);
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__text { display: contents; }
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__divider { display: none; }
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home :is(.hero__title, .hero__lead) { max-width: var(--size-text-width-md); text-align: center; }
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__title { grid-area: title; }
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__lead {
+  grid-area: lead;
+  margin-top: calc(var(--space-component-gap-sm) - var(--space-section-gap-md)); /* the lead goes on from the title */
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__rating { grid-area: rating; flex-wrap: wrap; justify-content: center; }
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__badges {
+  grid-area: badges;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: calc(var(--space-container-gap-md) - var(--space-section-gap-md)); /* one block with the rating (#206) */
+}
+
+/* The logo shrinks when the header row is short; sm: the header of a phone with the full logo. */
+[data-breakpoint="tablet"] .hero--home .hero__header { gap: var(--space-container-gap-md); }
+[data-breakpoint="tablet"] .hero--home .hero__logo { min-width: 0; }
+[data-breakpoint="tablet"] .hero--home .hero__logo-full { width: 100%; height: auto; }
+[data-tablet="sm"] .hero--home :is(.hero__actions .dropdown:not(.hero__call), .hero__actions .button:not(.hero__menu-compact)) { display: none; }
+[data-tablet="sm"] .hero--home :is(.hero__call, .hero__menu-compact) { display: inline-flex; }
+[data-tablet="sm"] .hero--home .hero__actions { flex: none; gap: var(--space-component-gap-sm); }
+
+/* lg: the text on the left, the form on the right. */
+[data-tablet="lg"] .hero--home .hero__body { grid-template-areas: "text form"; }
+[data-tablet="lg"] .hero--home .hero__title + .hero__divider { display: none; }
+[data-tablet="lg"] .hero--home .hero__lead { margin-top: calc(var(--space-component-gap-sm) - var(--space-section-gap-sm)); }
+[data-tablet="lg"] .hero--home .hero__badges { flex-wrap: wrap; }
+
+/* Home on desktop (#202; Figma: BCDS – Token Studio, Desktop 1200+, node 2006:35583): two equal columns with no gap,
+   each with its own padding space.section.py.md / px.md — the text starts space.section.px.md in from the logo, the
+   card stands in the middle of its column (100% of the column inside the padding, up to size.container.width.400,
+   at least size.container.width.240) and holds «or» and the call banner, as on tablet; the hero — nothing above the
+   header, space.section.py.sm below; the badges wrap when the row is short. The side
+   of the form — .hero--form-right (#201). */
+[data-breakpoint="desktop"] .hero--home { padding-bottom: var(--space-section-py-sm); }
+[data-breakpoint="desktop"] .hero--home .hero__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; } /* equal even when a row of the text is long */
+[data-breakpoint="desktop"] .hero--home .hero__text { padding: var(--space-section-py-md) var(--space-section-px-md); }
+[data-breakpoint="desktop"] .hero--home .hero__form {
+  width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md));
+  max-width: var(--size-container-width-400);
+  margin: var(--space-section-py-md) 0;
+}
+[data-breakpoint="desktop"] .hero--home .hero__badges { flex-wrap: wrap; }
+[data-breakpoint="desktop"] .hero--home .hero__rating { flex-wrap: wrap; }
+
+/* The header from 720 (tablet md, lg and desktop; #203; Figma: BCDS – Token Studio, Header, node 2006:35584): no
+   padding above it in the hero, its own space.component.py.xl above and below, the logo and the actions
+   space.component.gap.md apart; the logo — the 48 high picture of its own size (logo-business-class-48.svg), it still
+   shrinks when the row is short on tablet. */
+:is([data-tablet="md"], [data-tablet="lg"], [data-breakpoint="desktop"]) .hero--home { padding-top: 0; }
+:is([data-tablet="md"], [data-tablet="lg"], [data-breakpoint="desktop"]) .hero--home .hero__header {
+  gap: var(--space-component-gap-md);
+  padding: var(--space-component-py-xl) 0;
+}
+
+/* The badges of the Home hero on tablet and desktop (#204, #205, #207; Figma: Badges, node 2018:37320): ARC, IATAN,
+   IATA, BBB — pictures of their own size with no frame around them, space.container.gap.lg apart in the row,
+   space.section.gap.sm between the rows when they wrap, space.container.py.xs above and below the row. */
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .hero__badges {
+  gap: var(--space-section-gap-sm) var(--space-container-gap-lg);
+  padding: var(--space-container-py-xs) 0;
+}
+
+/* On tablet and desktop the airline logos after the Home hero go up onto it by their corner radius (#209, logos.css):
+   the hero is that much taller, so its visible part is still the screen, up to size.container.height.840 (in Figma —
+   880 with 40 under the sheet). */
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home { min-height: calc(min(100vh, var(--size-container-height-840)) + var(--shape-container-inset)); }
+[data-breakpoint="desktop"] .hero--home { min-height: calc(min(100vh, var(--size-container-height-840)) + var(--shape-container-flush)); }

@@ -1,0 +1,70 @@
+/* Quote — words of a known person with a round photo, the name and who they are (Figma: Custom Landing Page, Trust
+   Section, Review, node 1140:4764; #147). Not interactive. Surface — default | .quote--inverse (on a dark section).
+   Markup: <figure class="quote [quote--inverse]">
+             <img class="quote__photo" src="…" alt="">   the name is in the caption
+             <div class="quote__body">
+               <blockquote class="quote__text"><p>…</p></blockquote>
+               <figcaption class="quote__author"><span class="quote__name">Ed Westwick</span>
+                 <span class="quote__role">Actor and musician</span></figcaption>
+             </div>
+           </figure>
+   Semantic tokens only (#82). */
+
+.quote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-lg);
+  width: 100%;
+  margin: 0;
+}
+.quote__photo {
+  flex: none;
+  height: var(--size-container-height-160);
+  aspect-ratio: var(--size-media-1x1);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.quote__body {
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  gap: var(--space-component-gap-md);
+  min-width: 0;
+}
+.quote__text {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+.quote__text p { margin: 0; }
+/* The line between the words and the author (Figma: Divider). */
+.quote__author {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xs);
+  padding-top: var(--space-component-gap-md);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+.quote__name {
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.quote__role {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.quote--inverse .quote__text, .quote--inverse .quote__name { color: var(--color-text-inverse-primary); }
+.quote--inverse .quote__role { color: var(--color-text-inverse-secondary); }
+.quote--inverse .quote__author { border-top-color: var(--color-border-inverse-subtle); }
