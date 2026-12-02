@@ -29,18 +29,26 @@ const isNav = (menu) => menu.tagName === 'NAV';
 // First letters search the caption ("Customer Service"), or the label, or the whole text.
 const nameOf = (option) => (option.querySelector('.menu__caption, .menu__label') ?? option).textContent.trim().toLowerCase();
 
-// While hidden the menu's height is 0: it goes below.
+// Placed before it shows (beforetoggle), so the first frame is already in place: a closed popover is display: none
+// and measures 0, so for the measurement it is laid out for a moment (not painted). Measured at 0 wide, a menu at the
+// right edge of the screen showed from the button's left edge and jumped left a frame later (#220).
 function place() {
   const menu = menuOf(opener);
   if (!menu) return;
   const anchor = (opener.closest('.input__field') ?? opener).getBoundingClientRect();
+  menu.style.setProperty('--menu-anchor-width', `${anchor.width}px`);
+  const closed = !menu.matches(':popover-open');
+  if (closed) menu.style.display = 'grid';
+  const width = menu.offsetWidth;
+  const tall = menu.scrollHeight;
+  if (closed) menu.style.display = '';
   const height = document.documentElement.clientHeight;
   const below = height - anchor.bottom;
-  const up = menu.scrollHeight > below && anchor.top > below + 1; // equal room (to a fraction of a pixel) — below
+  const up = tall > below && anchor.top > below + 1; // equal room (to a fraction of a pixel) — below
   menu.style.setProperty('--menu-room', `${up ? anchor.top : below}px`);
-  menu.style.setProperty('--menu-anchor-width', `${anchor.width}px`);
-  const left = anchor.left + menu.offsetWidth > document.documentElement.clientWidth
-    ? Math.max(0, anchor.right - menu.offsetWidth) // no room on the right: the right edges meet
+  menu.dataset.placement = up ? 'above' : 'below'; // the side it slides in from (menu.css)
+  const left = anchor.left + width > document.documentElement.clientWidth
+    ? Math.max(0, anchor.right - width) // no room on the right: the right edges meet
     : anchor.left;
   // A floating button (floating-menu.js, #217) stays on the screen: its menu is fixed too, in screen coordinates.
   const fixed = getComputedStyle(opener).position === 'fixed';
