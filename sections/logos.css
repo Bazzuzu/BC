@@ -27,7 +27,7 @@
 /* After the Home hero (#199 mobile, #209 tablet and desktop; Figma: BCDS – Token Studio, Mobile, Key Airlines; Container,
    node 2024:37787): the section is a white sheet with rounded top corners that goes up onto the hero by its corner
    (the margin is the radius below zero, counted from the token) and lies over it (layer.raised); padding
-   space.section.py.md / px.md; the heading — color.text.tertiary. The radius — shape.container.inset (24) on mobile and
+   space.section.py.md / px.md; the heading — below (#222). The radius — shape.container.inset (24) on mobile and
    tablet, shape.container.flush (40) on desktop: in Figma radius/xl, 24 / 24 / 40. The hero is that much taller, so
    its visible part keeps its height (hero.css). */
 .hero--home + .logos {
@@ -39,8 +39,14 @@
   border-radius: var(--logos-sheet-radius) var(--logos-sheet-radius) 0 0;
 }
 [data-breakpoint="desktop"] .hero--home + .logos { --logos-sheet-radius: var(--shape-container-flush); }
-.hero--home + .logos .heading-group__title { color: var(--color-text-tertiary); }
-/* Desktop (#210; Figma: Minor components, node 2024:37826): the logos are space.container.gap.xl (64) apart and stand
-   in the centre, not spread to the edges; the row does not fit — it runs as before (marquee.js reads the gap). */
-[data-breakpoint="desktop"] .hero--home + .logos .marquee { --marquee-gap: var(--space-container-gap-xl); }
+/* The heading (#222; Figma: BC Offline – Home page, Minor components, node 8940:22181): the heading group xs
+   (typography.title.md) in color.text.secondary; on desktop space.section.gap.sm above the logos. */
+.hero--home + .logos .heading-group__title { color: var(--color-text-secondary); }
+[data-breakpoint="desktop"] .hero--home + .logos .logos__inner { gap: var(--space-section-gap-sm); }
+/* Desktop: space.section.py.sm (40) above and below, as in Figma (#222; in Figma the token is space/section/px/sm). */
+[data-breakpoint="desktop"] .hero--home + .logos { padding-block: var(--space-section-py-sm); }
+/* The logos are space.container.gap.xl apart on every width — 32 / 48 / 64, one token scaling by itself (#223; desktop —
+   #210, Figma: Minor components, node 2024:37826). On desktop they stand in the centre, not spread to the edges; the
+   row does not fit — it runs as before (marquee.js reads the gap). */
+.hero--home + .logos .marquee { --marquee-gap: var(--space-container-gap-xl); }
 [data-breakpoint="desktop"] .hero--home + .logos .marquee:not([data-marquee="run"]) .marquee__list { justify-content: center; }
