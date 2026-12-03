@@ -102,13 +102,35 @@ document.addEventListener('scroll', (event) => {
 // A tab shows another row of the box, or a panel with carousels that were hidden (unmeasured) until now (#152).
 document.addEventListener('tabs-change', (event) => {
   const box = event.target.closest('[data-carousel]');
-  if (box) update(box);
-  event.detail.panel?.querySelectorAll('[data-carousel]').forEach(update);
+  if (box) refresh(box);
+  event.detail.panel?.querySelectorAll('[data-carousel]').forEach(refresh);
 });
+
+// Whole columns (#242; data-carousel-fit on the box — pages of small cards): a row of pages shows as many whole columns of cards as fit — three, two or
+// one (carousel.css). A card fits when the column is not narrower than its narrowest width (min-content); the widest
+// such width of the shown row decides for the box (all its rows have one width). One column — as wide as the row.
+// Not on scroll: measuring lays the cards out again.
+function fit(box) {
+  if (!box.hasAttribute('data-carousel-fit')) return;
+  const row = shownRow(box);
+  if (!row?.matches('.carousel--pages') || !row.clientWidth) return;
+  const cards = [...row.querySelectorAll('.carousel__page > li')];
+  const min = Math.max(...cards.map((card) => {
+    card.style.width = 'min-content';
+    const width = card.offsetWidth;
+    card.style.width = '';
+    return width;
+  }));
+  const gap = parseFloat(getComputedStyle(row.querySelector('.carousel__page')).columnGap);
+  const columns = Math.min(3, Math.max(1, Math.floor((row.clientWidth + gap) / (min + gap))));
+  box.dataset.carouselColumns = columns;
+  box.querySelectorAll('.carousel--pages').forEach((each) => each.style.setProperty('--carousel-column', `${row.clientWidth}px`));
+}
 
 // Rows arrive with the page (innerHTML), are already there on a standalone page (home-page.html, #154) and change
 // width with the window.
-new MutationObserver(() => document.querySelectorAll('[data-carousel]').forEach(update))
+const refresh = (box) => { fit(box); update(box); };
+new MutationObserver(() => document.querySelectorAll('[data-carousel]').forEach(refresh))
   .observe(document.body, { childList: true, subtree: true });
-addEventListener('resize', () => document.querySelectorAll('[data-carousel]').forEach(update));
-document.querySelectorAll('[data-carousel]').forEach(update);
+addEventListener('resize', () => document.querySelectorAll('[data-carousel]').forEach(refresh));
+document.querySelectorAll('[data-carousel]').forEach(refresh);
