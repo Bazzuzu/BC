@@ -10,6 +10,17 @@
                </button>
              </div>
    Range:    <div class="input-pair" role="group" aria-label="Travel dates"> two .input.date without icon </div>
+   Range in one field (#230; Figma: BCDS – Token Studio, Search form, node 2094:41121) — one button with both dates
+   and the calendar icon, it opens the range calendar and follows it while it is open (date.js):
+             <div class="input input--strong [input--lg] date date--range">
+               <span class="input__label" id="id-label">Travel dates</span>
+               <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range"
+                       aria-labelledby="id-label id-value">
+                 <span class="input__value" id="id-value">Fri, Nov 20 — Wed, Nov 25</span>
+                 <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
+               </button>
+             </div>
+             The return not chosen yet is left out: "Fri, Nov 20 —". The look is the one-date field's.
    Accessibility (AGENTS.md «Доступность»): the name is the label and the value ("Departure Fri, Nov 20"); the field
    opens the calendar dialog (calendar.css, date.js). Semantic tokens only (#82). */
 

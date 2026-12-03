@@ -98,19 +98,12 @@
                 </button>
               </div>
             </div>
-            <div class="input-pair search-form__dates" role="group" aria-label="Travel dates">
-              <div class="input input--strong input--lg date">
-                <span class="input__label" id="search-departure-label">Departure</span>
-                <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range" aria-labelledby="search-departure-label search-departure-value">
-                  <span class="input__value" id="search-departure-value">Fri, Nov 20</span>
-                </button>
-              </div>
-              <div class="input input--strong input--lg date">
-                <span class="input__label" id="search-return-label">Return</span>
-                <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range" aria-labelledby="search-return-label search-return-value">
-                  <span class="input__value" id="search-return-value">Wed, Nov 25</span>
-                </button>
-              </div>
+            <div class="input input--strong input--lg date date--range search-form__dates">
+              <span class="input__label" id="search-dates-label">Travel dates</span>
+              <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range" aria-labelledby="search-dates-label search-dates-value">
+                <span class="input__value" id="search-dates-value">Fri, Nov 20 — Wed, Nov 25</span>
+                <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="input input--strong input--lg date search-form__date" hidden>
               <span class="input__label" id="search-date-label">Departure</span>

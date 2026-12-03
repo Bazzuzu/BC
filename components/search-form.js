@@ -3,11 +3,10 @@
 // before the new departure moves to the departure day. The search itself is not wired: the submit button only stops
 // the page reload. Pages are inserted into index.html, so events are delegated.
 
-const parse = (value) => { const [y, m, d] = value.split('-').map(Number); return new Date(y, m - 1, d); };
-const short = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: '2-digit' });
+// The range is two fields (.input-pair) or one field with both dates (.date--range, #230).
+import { fill } from './date.js';
 
 const calendarOf = (field) => document.getElementById(field.querySelector('.input__field').getAttribute('aria-controls'));
-const show = (field, value) => { field.querySelector('.input__value').textContent = short.format(parse(value)); };
 
 document.addEventListener('menu-change', (event) => {
   const { opener, option } = event.detail;
@@ -18,18 +17,17 @@ document.addEventListener('menu-change', (event) => {
   const oneDate = option.dataset.value !== 'RT';
   if (single.hidden === !oneDate) return; // the same kind of dates
 
-  const [departure, ret] = range.querySelectorAll('.input');
-  const rangeCalendar = calendarOf(departure);
+  const rangeField = range.querySelector('.input__field');
+  const rangeCalendar = calendarOf(range);
   const singleCalendar = calendarOf(single);
   if (oneDate) {
     singleCalendar.dataset.start = rangeCalendar.dataset.start;
-    show(single, singleCalendar.dataset.start);
+    fill(single.querySelector('.input__field'), singleCalendar.dataset.start);
   } else {
     const start = singleCalendar.dataset.start;
     rangeCalendar.dataset.start = start;
     if (!rangeCalendar.dataset.end || rangeCalendar.dataset.end < start) rangeCalendar.dataset.end = start;
-    show(departure, start);
-    show(ret, rangeCalendar.dataset.end);
+    fill(rangeField, start, rangeCalendar.dataset.end);
   }
   range.hidden = oneDate;
   single.hidden = !oneDate;

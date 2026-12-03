@@ -6,6 +6,8 @@
              <div class="search-form__settings"> trip type dropdown, Class/Travelers dropdown </div>
              <div class="input-pair input-pair--stacked route" role="group" aria-label="Route"> … </div>
              <div class="input-pair search-form__dates" role="group" aria-label="Travel dates"> Departure, Return </div>
+             or one field with both dates (Home, #230):
+             <div class="input input--strong input--lg date date--range search-form__dates"> Travel dates </div>
              <div class="input input--strong input--lg date search-form__date" hidden> Departure, one date </div>
              <button class="button button--lg button--shadow-md search-form__submit" type="submit">
                <span class="button__label">Check Your Price</span></button>

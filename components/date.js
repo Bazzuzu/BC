@@ -2,12 +2,33 @@
 // focus return, #102); days choose a date or a range, the confirm button writes the dates to the fields. Keyboard in
 // the calendar: arrows ±1 day / ±1 week, Home / End — start / end of the week, Page Up / Page Down — ±1 month; one day
 // is in the Tab order (roving tabindex). Pages are inserted into index.html, so events are delegated.
+// Range in one field (.date--range, #230): the field shows both dates and follows the calendar while it is open —
+// every chosen day is in the field at once; the return not chosen yet is left out ("Fri, Nov 20 —"). Closed without
+// confirm, the field goes back to the dates it had.
 
 const iso = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 const parse = (value) => { const [y, m, d] = value.split('-').map(Number); return new Date(y, m - 1, d); };
 const shift = (value, days, months = 0) => { const d = parse(value); d.setMonth(d.getMonth() + months, d.getDate() + days); return iso(d); };
 const short = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: '2-digit' });
 const full = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+// Writes dates to a date field (its .input__field button): one field with the range gets both, the dash stays
+// until the return is chosen; other fields — one date each, the halves of a pair in order.
+export function fill(field, start, end) {
+  if (!start) return;
+  if (field.closest('.date--range')) {
+    field.querySelector('.input__value').textContent = `${short.format(parse(start))} —${end ? ` ${short.format(parse(end))}` : ''}`;
+    return;
+  }
+  const group = field.closest('.input-pair') ?? field;
+  const dates = [start, end];
+  group.querySelectorAll('.input__value').forEach((value, i) => { if (dates[i]) value.textContent = short.format(parse(dates[i])); });
+}
+
+// The range field follows the calendar while it is open (#230).
+const follow = (dialog) => {
+  if (dialog.opener?.closest('.date--range')) fill(dialog.opener, dialog.dataset.start, dialog.dataset.end);
+};
 
 // Marks the chosen days, the band between them, the names and the summary.
 function render(dialog) {
@@ -28,6 +49,7 @@ function render(dialog) {
   if (values[0]) values[0].textContent = start ? short.format(parse(start)) : 'Add date';
   if (values[1]) values[1].textContent = end ? short.format(parse(end)) : 'Add date';
   values.forEach((value) => value.classList.remove('is-invalid'));
+  follow(dialog);
 }
 
 function focusDay(dialog, date) {
@@ -63,6 +85,7 @@ document.addEventListener('modal-close', (event) => {
   dialog.dataset.start = start;
   if (end) dialog.dataset.end = end;
   else delete dialog.dataset.end;
+  follow(dialog);
 });
 
 document.addEventListener('click', (event) => {
@@ -89,10 +112,7 @@ document.addEventListener('click', (event) => {
     }
     dialog.confirmed = true;
     // The dates go to the field (or the range) the dialog was opened from.
-    const group = dialog.opener.closest('.input-pair') ?? dialog.opener;
-    const fields = group.querySelectorAll('.input__value');
-    const dates = [dialog.dataset.start, dialog.dataset.end];
-    fields.forEach((value, i) => { if (dates[i]) value.textContent = short.format(parse(dates[i])); });
+    fill(dialog.opener, dialog.dataset.start, dialog.dataset.end);
     dialog.close();
   }
 });
