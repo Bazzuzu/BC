@@ -33,6 +33,10 @@
 /* Material airplanemode_active (an airport) and apartment (a city, all airports), 20 px (Figma: node 1794:3196). */
 .icon--airplane { -webkit-mask-image: url(airplane.svg); mask-image: url(airplane.svg); }
 .icon--apartment { -webkit-mask-image: url(apartment.svg); mask-image: url(apartment.svg); }
+/* Material flight_takeoff — an airport in Flying from, 20 px (Figma: BCDS – Token Studio, node 1794:3265; #228). */
+.icon--flight-takeoff { -webkit-mask-image: url(flight-takeoff.svg); mask-image: url(flight-takeoff.svg); }
+/* Material flight_land — an airport in Going to, 20 px (Figma: BCDS – Token Studio, node 1794:3265; #229). */
+.icon--flight-land { -webkit-mask-image: url(flight-land.svg); mask-image: url(flight-land.svg); }
 
 /* Material swap_vert 24 px and swap_horiz 20 px (Figma: RouteInput, node 141:2668). */
 .icon--swap-vert { -webkit-mask-image: url(swap-vert.svg); mask-image: url(swap-vert.svg); }

@@ -95,8 +95,8 @@
 
 /* The video dialog: the shared modal (#102), as wide as the content allows; the player 16:9 under a header with the
    name and the close button. A low window makes the player lower — YouTube letterboxes the video. */
-.video-dialog[open] {
-  display: flex;
+.video-dialog[open] { display: flex; } /* the layout stays while it closes (modal.css, #228) */
+.video-dialog {
   flex-direction: column;
   width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md));
   max-width: var(--size-content-max-width);

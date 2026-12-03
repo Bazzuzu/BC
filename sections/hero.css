@@ -269,7 +269,7 @@
    space.section.gap.md apart: the title (typography.display.sm, centered; «Experience» and «Luxury» —
    color.text.brand), the search form without its card — trip type and Class/Travelers in halves, the route, no dates
    (they come after the destination — later, BACKLOG.md), «Check Your Price»; «or» and the call banner across the
-   width (call-deals.css); the Trustpilot rating with the dark logo. The lead, the lines and the badges are for
+   (call-deals.css: as wide as its content, centered; #225); the Trustpilot rating with the dark logo. The lead, the lines and the badges are for
    desktop. The order on the screen — grid areas; in the markup the text still comes first. The airline logos after
    the hero go up onto the sheet by its corner (see logos.css). */
 .hero--home .hero__call-deals { display: none; }
@@ -329,7 +329,6 @@
 [data-breakpoint="mobile"] .hero--home .search-form__settings .dropdown { min-width: 0; }
 [data-breakpoint="mobile"] .hero--home :is(.search-form__dates, .search-form__date) { display: none; }
 [data-breakpoint="mobile"] .hero--home .hero__call-deals { display: flex; }
-[data-breakpoint="mobile"] .hero--home .call-deals__link { align-self: stretch; justify-content: center; }
 /* Dark focus rings on the sheet; the header stays on the photo. */
 [data-breakpoint="mobile"] .hero--home .hero__body { --button-focus: var(--color-border-focus); }
 
@@ -377,7 +376,6 @@
   box-shadow: none;
 }
 :is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .hero__call-deals { display: flex; }
-:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .call-deals__link { align-self: stretch; justify-content: center; }
 
 /* sm and md: one column. */
 :is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__body {

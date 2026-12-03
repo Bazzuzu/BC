@@ -3,16 +3,19 @@
    button (icon-secondary), search field (.input--lg.input--strong), then sections of places, or the search results.
    Flying from: Recent locations (up to 3, Clear) and Based on your location (up to 7 nearest airports).
    Going to: Recent destinations (up to 7, Clear) and Popular destinations (7 from the departure).
-   An option: icon (city — apartment, airport — airplane), city and country, airport, code; choosing it writes
+   An option: icon (city — apartment, airport — flight-takeoff in Flying from (#228), flight-land in Going to (#229)), city and country, airport, code; choosing it writes
    "City (CODE)" to the field. Behavior and mock data — airport.js. Semantic tokens only (#82). */
 
-.airport { width: var(--size-container-width-400); }
-.airport[open] {
-  display: flex;
+.airport {
+  width: var(--size-container-width-400);
   flex-direction: column;
   gap: var(--space-component-gap-md);
   padding: var(--space-component-py-md) 0 var(--space-component-py-md) var(--space-component-px-md);
 }
+.airport[open] { display: flex; } /* the layout stays on the dialog while it closes (modal.css, #228) */
+/* Tablet and desktop (#228): the dialog holds on to the top, space.section.py.md from it, and its height changes
+   downwards only — the search field under the typing hand stays put. Mobile — the bottom panel (modal.css). */
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .airport { margin-block: var(--space-section-py-md) auto; }
 /* The right padding is on the parts, so the scroll area reaches the edge and its scrollbar sits 4 from it (#107). */
 .airport__header, .airport > .input { margin-right: var(--space-component-px-md); }
 
@@ -188,7 +191,7 @@
 }
 
 /* Mobile (the bottom panel — modal.css): the last row clears the iPhone home indicator. */
-[data-breakpoint="mobile"] .airport[open] { padding-bottom: max(var(--space-component-py-md), env(safe-area-inset-bottom)); }
+[data-breakpoint="mobile"] .airport { padding-bottom: max(var(--space-component-py-md), env(safe-area-inset-bottom)); }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) { .airport__option, .airport__icon .icon { transition: none; } }

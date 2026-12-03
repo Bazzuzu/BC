@@ -65,7 +65,7 @@
   white-space: nowrap;
   text-decoration: none; /* also on <a class="button"> */
   cursor: pointer;
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-move);
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move);
 }
 
 /* Hit area at least the touch target, whatever the visible size. */
@@ -91,6 +91,8 @@
   width: var(--button-icon-size);
   height: var(--button-icon-size);
   background-color: var(--button-icon);
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move),
+    translate var(--motion-duration-normal) var(--motion-easing-move);
 }
 
 /* Optical alignment: the side with the icon gets less padding. */
@@ -131,6 +133,15 @@
 
 /* States; aria-disabled looks like disabled but keeps the button focusable (the page must also block the click). */
 .button:hover:not(:disabled, [aria-disabled="true"]), .button.is-hover { background: var(--button-bg-hover); }
+/* A trailing chevron-right ("go on") goes space.component.gap.2xs right on hover and back when pressed (#227);
+   only with a real pointer, no movement with prefers-reduced-motion. The color changes over
+   motion.duration.normal (#227). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:disabled, [aria-disabled="true"]) > .button__label + .icon--chevron-right,
+  .button.is-hover > .button__label + .icon--chevron-right { translate: var(--space-component-gap-2xs) 0; }
+}
+.button:active > .button__label + .icon--chevron-right,
+.button.is-pressed > .button__label + .icon--chevron-right { translate: 0; }
 .button:active:not(:disabled, [aria-disabled="true"]), .button.is-pressed { background: var(--button-bg-pressed); }
 
 /* The offset leaves a gap, so the ring shows on dark buttons too. */
@@ -236,7 +247,7 @@
 }
 
 /* Accessibility */
-@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .button, .button__icon { transition: none; } }
 
 /* Forced colors (Windows high contrast) drop backgrounds and box-shadow: the shape comes from a border in system
    colors; mask icons get a system color, otherwise their background would be dropped too. */

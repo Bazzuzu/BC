@@ -14,7 +14,8 @@
    between days. Semantic tokens only (#82). */
 
 .calendar { min-height: min(var(--size-container-height-640), var(--modal-space)); }
-.calendar[open], .calendar--preview { display: grid; grid-template-rows: auto 1fr auto; }
+.calendar, .calendar--preview { grid-template-rows: auto 1fr auto; }
+.calendar[open], .calendar--preview { display: grid; } /* the layout stays while it closes (modal.css, #228) */
 
 /* Header: the close button, then the week days over the columns. */
 .calendar__header {

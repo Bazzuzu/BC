@@ -6,6 +6,7 @@
 // (New York in the sandbox), recent lists live in memory.
 
 import { setPlace } from './route.js';
+import { resize } from './modal.js';
 
 const ALL = 'City, All Airports';
 const PLACES = [
@@ -58,9 +59,12 @@ const LIMIT = { from: 3, to: 7 };
 const codeOf = (value) => value?.match(/\(([A-Z]{3})\)$/)?.[1];
 const cityOf = (field) => byCode(codeOf(field?.dataset.value))?.city;
 
+// The airport icon follows the dialog: Flying from — flight-takeoff (#228), Going to — flight-land (#229).
+let airportIcon = 'flight-takeoff';
+
 function option(place) {
   const name = `${place.city}, ${place.country}, ${place.name}, ${place.code}`;
-  const icon = place.name === ALL ? 'apartment' : 'airplane'; // a city with all its airports, or one airport
+  const icon = place.name === ALL ? 'apartment' : airportIcon; // a city with all its airports, or one airport
   return `<li><button class="airport__option" type="button" data-code="${place.code}" aria-label="${name}">
     <span class="airport__icon"><span class="icon icon--${icon}" aria-hidden="true"></span></span>
     <span class="airport__place"><span class="airport__city">${place.city}, ${place.country}</span><span class="airport__name">${place.name}</span></span>
@@ -76,6 +80,7 @@ function section(id, title, places, clear) {
 
 function render(dialog) {
   const { kind } = dialog.opener.dataset;
+  airportIcon = kind === 'from' ? 'flight-takeoff' : 'flight-land';
   const route = dialog.opener.closest('.route');
   const other = route?.querySelectorAll('.route__field')[kind === 'from' ? 1 : 0];
   const avoid = cityOf(other);
@@ -112,7 +117,9 @@ document.addEventListener('modal-opened', (event) => {
 });
 
 document.addEventListener('input', (event) => {
-  if (event.target.matches('.airport__query')) render(event.target.closest('dialog'));
+  if (!event.target.matches('.airport__query')) return;
+  const dialog = event.target.closest('dialog');
+  resize(dialog, () => render(dialog)); // the height follows the results smoothly (#228)
 });
 
 document.addEventListener('click', (event) => {
@@ -121,7 +128,7 @@ document.addEventListener('click', (event) => {
   const clear = event.target.closest('.airport__clear');
   if (clear) {
     recent[clear.dataset.clear] = [];
-    render(dialog);
+    resize(dialog, () => render(dialog));
     dialog.querySelector('.airport__query').focus();
     return;
   }

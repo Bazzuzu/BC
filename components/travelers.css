@@ -35,8 +35,8 @@
 .dropdown.travelers-dropdown { width: auto; }
 
 .travelers { width: var(--size-container-width-400); }
-.travelers[open], .travelers--preview {
-  display: flex;
+.travelers[open], .travelers--preview { display: flex; } /* the layout stays while it closes (modal.css, #228) */
+.travelers, .travelers--preview {
   flex-direction: column;
   gap: var(--space-component-gap-md);
   padding: var(--space-component-py-2xl) var(--space-component-px-md) var(--space-component-py-md);

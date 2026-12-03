@@ -17,8 +17,13 @@
                <span class="call-deals__call"><span class="icon icon--call" aria-hidden="true"></span></span>
              </a>
            </div>
-   The link's name is its text: "Call Us 888-315-7838 for an exclusive discount". The photo is decorative. Hover and
-   pressed — not in the design yet (BACKLOG.md). Semantic tokens only (#82). */
+   The link's name is its text: "Call Us 888-315-7838 for an exclusive discount". The photo is decorative.
+   Width: always as wide as its content, centered — no full-width variant (#225).
+   Hover and pressed (#224; not in the design yet): the background is the action pair color.bg.action.positive.subtle.*
+   (default = color.bg.surface.positive) — a touch darker on hover, darker again when pressed; on hover the link goes
+   space.component.gap.2xs up, motion.duration.normal motion.easing.move (#226), back down when pressed. Hover only where there is
+   a real pointer (hover: hover) — a tap does not leave it stuck. prefers-reduced-motion — the color changes, no
+   movement and no transition. Semantic tokens only (#82). */
 
 .call-deals {
   display: flex;
@@ -54,9 +59,21 @@
   padding: var(--space-component-py-xs) var(--space-component-px-xs);
   border: var(--size-border-default) solid var(--color-border-positive);
   border-radius: var(--shape-button);
-  background: var(--color-bg-surface-positive);
+  background: var(--color-bg-action-positive-subtle-default);
   color: var(--color-text-primary);
   text-decoration: none;
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move),
+    translate var(--motion-duration-normal) var(--motion-easing-move);
+}
+@media (hover: hover) {
+  .call-deals__link:hover, .call-deals__link.is-hover {
+    background: var(--color-bg-action-positive-subtle-hover);
+    translate: 0 calc(var(--space-component-gap-2xs) - var(--space-component-gap-2xs) - var(--space-component-gap-2xs));
+  }
+}
+.call-deals__link:active, .call-deals__link.is-pressed {
+  background: var(--color-bg-action-positive-subtle-pressed);
+  translate: 0;
 }
 .call-deals__link:focus-visible {
   outline: var(--size-focus-ring-width) solid var(--color-border-focus);
@@ -96,6 +113,10 @@
 .call-deals__call .icon { width: var(--size-icon-md); height: var(--size-icon-md); }
 
 /* Accessibility: forced colors drop the background — the line stays; the icon mask gets a system color. */
+@media (prefers-reduced-motion: reduce) {
+  .call-deals__link { transition: none; }
+  .call-deals__link:is(:hover, .is-hover) { translate: 0; }
+}
 @media (forced-colors: active) {
   .call-deals__call .icon { forced-color-adjust: none; background-color: LinkText; }
 }
