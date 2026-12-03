@@ -462,6 +462,10 @@
   margin: var(--space-section-py-md) 0;
 }
 [data-breakpoint="desktop"] .hero--home .hero__badges { flex-wrap: wrap; }
+/* Trip type and Class/Travelers — equal halves of the row on tablet and desktop (#236), as on mobile: a long text ends with an ellipsis, the
+   full one is in the name of the button. */
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .search-form__settings { display: grid; grid-template-columns: 1fr 1fr; }
+:is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .search-form__settings .dropdown { min-width: 0; }
 [data-breakpoint="desktop"] .hero--home .hero__rating { flex-wrap: wrap; }
 
 /* The header from 720 (tablet md, lg and desktop; #203; Figma: BCDS – Token Studio, Header, node 2006:35584): no
