@@ -8,7 +8,14 @@
                <span class="route-list__text">New York (JFK) to London (LHR)</span>
                <span class="icon icon--chevron-right route-list__icon" aria-hidden="true"></span></a></li> … </ul> × 3
            </div>
-   The name of a link is its text; the chevron is hidden. Hover — the route underlined. Semantic tokens only (#82). */
+   The name of a link is its text; the chevron is hidden. Hover — the route underlined.
+   Mobile (#240): the routes of all columns flow down, up to twelve in a column (route-list.js marks the first route
+   of every column — no line above it), the columns are swiped (snap to a column); one column fills the row, more —
+   size.container.width.280 each, the next shows at the edge. space.container.gap.lg between columns, no line. The
+   lists of the desktop columns stay in the markup (display: contents).
+   Tablet sm and md (#241): two columns, the routes go left to right, row by row (the markup order); the rows line up
+   across both columns, a line between rows; the line between the columns — in the middle of the gap, as on desktop.
+   The first row — the first two routes of the first list (it has at least two). Semantic tokens only (#82). */
 
 .route-list {
   display: grid;
@@ -65,6 +72,58 @@
   outline: var(--size-focus-ring-width) solid var(--color-border-focus);
   outline-offset: var(--size-focus-ring-offset);
 }
+
+/* Tablet sm and md (#241). */
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list {
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 0;
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: var(--size-border-default) solid var(--color-border-subtle);
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list__column { display: contents; }
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list__column + .route-list__column::before { content: none; }
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list__column > li {
+  margin-top: var(--space-container-gap-xs);
+  padding-top: var(--space-container-gap-xs);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .route-list__column:first-child > li:nth-child(-n + 2) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Mobile (#240). The padding — room for the focus ring, which the scrolling row would clip. */
+[data-breakpoint="mobile"] .route-list {
+  grid-template-columns: none;
+  grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto auto; /* twelve: ROWS in route-list.js */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--size-container-width-280), 1fr);
+  gap: 0 var(--space-container-gap-lg);
+  width: auto;
+  margin: calc(var(--size-focus-ring-width) + var(--size-focus-ring-offset) - var(--size-focus-ring-width) - var(--size-focus-ring-offset) - var(--size-focus-ring-width) - var(--size-focus-ring-offset));
+  padding: calc(var(--size-focus-ring-width) + var(--size-focus-ring-offset));
+  overflow-x: auto;
+  scroll-padding-inline: calc(var(--size-focus-ring-width) + var(--size-focus-ring-offset));
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+[data-breakpoint="mobile"] .route-list__column { display: contents; }
+[data-breakpoint="mobile"] .route-list__column + .route-list__column::before { content: none; }
+[data-breakpoint="mobile"] .route-list__column > li {
+  margin-top: var(--space-container-gap-xs);
+  padding-top: var(--space-container-gap-xs);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+  scroll-snap-align: start;
+}
+[data-breakpoint="mobile"] .route-list__column > [data-column-start] { margin-top: 0; padding-top: 0; border-top: 0; }
 
 @media (forced-colors: active) {
   .route-list__icon { forced-color-adjust: none; background-color: LinkText; }

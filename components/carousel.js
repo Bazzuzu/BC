@@ -20,9 +20,16 @@ function showPage(dots, row, end) {
   if (dots.children.length !== items.length) {
     dots.replaceChildren(...items.map(() => Object.assign(document.createElement('span'), { className: 'carousel-dots__dot' })));
   }
+  // The shown page — the one most in view: a page wider than the row (columns of cards on mobile, #239) is still
+  // the current one while its last column is in view.
+  const box = row.getBoundingClientRect();
+  const inView = (item) => {
+    const r = item.getBoundingClientRect();
+    return Math.min(r.right, box.right) - Math.max(r.left, box.left);
+  };
   const shown = !items.length ? null
     : row.scrollLeft >= end - 1 ? items.at(-1)
-    : items[Math.round(row.scrollLeft / stepOf(row, items[0]))];
+    : items.reduce((best, item) => (inView(item) > inView(best) ? item : best));
   const current = shown ? Number(shown.dataset.carouselIndex) : 0;
   [...dots.children].forEach((dot, i) => dot.toggleAttribute('data-current', i === current));
   dots.setAttribute('aria-label', `Page ${current + 1} of ${items.length}`);

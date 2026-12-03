@@ -4,7 +4,7 @@
    column size.container.width.640 (padding space.container.px.xl on the left, space.container.py.xl above and below,
    parts space.container.gap.lg apart) — the heading group lg and the form, both up to size.container.width.480; on
    the right the picture of a phone, covering the rest of the box. The form: the text field lg (#89) and the primary
-   button md with arrow-right in a row, space.component.gap.lg apart; under them the note typography.body.sm
+   button md without an icon (#237) in a row, space.component.gap.lg apart; under them the note typography.body.sm
    color.text.secondary with the link to the Privacy Policy (color.text.primary, underlined).
    The section has no padding on top: it follows the section above it (Figma), below — space.section.py.md.
    Markup: <section class="section subscription" aria-labelledby="title">

@@ -7,7 +7,7 @@
                <ul class="contact__cards" aria-label="Ways to contact us"> <li class="icon-card icon-card--light"> … </li> × 3 </ul>
              </div>
            </section>
-   Desktop only; tablet and mobile — after the design (BACKLOG.md). The background — .section (#155). Semantic tokens only (#82). */
+   On mobile the cards go one under the other (#238); tablet — after the design (BACKLOG.md). The background — .section (#155). Semantic tokens only (#82). */
 
 .contact {
   display: flex;
@@ -31,3 +31,4 @@
   padding: 0;
   list-style: none;
 }
+[data-breakpoint="mobile"] .contact__cards { grid-template-columns: 1fr; }

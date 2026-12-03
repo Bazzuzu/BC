@@ -6,7 +6,8 @@
              <div class="top-routes__inner"> hgroup, <div class="tabs__list" role="tablist">, panels with .route-list
              </div>
            </section>
-   Desktop only. Semantic tokens only (#82). */
+   Mobile (#240): the routes in columns of up to twelve, swiped (route-list.css); no All tab (.top-routes__all) — the
+   tab list starts with Top Routes. Tablet — the desktop layout. Semantic tokens only (#82). */
 
 .top-routes {
   display: flex;
@@ -20,3 +21,6 @@
   width: 100%;
   max-width: var(--size-content-max-width);
 }
+
+/* Mobile (#240): without All. tabs.js skips a tab that is not shown. */
+[data-breakpoint="mobile"] .top-routes__all { display: none; }

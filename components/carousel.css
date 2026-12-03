@@ -48,6 +48,24 @@
   padding: 0;
   list-style: none;
 }
+/* Tablet md (#241; portrait): a page is two columns of three rows — the six cards keep their page. */
+[data-tablet="md"] .carousel__page { grid-template-columns: 1fr 1fr; }
+/* Mobile (#239) and tablet sm (#241): a page is columns of three cards, size.container.width.280 each — two columns
+   of a small card (about 284 px at least) do not fit below about 660 px. The row is swiped (on mobile without
+   buttons, deals.css), the next column shows at the edge; every column is a snap point. The page keeps its markup:
+   the dots and the names "Page 1 of 5" stay. */
+:is([data-breakpoint="mobile"], [data-tablet="sm"]) .carousel--pages { grid-auto-columns: max-content; }
+:is([data-breakpoint="mobile"], [data-tablet="sm"]) .carousel__page {
+  grid-template-columns: none;
+  grid-template-rows: auto auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--size-container-width-280);
+  width: auto;
+}
+:is([data-breakpoint="mobile"], [data-tablet="sm"]) .carousel__page > li { scroll-snap-align: start; }
+/* Tablet sm: a button moves a page (two columns), but the row shows one and a half — the second column would be
+   skipped. The row is swiped, as on mobile. */
+[data-tablet="sm"] .carousel-frame:has(.carousel--pages) > .carousel-frame__steps { display: none; }
 
 /* The buttons sit over the row, in a strip as tall as the cards' photo; the strip lets clicks through to the cards. */
 .carousel-frame { position: relative; }

@@ -3,6 +3,8 @@
 // { tab, panel } on the tab list. Pages are inserted into index.html, so events are delegated.
 
 const tabsOf = (list) => [...list.querySelectorAll('[role="tab"]')];
+// The keys skip a tab that is not shown (display: none on a breakpoint, e.g. All of Top Routes on mobile, #240).
+const shownTabsOf = (list) => tabsOf(list).filter((tab) => tab.checkVisibility());
 
 function select(tab, focus = false) {
   const list = tab.closest('[role="tablist"]');
@@ -27,7 +29,7 @@ document.addEventListener('click', (event) => {
 document.addEventListener('keydown', (event) => {
   const tab = event.target.closest?.('[role="tablist"] [role="tab"]');
   if (!tab) return;
-  const tabs = tabsOf(tab.closest('[role="tablist"]'));
+  const tabs = shownTabsOf(tab.closest('[role="tablist"]'));
   const i = tabs.indexOf(tab);
   const next = {
     ArrowRight: tabs[(i + 1) % tabs.length],
