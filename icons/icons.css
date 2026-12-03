@@ -23,6 +23,7 @@
 
 /* Material event, 24 px (Figma: date input, node 141:2652). */
 .icon--calendar { -webkit-mask-image: url(calendar.svg); mask-image: url(calendar.svg); }
+.icon--date-range { -webkit-mask-image: url(date-range.svg); mask-image: url(date-range.svg); } /* Material date_range, range in one field (#230) */
 
 /* Material close, 16 px master (Figma: date range modal, node 512:3133). */
 .icon--close { -webkit-mask-image: url(close.svg); mask-image: url(close.svg); }

@@ -2,9 +2,10 @@
 // field shows its own error (AGENTS.md «Доступность»): aria-invalid="true", the text under the field linked with
 // aria-describedby, the focus on the first field with an error. Typing a valid value removes the error. Sending is not
 // wired: a valid form stops there. The search form with contacts (.search-form--contact, #167) is checked the same
-// way, and so is the subscription form (.subscribe-form, #198). Pages are inserted into index.html, so events are delegated.
+// way, and so are Multi-city in the search form (.search-form--multi-city, #231) and the subscription form
+// (.subscribe-form, #198). Only the fields on screen are checked: a hidden part of the form does not hold it back. Pages are inserted into index.html, so events are delegated.
 
-const CHECKED = ':is(.contact-form, .search-form--contact, .subscribe-form)';
+const CHECKED = ':is(.contact-form, .search-form--contact, .search-form--multi-city, .subscribe-form)';
 
 const MESSAGES = {
   name: 'Enter your name',
@@ -37,8 +38,9 @@ document.addEventListener('submit', (event) => {
   const form = event.target;
   if (!form.matches(CHECKED)) return;
   event.preventDefault();
-  const invalid = [...form.querySelectorAll('.input__control[required]')].filter((control) => !control.validity.valid);
-  for (const control of form.querySelectorAll('.input__control[required]')) {
+  const required = [...form.querySelectorAll('.input__control[required]')].filter((control) => control.checkVisibility());
+  const invalid = required.filter((control) => !control.validity.valid);
+  for (const control of required) {
     showError(control, invalid.includes(control) ? MESSAGES[control.name] : '');
   }
   invalid[0]?.focus();

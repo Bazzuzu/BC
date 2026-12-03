@@ -17,10 +17,11 @@
                <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range"
                        aria-labelledby="id-label id-value">
                  <span class="input__value" id="id-value">Fri, Nov 20 — Wed, Nov 25</span>
-                 <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
+                 <span class="input__icon icon icon--date-range" aria-hidden="true"></span>
                </button>
              </div>
-             The return not chosen yet is left out: "Fri, Nov 20 —". The look is the one-date field's.
+             The return not chosen yet is left out: "Fri, Nov 20 —". The look is the one-date field's, the icon is date-range
+             (one date — calendar).
    Accessibility (AGENTS.md «Доступность»): the name is the label and the value ("Departure Fri, Nov 20"); the field
    opens the calendar dialog (calendar.css, date.js). Semantic tokens only (#82). */
 

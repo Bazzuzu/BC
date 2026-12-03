@@ -80,7 +80,8 @@
           </ul>
         </div>
         <div class="hero__form">
-          <form class="search-form" role="search" aria-label="Search flights">
+          <div class="hero__form-body">
+          <form class="search-form" id="search-form" role="search" aria-label="Search flights">
             <div class="search-form__settings">
               <button class="dropdown dropdown--small" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Trip type: Round-trip" popovertarget="dropdown-trip" data-value="RT" data-name="Trip type"><span class="dropdown__label">Round-trip</span><span class="dropdown__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
               <button class="dropdown dropdown--small travelers-dropdown" type="button" aria-haspopup="dialog" aria-controls="travelers" aria-label="Travelers and class: Business / 1 Traveler" data-adults="1" data-children="0" data-infants="0" data-class="Business"><span class="dropdown__label">Business / 1 Traveler</span><span class="dropdown__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
@@ -102,15 +103,69 @@
               <span class="input__label" id="search-dates-label">Travel dates</span>
               <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-range" aria-labelledby="search-dates-label search-dates-value">
                 <span class="input__value" id="search-dates-value">Fri, Nov 20 — Wed, Nov 25</span>
-                <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
+                <span class="input__icon icon icon--date-range" aria-hidden="true"></span>
               </button>
             </div>
             <div class="input input--strong input--lg date search-form__date" hidden>
               <span class="input__label" id="search-date-label">Departure</span>
-              <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-single" aria-labelledby="search-date-label search-date-value">
+              <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-single" aria-labelledby="search-date-label search-date-value" data-date="2026-11-20">
                 <span class="input__value" id="search-date-value">Fri, Nov 20</span>
                 <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
               </button>
+            </div>
+            <div class="search-form__multi">
+              <div class="search-form__flights">
+                <div class="search-form__flight" role="group" aria-label="Flight 1" data-flight="1">
+                  <div class="input-pair route" role="group" aria-label="Route">
+                    <div class="input input--strong">
+                      <span class="input__label" id="search-flight-1-from-label">From</span>
+                      <button class="input__field route__field" type="button" aria-haspopup="dialog" aria-controls="airport-search" aria-labelledby="search-flight-1-from-label search-flight-1-from-value" data-kind="from" data-value="New York (NYC)" data-placeholder="Flying from, airport or city">
+                        <span class="input__value" id="search-flight-1-from-value">New York (NYC)</span>
+                      </button>
+                    </div>
+                    <button class="route__swap" type="button" aria-label="Swap departure and destination"><span class="icon icon--swap-horiz" aria-hidden="true"></span></button>
+                    <div class="input input--strong">
+                      <span class="input__label" id="search-flight-1-to-label">To</span>
+                      <button class="input__field route__field" type="button" aria-haspopup="dialog" aria-controls="airport-search" aria-labelledby="search-flight-1-to-label search-flight-1-to-value" data-kind="to" data-value="" data-placeholder="Going to, airport or city">
+                        <span class="input__value is-placeholder" id="search-flight-1-to-value">Going to, airport or city</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="input input--strong date">
+                    <span class="input__label" id="search-flight-1-date-label">Departure</span>
+                    <button class="input__field" type="button" aria-haspopup="dialog" aria-controls="calendar-single" aria-labelledby="search-flight-1-date-label search-flight-1-date-value" data-date="2026-11-20">
+                      <span class="input__value" id="search-flight-1-date-value">Fri, Nov 20</span>
+                      <span class="input__icon icon icon--calendar" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button class="button button--text-brand search-form__add" type="button"><span class="button__label">Add a flight</span><span class="button__icon icon icon--plus" aria-hidden="true"></span></button>
+              <hr class="search-form__divider">
+              <div class="input input--strong">
+                <label class="input__label" for="search-name">Name<span aria-hidden="true">*</span></label>
+                <div class="input__field">
+                  <input class="input__control" type="text" id="search-name" name="name" autocomplete="name" placeholder="Your name" required>
+                </div>
+              </div>
+              <div class="input input--strong">
+                <label class="input__label" for="search-email">Email<span aria-hidden="true">*</span></label>
+                <div class="input__field">
+                  <input class="input__control" type="email" id="search-email" name="email" autocomplete="email" placeholder="Contact email" required>
+                </div>
+              </div>
+              <div class="input input--strong phone" data-country="US">
+                <label class="input__label" for="search-phone">Phone number<span aria-hidden="true">*</span></label>
+                <div class="input__field">
+                  <button class="phone__country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: United States, +1" popovertarget="phone-countries" data-value="US">
+                    <img class="phone__flag" src="flags/us.svg" alt="">
+                    <span class="phone__code">+1</span>
+                    <span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span>
+                  </button>
+                  <span class="phone__divider" aria-hidden="true"></span>
+                  <input class="input__control phone__number" type="tel" id="search-phone" name="phone" autocomplete="tel-national" placeholder="XXX XXX XXXX" required>
+                </div>
+              </div>
             </div>
             <button class="button button--lg button--shadow-md search-form__submit" type="submit"><span class="button__label">Check Your Price</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></button>
           </form>
@@ -122,6 +177,11 @@
               <span class="call-deals__divider" aria-hidden="true"></span>
               <span class="call-deals__call"><span class="icon icon--call" aria-hidden="true"></span></span>
             </a>
+          </div>
+          <p class="search-form__legal"><span class="search-form__secure"><span class="icon icon--verified-user" aria-hidden="true"></span><strong>100% Secure.</strong> No obligation to book.</span> I agree to provide my phone number and to be contacted by clicking “Get My Quote”. Your <a href="#">privacy</a> is respected. <a href="#">Terms of Service</a>.</p>
+          </div>
+          <div class="search-form__action">
+            <button class="button button--shadow-md" type="submit" form="search-form"><span class="button__label">Get My Quote</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></button>
           </div>
         </div>
       </div>
@@ -2019,6 +2079,7 @@
           <ul class="menu__group"><li><a class="menu__option" href="#examples"><span class="menu__label">Reviews</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="#examples"><span class="menu__label">About Us</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="#examples"><span class="menu__label">Corporate Travel</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li></ul>
           <ul class="menu__group"><li><a class="menu__option" href="#examples"><span class="menu__label">FAQ</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="#examples"><span class="menu__label">Payments</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="#examples"><span class="menu__label">Contact Us</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li></ul>
         </nav>
+<div class="menu phone-menu" id="phone-countries" role="listbox" aria-label="Country code" popover></div>
 <div class="menu menu--text" id="dropdown-trip" role="listbox" aria-label="Trip type" popover>
           <button class="menu__option" type="button" role="option" aria-selected="true" tabindex="-1" data-value="RT"><span class="menu__label">Round-trip</span><span class="menu__check icon icon--check" aria-hidden="true"></span></button>
           <button class="menu__option" type="button" role="option" aria-selected="false" tabindex="-1" data-value="OW"><span class="menu__label">One-way</span><span class="menu__check icon icon--check" aria-hidden="true"></span></button>

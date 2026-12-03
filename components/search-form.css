@@ -61,6 +61,88 @@
 }
 .search-dialog .search-form { max-width: none; box-shadow: none; }
 
+/* Multi-city (#231; Figma: BCDS – Token Studio, Search form, Multi City – Scroll, node 162:295) — a request for a
+   price: search-form.js sets .search-form--multi-city on a form with the block .search-form__multi (Home). The stacked
+   route, the dates and "Check Your Price" hide; the block shows: the flights — the route side by side (md, swap-horiz)
+   and one date (md, calendar), space.component.gap.xl apart; every flight after the first opens with its title
+   (typography.title.md, space.component.py.xs above) and the remove button (icon-secondary sm, close)
+   space.component.gap.md apart; "Add a flight" (text-brand with plus) in the middle, up to five flights; a line
+   (size.border.default color.border.subtle); Name*, Email*, Phone number* (md, strong). After the form, in its card
+   (the Home hero): «or» with the call banner, the legal text (.search-form__legal: typography.body.sm
+   color.text.secondary in the middle, the first line — verified-user size.icon.xs color.icon.secondary and "100%
+   Secure.", space.component.gap.sm apart; links underlined) and the bar with "Get My Quote" (.search-form__action:
+   button md with chevron-right (#232: md by the owner, Figma — lg), <button form="…"> — it belongs to the form; the bar sticks to the bottom of its
+   scroller — the page, or it stands under the scrolling part of the card (#233); space.component.py.md / px.xl, a line color.border.subtle above it, the edges of
+   the card). Mobile — later (BACKLOG.md): there the form stays the search.
+   Markup: <form class="search-form" id="search-form" …> … <div class="search-form__multi">
+             <div class="search-form__flights"><div class="search-form__flight" role="group" aria-label="Flight 1"> route, date </div></div>
+             <button class="button button--text-brand search-form__add" type="button"> Add a flight, plus </button>
+             <hr class="search-form__divider"> Name, Email, Phone </div> … </form>
+           <div class="call-deals"> … </div>
+           <p class="search-form__legal"><span class="search-form__secure"> icon, <strong>100% Secure.</strong> … </span> … </p>
+           <div class="search-form__action"><button class="button button--shadow-md" type="submit" form="search-form"> Get My Quote </button></div> */
+.search-form__multi, .search-form__legal, .search-form__action { display: none; }
+html:not([data-breakpoint="mobile"]) .search-form--multi-city > :is(.route, .search-form__submit) { display: none; }
+html:not([data-breakpoint="mobile"]) .search-form--multi-city .search-form__multi { display: flex; }
+html:not([data-breakpoint="mobile"]) .search-form--multi-city ~ .search-form__legal { display: block; }
+/* The bar follows the form or stands after the box that holds it (the Home hero, #233). */
+html:not([data-breakpoint="mobile"]) :is(.search-form--multi-city ~ .search-form__action, :has(.search-form--multi-city) > .search-form__action) { display: flex; }
+.search-form__multi, .search-form__flights, .search-form__flight {
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+}
+.search-form__flights, .search-form__flight { display: flex; }
+.search-form__flight-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-md);
+  padding-top: var(--space-component-py-xs);
+}
+.search-form__flight-title {
+  flex: auto;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.search-form__add { align-self: center; }
+.search-form__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+.search-form__legal {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+  text-align: center;
+}
+.search-form__secure { display: flex; align-items: center; justify-content: center; gap: var(--space-component-gap-sm); }
+.search-form__secure .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); background-color: var(--color-icon-secondary); }
+.search-form__legal a { color: inherit; border-radius: var(--shape-button); }
+.search-form__legal a:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.search-form__action {
+  position: sticky;
+  bottom: 0;
+  margin: 0 calc(var(--space-component-px-xl) - var(--space-component-px-xl) - var(--space-component-px-xl))
+    calc(var(--space-component-py-xl) - var(--space-component-py-xl) - var(--space-component-py-xl));
+  padding: var(--space-component-py-md) var(--space-component-px-xl);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+  background: var(--color-bg-surface-default);
+}
+.search-form__action .button { width: 100%; }
+
 /* Accessibility: forced colors drop the background and the shadow — the form keeps a border. */
 @media (forced-colors: active) {
   .search-form { border: var(--size-border-default) solid CanvasText; }

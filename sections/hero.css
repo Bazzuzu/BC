@@ -96,6 +96,8 @@
   letter-spacing: var(--typography-display-md-letter-spacing);
 }
 .hero__divider { border: 0; border-top: var(--size-border-default) solid var(--color-border-inverse-default); }
+/* The lines of the Home hero are shorter than the text: up to size.container.width.400 (#234). */
+.hero--home .hero__divider { max-width: var(--size-container-width-400); }
 .hero__lead {
   font-family: var(--typography-body-lg-font-family);
   font-size: var(--typography-body-lg-font-size);
@@ -376,6 +378,37 @@
   box-shadow: none;
 }
 :is([data-breakpoint="tablet"], [data-breakpoint="desktop"]) .hero--home .hero__call-deals { display: flex; }
+/* Multi-city (#231): the card takes the rest of the height of its column — the hero, the screen up to 840 — and
+   scrolls inside, the bar with "Get My Quote" stands at its bottom; contain: size keeps the long
+   form from making the hero taller. Tablet sm and md have one column: the card grows with the form, the page
+   scrolls, the bar sticks to the bottom of the screen (overflow: clip — the hero clips but does not scroll, so the
+   bar sticks to the page). */
+/* The bar is out of the scrolling part (#233): .hero__form-body holds the form, «or» with the call and the legal text
+   and scrolls, the bar stands under it — the bounce of the scroll moves the content, not the bar. Elsewhere the body
+   is display: contents and the card lays out its parts itself. */
+.hero--home .hero__form-body { display: contents; }
+:is([data-tablet="lg"], [data-breakpoint="desktop"]) .hero--home .hero__form:has(.search-form--multi-city) {
+  align-self: stretch;
+  contain: size;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+:is([data-tablet="lg"], [data-breakpoint="desktop"]) .hero--home .hero__form:has(.search-form--multi-city) .hero__form-body {
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-component-gap-xl);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:is([data-tablet="lg"], [data-breakpoint="desktop"]) .hero--home .hero__form:has(.search-form--multi-city) .search-form__action {
+  position: static;
+  margin: 0;
+}
+:is([data-tablet="sm"], [data-tablet="md"]) .hero--home { overflow: clip; }
 
 /* sm and md: one column. */
 :is([data-tablet="sm"], [data-tablet="md"]) .hero--home .hero__body {

@@ -16,6 +16,7 @@ const full = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', 
 // until the return is chosen; other fields — one date each, the halves of a pair in order.
 export function fill(field, start, end) {
   if (!start) return;
+  if (field.dataset.date) field.dataset.date = start; // the field keeps its own date (#231)
   if (field.closest('.date--range')) {
     field.querySelector('.input__value').textContent = `${short.format(parse(start))} —${end ? ` ${short.format(parse(end))}` : ''}`;
     return;
@@ -64,6 +65,11 @@ function focusDay(dialog, date) {
 document.addEventListener('modal-open', (event) => {
   const dialog = event.target;
   if (!dialog.matches('.calendar')) return;
+  // A field with its own date (data-date: the flights of Multi-city, #231) opens the shared calendar on that date.
+  if (dialog.opener?.dataset.date) {
+    dialog.dataset.start = dialog.opener.dataset.date;
+    delete dialog.dataset.end;
+  }
   render(dialog);
   dialog.confirmed = false;
   dialog.committed = { start: dialog.dataset.start, end: dialog.dataset.end };
