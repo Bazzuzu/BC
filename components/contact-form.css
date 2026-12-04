@@ -25,7 +25,8 @@
   max-width: var(--size-container-width-400);
   padding: var(--space-component-py-xl) var(--space-component-px-xl);
   border-radius: var(--shape-card);
-  background: var(--color-bg-surface-default);
+  --surface-bg: var(--color-bg-surface-default);
+  background: var(--surface-bg);
   box-shadow: var(--elevation-md); /* Figma Shadow/Medium is 0 6 12, elevation.md is 0 4 12 */
 }
 

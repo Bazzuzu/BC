@@ -233,7 +233,8 @@
    below, from the top of the page; the call link and the menu (icon-secondary sm) 36 tall, centered on the logo. */
 [data-breakpoint="mobile"] .hero--gift-card {
   padding-top: 0;
-  background: var(--color-bg-section-accent);
+  --section-bg: var(--color-bg-section-accent);
+  background: var(--section-bg);
   color: var(--color-text-primary);
 }
 [data-breakpoint="mobile"] .hero--gift-card .hero__header { padding: var(--space-component-py-xs) 0; }
@@ -365,7 +366,8 @@
   min-width: var(--size-container-width-240);
   padding: var(--space-component-py-xl) var(--space-component-px-xl);
   border-radius: var(--shape-card);
-  background: var(--color-bg-surface-default);
+  --surface-bg: var(--color-bg-surface-default);
+  background: var(--surface-bg);
   box-shadow: var(--elevation-md);
   color: var(--color-text-primary);
 }

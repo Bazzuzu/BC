@@ -14,13 +14,18 @@
 
 .section {
   --section-divider: var(--color-border-default);
+  --section-bg: var(--color-bg-section-default);
   position: relative;
-  background: var(--color-bg-section-default);
+  background: var(--section-bg);
 }
-.section--sunken { background: var(--color-bg-section-sunken); }
-.section--subtle { background: var(--color-bg-section-subtle); }
-.section--accent { background: var(--color-bg-section-accent); }
-.section--inverse { --section-divider: var(--color-border-inverse-default); background: var(--color-bg-section-inverse-default); }
+/* --section-bg and --surface-bg (#247): the backgrounds under a part that must match them — the label of a field
+   on the border line (input.css), the route swap button (route.css). The section sets --section-bg, a surface in it
+   (a card, a block) --surface-bg; the tints are translucent, so the part lays them over each other on the canvas:
+   surface, section, color.bg.canvas.default. */
+.section--sunken { --section-bg: var(--color-bg-section-sunken); }
+.section--subtle { --section-bg: var(--color-bg-section-subtle); }
+.section--accent { --section-bg: var(--color-bg-section-accent); }
+.section--inverse { --section-divider: var(--color-border-inverse-default); --section-bg: var(--color-bg-section-inverse-default); }
 
 /* On a phone (#176) and a tablet (#200) a section not built for that width yet scrolls sideways inside itself, not the
    page: the page stays as wide as the screen, so the fixed parts — the bottom panel of a dialog (#96) — keep their

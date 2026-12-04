@@ -70,7 +70,11 @@
   left: var(--space-component-px-xs);
   transform: translateY(-50%);
   padding: 0 var(--space-component-px-xs);
-  background: var(--color-bg-surface-default); /* the surface under the field; on other surfaces — BACKLOG.md */
+  /* The backgrounds under the field, over each other (#247, section.css): it hides the line, whatever the surface. */
+  background:
+    linear-gradient(var(--surface-bg, transparent), var(--surface-bg, transparent)),
+    linear-gradient(var(--section-bg, transparent), var(--section-bg, transparent)),
+    var(--color-bg-canvas-default);
   color: var(--input-label);
   font-family: var(--input-label-font-family);
   font-size: var(--input-label-font-size);

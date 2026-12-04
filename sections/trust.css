@@ -137,7 +137,12 @@
   padding: 0;
   list-style: none;
 }
-.trust__badges, .trust__press { opacity: var(--state-opacity-muted); }
+/* The accreditations are muted cell by cell, not as a list (#245): a cell can come out bright. The lines between the
+   cells are not muted (color.border.inverse.subtle as it is). */
+.trust__badge > * {
+  opacity: var(--state-opacity-muted);
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-move);
+}
 .trust__badges {
   border-top: var(--size-border-default) solid var(--color-border-subtle);
   border-bottom: var(--size-border-default) solid var(--color-border-subtle);
@@ -171,6 +176,19 @@
   translate: -50% -50%;
 }
 .trust.section--inverse :is(.trust__badges, .trust__badge + .trust__badge) { border-color: var(--color-border-inverse-subtle); }
+/* Hover (#245): the pointer on the link — its cell comes out of the muting (logo, heading and link at full opacity)
+   and the link turns the primary text color (on dark — color.text.inverse.primary), over motion.duration.normal;
+   the same for the keyboard focus. */
+.trust__badge-link { transition: color var(--motion-duration-normal) var(--motion-easing-move); }
+.trust__badge:has(.trust__badge-link:focus-visible) > * { opacity: 100%; }
+.heading-group--inverse .trust__badge-link:focus-visible { color: var(--color-text-inverse-primary); }
+@media (hover: hover) {
+  .trust__badge:has(.trust__badge-link:hover, .trust__badge-link.is-hover) > * { opacity: 100%; }
+  .heading-group--inverse .trust__badge-link:is(:hover, .is-hover) { color: var(--color-text-inverse-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust__badge > *, .trust__badge-link { transition: none; }
+}
 
 .trust__featured-title {
   margin: 0;
@@ -193,10 +211,31 @@
   grid-auto-flow: column;
 }
 .trust__media-logos li {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-component-py-md) var(--space-component-px-md);
+}
+/* Muted logo by logo, not as a row (#246): a logo can come out bright. Hover — the logo at full opacity, in its brand
+   colors (.trust__media-color over the white one, the same shape: Forbes, FOX8, Yahoo Finance — «finance», Morningstar,
+   KTLA 5 — the box of the 5; the dark parts — «yahoo!», «KTLA» — stay white, they would vanish on the dark section);
+   Benzinga only brightens. Over motion.duration.normal; the marquee stops under the pointer (marquee.css). */
+.trust__media-logos li > * {
+  opacity: var(--state-opacity-muted);
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-move);
+}
+.trust__media-logos .trust__media-color {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .trust__media-logos li:is(:hover, .is-hover) > * { opacity: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust__media-logos li > * { transition: none; }
 }
 
 /* Trust with video cards — reviews (#211): one list, not pages. Four in view on desktop (space.container.gap.lg apart,

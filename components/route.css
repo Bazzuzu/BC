@@ -31,7 +31,10 @@
   padding: var(--route-swap-padding);
   border: 0;
   border-radius: var(--shape-button);
-  background: var(--color-bg-surface-default);
+  background:
+    linear-gradient(var(--surface-bg, transparent), var(--surface-bg, transparent)),
+    linear-gradient(var(--section-bg, transparent), var(--section-bg, transparent)),
+    var(--color-bg-canvas-default);
   cursor: pointer;
   transform: translate(-50%, -50%);
   transition: background var(--motion-duration-fast) var(--motion-easing-move);
@@ -50,12 +53,18 @@
   height: var(--route-swap-icon);
   background-color: var(--color-icon-secondary); /* Figma: 64% */
 }
-/* Hover and press tint the white circle, so the divider stays hidden behind it. */
+/* Hover and press tint the circle (the surface color, #247), so the divider stays hidden behind it. */
 .route__swap:hover, .route__swap.is-hover {
-  background: linear-gradient(var(--color-bg-action-ghost-hover), var(--color-bg-action-ghost-hover)), var(--color-bg-surface-default);
+  background: linear-gradient(var(--color-bg-action-ghost-hover), var(--color-bg-action-ghost-hover)),
+    linear-gradient(var(--surface-bg, transparent), var(--surface-bg, transparent)),
+    linear-gradient(var(--section-bg, transparent), var(--section-bg, transparent)),
+    var(--color-bg-canvas-default);
 }
 .route__swap:active, .route__swap.is-pressed {
-  background: linear-gradient(var(--color-bg-action-ghost-pressed), var(--color-bg-action-ghost-pressed)), var(--color-bg-surface-default);
+  background: linear-gradient(var(--color-bg-action-ghost-pressed), var(--color-bg-action-ghost-pressed)),
+    linear-gradient(var(--surface-bg, transparent), var(--surface-bg, transparent)),
+    linear-gradient(var(--section-bg, transparent), var(--section-bg, transparent)),
+    var(--color-bg-canvas-default);
 }
 .route__swap:focus-visible, .route__swap.is-focus {
   outline: var(--size-focus-ring-width) solid var(--color-border-focus);

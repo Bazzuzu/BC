@@ -21,7 +21,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--shape-modal-default);
-  background: var(--color-bg-surface-default);
+  --surface-bg: var(--color-bg-surface-default);
+  background: var(--surface-bg);
   box-shadow: var(--elevation-lg); /* Figma Shadow/Large has a second layer — BACKLOG.md */
   color: var(--color-text-primary);
   overflow: hidden;
