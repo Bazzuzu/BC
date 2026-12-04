@@ -24,3 +24,26 @@ document.addEventListener('click', (event) => {
   setPlace(from, to.dataset.value);
   setPlace(to, departure);
 });
+
+// Shimmer (#248): every motion.duration.shimmer-interval a light gradient runs once over the empty destination of a
+// search form (route.css) — only where it is shown, not under the pointer or the focus, not in a hidden tab and not
+// with reduced motion. The attribute goes when the pass ends (or is cut: a city is chosen).
+const SHIMMER = '.search-form > .route .route__field[data-kind="to"]';
+const tokenMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function shimmer() {
+  if (document.hidden || calm.matches) return;
+  for (const field of document.querySelectorAll(SHIMMER)) {
+    const value = field.querySelector('.input__value.is-placeholder');
+    if (!value?.checkVisibility() || field.matches(':hover, :focus')) continue;
+    value.setAttribute('data-shimmer', '');
+  }
+}
+const stop = (event) => {
+  if (event.animationName === 'route-shimmer') event.target.removeAttribute('data-shimmer');
+};
+document.addEventListener('animationend', stop);
+document.addEventListener('animationcancel', stop);
+const interval = tokenMs('--motion-duration-shimmer-interval');
+if (interval > 0) setInterval(shimmer, interval);

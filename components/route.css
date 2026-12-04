@@ -87,10 +87,34 @@
 .route:not(:has(.input__value:not(.is-placeholder))) .route__swap { display: none; }
 
 /* Accessibility */
-@media (prefers-reduced-motion: reduce) { .route__swap { transition: none; } }
+/* Shimmer (#248): a light gradient runs once over the empty destination of a search form — the placeholder
+   (color.text.tertiary) darkens to color.text.primary under a soft band (a quarter of the field), left to right, over
+   motion.duration.shimmer at an even pace (motion.easing.linear); route.js starts it every
+   motion.duration.shimmer-interval, while the field is empty, shown and not under the pointer or the focus. Only the
+   text: a wave over the field too (#249) was tried and taken back. Not with reduced motion or in forced colors. */
+.route__field .input__value.is-placeholder[data-shimmer] {
+  background:
+    linear-gradient(to right, var(--color-text-tertiary) 25%, var(--color-text-primary) 50%, var(--color-text-tertiary) calc(100% - 25%))
+    calc(100% - 100% - 100%) 0 / 50% 100% no-repeat,
+    var(--color-text-tertiary);
+  -webkit-background-clip: text; /* Safari: text only prefixed */
+  background-clip: text;
+  color: transparent;
+  animation: route-shimmer var(--motion-duration-shimmer) var(--motion-easing-linear);
+}
+@keyframes route-shimmer {
+  from { background-position-x: calc(100% - 100% - 100%), 0; }
+  to { background-position-x: calc(100% + 100%), 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route__swap { transition: none; }
+  .route__field .input__value[data-shimmer] { animation: none; background: none; color: var(--color-text-tertiary); }
+}
 
 /* Forced colors: the circle gets a border, the mask icon a system color. */
 @media (forced-colors: active) {
+  .route__field .input__value[data-shimmer] { animation: none; background: none; color: CanvasText; }
   .route__swap { border: var(--size-border-default) solid ButtonText; }
   .route__swap .icon { forced-color-adjust: none; background-color: ButtonText; }
 }
