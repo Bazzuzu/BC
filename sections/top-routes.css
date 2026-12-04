@@ -24,3 +24,7 @@
 
 /* Mobile (#240): without All. tabs.js skips a tab that is not shown. */
 [data-breakpoint="mobile"] .top-routes__all { display: none; }
+
+/* Joined (#244, an experiment on the Home page): Top Routes goes on from Popular Countries — no line (.section--joined,
+   #155) and no padding on top; the section above keeps its padding below. */
+.top-routes.section--joined { padding-top: 0; }

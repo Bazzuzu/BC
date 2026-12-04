@@ -40,3 +40,7 @@
    its vertical padding differs from md. */
 [data-breakpoint="mobile"] .deals__inner > .deals__more { align-self: center; --button-py: var(--space-component-py-sm); }
 [data-breakpoint="mobile"] .deals .carousel-frame__steps { display: none; }
+
+/* Before a joined Top Routes (#244, an experiment on the Home page — Popular Countries): the padding below one step
+   smaller, space.section.py.sm — the only space between the two sections. */
+.deals:has(+ .top-routes.section--joined) { padding-bottom: var(--space-section-py-sm); }
