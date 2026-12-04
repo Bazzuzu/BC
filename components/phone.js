@@ -8,6 +8,9 @@
 
 // Mock data — the countries of the flags in Figma: name, dial code, national number template (X — a digit). The flag is
 // sandbox/flags/<id>.svg, lowercase (a missing file leaves an empty place). The US first, the others by name.
+// The path is taken from this script, not from the page: a page in a subfolder (published Home-Page/A, #250) finds it too.
+const flag = (id) => new URL(`../flags/${id.toLowerCase()}.svg`, import.meta.url).href;
+
 export const COUNTRIES = {
   US: { name: 'United States', code: '+1', template: 'XXX XXX XXXX' },
   FR: { name: 'France', code: '+33', template: 'X XX XX XX XX' },
@@ -40,7 +43,7 @@ export function setCountry(phone, id) {
   const input = phone.querySelector('.phone__number');
   phone.dataset.country = id;
   phone.querySelector('.phone__flag').classList.remove('is-missing');
-  phone.querySelector('.phone__flag').src = `flags/${id.toLowerCase()}.svg`;
+  phone.querySelector('.phone__flag').src = flag(id);
   phone.querySelector('.phone__code').textContent = country.code;
   phone.querySelector('.phone__country').dataset.value = id;
   phone.querySelector('.phone__country').setAttribute('aria-label', `Country code: ${country.name}, ${country.code}`);
@@ -104,7 +107,7 @@ document.addEventListener('menu-open', (event) => {
     option.tabIndex = -1;
     option.dataset.value = id;
     option.setAttribute('role', 'option');
-    option.innerHTML = `<img class="menu__flag" src="flags/${id.toLowerCase()}.svg" alt=""><span class="menu__label">${name}</span><span class="menu__note">(${code})</span>`;
+    option.innerHTML = `<img class="menu__flag" src="${flag(id)}" alt=""><span class="menu__label">${name}</span><span class="menu__note">(${code})</span>`;
     menu.append(option);
   }
 });

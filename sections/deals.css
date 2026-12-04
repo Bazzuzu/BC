@@ -34,6 +34,8 @@
 }
 .deals__inner > * { width: 100%; }
 .deals__inner > .deals__more { width: var(--size-container-width-160); }
+/* A text link under the row (#250, Home B: «Get alerts when prices drop» → Subscription): text-brand by its text, on the left. */
+.deals__inner > .deals__link { width: auto; }
 
 /* Mobile (#183): the row is swiped — the buttons on its edges would also stick out of the screen. */
 /* More Deals on mobile (#215): centered and of the size sm of the collection (.button--sm) — for a text button only

@@ -35,6 +35,8 @@
   justify-content: center;
   padding: 0 var(--space-section-px-md) var(--space-section-py-md);
 }
+/* On its own, not after Popular Destinations (#250, Home B): the padding on top as in other sections. */
+.subscription:not(.section--joined) { padding-top: var(--space-section-py-md); }
 .subscription__box {
   display: flex;
   width: 100%;
