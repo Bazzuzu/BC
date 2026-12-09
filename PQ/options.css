@@ -1,0 +1,343 @@
+/* Options page — an experiment outside the design system (see options.html): the layout of this one page, built only
+   from semantic tokens and the components of the collection. Nothing here is a design-system component.
+   Layout by Figma: Untitled, frame 1, Above the fold (node 1:369): the photo under the page, the trip and the agent
+   at the bottom of it on the left (they stay while the page scrolls), a white panel with a rounded top-left corner on the
+   right; the columns are equal, the panel's corner lies over the photo (the trip column goes under it by the radius).
+   Where the mock-up used a color the system does not have (amber for changes), the page uses dark tags for changes.
+   Content width: the content stays within size.content.max-width (1280), centered; outside it
+   — the photo on the left and the white of the panel on the right. The grid has four columns: margins — 50% minus
+   size.container.width.640 (half of 1280), so (width − 1280) / 2, not narrower than space.section.px.md — and two
+   equal halves of the content; the panel's half is not narrower than 640 (the options come first: the card's flights
+   and its price column fit). The trip
+   and the panel take the main grid's lines (subgrid): their content lies in the halves, their background reaches the edges.
+   Desktop only for now. */
+
+/* ---------- Photo and columns ---------- */
+/* The photo fills the trip column only — the left half and the strip under the panel's rounded corner (Figma: Untitled,
+   node 44:2624): it is cropped to that column, not to the whole screen, so nothing of it hides under the cards. */
+.results__media { position: absolute; inset: 0; }
+.results__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.results__media::after { content: ""; position: absolute; inset: 0; background: var(--color-bg-scrim-dark-default); }
+
+.results {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    [full-start] max(var(--space-section-px-md), calc(50% - var(--size-container-width-640)))
+    [content-start] minmax(0, 1fr)
+    [middle] minmax(var(--size-container-width-640), 1fr)
+    [content-end] max(var(--space-section-px-md), calc(50% - var(--size-container-width-640))) [full-end];
+  min-height: 100vh;
+}
+
+/* ---------- Left: the trip ---------- */
+.results__trip {
+  position: sticky;
+  top: 0;
+  grid-column: full-start / middle;
+  display: grid;
+  grid-template-columns: subgrid;
+  height: 100vh;
+  margin-right: calc(var(--shape-container-flush) - var(--shape-container-flush) - var(--shape-container-flush));
+  padding: var(--space-section-py-md) var(--space-section-px-md) var(--space-section-py-sm) 0; /* bottom 40 on desktop */
+  color: var(--color-text-inverse-primary);
+}
+/* The logo — in the header row, over the photo; the trip itself stands at the bottom of the whole column. */
+.results__logo { position: absolute; grid-column: content-start / middle; top: var(--space-component-py-xl); left: 0; display: flex; }
+.results__logo img { display: block; max-width: 100%; }
+.results__logo:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus); outline-offset: var(--size-focus-ring-offset); }
+/* The trip and the agent — at the bottom of the column (Figma: Untitled, Text, node 1:370): the agent card under the
+   heading through space.section.gap.xl, so the heading stands about the middle of the screen. On a low screen it does
+   not go up under the logo (safe): what does not fit goes down. */
+.results__trip-body {
+  position: relative; /* over the photo, which is positioned before it */
+  grid-column: content-start / middle;
+  display: grid;
+  align-content: safe end;
+  justify-items: center;
+  gap: var(--space-section-gap-xl);
+  text-align: center;
+}
+/* The heading group (Figma: Untitled, Text, Heading & Subheading, node 41:2593): white tags — class, trip type,
+   travelers; the route; the dates. All through space.component.gap.md. */
+.results__trip-heading {
+  display: grid;
+  grid-template-areas: "tags" "title";
+  justify-items: center;
+  gap: var(--space-component-gap-md);
+  max-width: var(--size-container-width-640);
+}
+.results__trip-title { grid-area: title; display: grid; gap: var(--space-component-gap-md); margin: 0; }
+.results__trip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: tags;
+  justify-content: center;
+  gap: var(--space-container-gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A white tag on the photo — not a type of the collection (tag.css has no light tag on dark): lg size,
+   label.lg as in Figma, the light surface and primary text. */
+.results__trip-tag {
+  background: var(--color-bg-surface-default);
+  color: var(--color-text-primary);
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.results__title {
+  margin: 0;
+  font: var(--typography-display-md-font-weight) var(--typography-display-md-font-size) / var(--typography-display-md-line-height) var(--typography-display-md-font-family);
+  letter-spacing: var(--typography-display-md-letter-spacing);
+}
+.results__dates {
+  margin: 0;
+  font: var(--typography-title-lg-font-weight) var(--typography-title-lg-font-size) / var(--typography-title-lg-line-height) var(--typography-title-lg-font-family);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+
+/* Trustpilot (Figma: Untitled, TP rating, node 50:2959) — as the rating in the hero of Home (sections/hero.css):
+   stars 16 two apart, the count in typography.label.lg and the logo, pictures in their own colors. */
+.results__rating {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-component-gap-xs);
+  margin: 0;
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.results__stars { display: flex; gap: var(--space-component-gap-2xs); padding-right: var(--space-component-px-xs); }
+.results__stars img, .results__trustpilot { display: block; }
+
+/* The agent: a white card on the photo. */
+.results__agent {
+  display: grid;
+  gap: var(--space-component-gap-lg);
+  width: var(--size-container-width-480);
+  max-width: 100%;
+  padding: var(--space-component-py-lg) var(--space-component-px-lg);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-default);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+.results__agent p { margin: 0; }
+.results__agent-head { display: flex; align-items: center; gap: var(--space-container-gap-xs); }
+.results__agent-head b {
+  display: block;
+  margin-bottom: var(--space-component-gap-xs);
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.results__agent-role { color: var(--color-text-secondary); }
+.results__agent-role, .results__agent-text {
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.results__avatar { flex: none; width: var(--size-avatar-lg); height: var(--size-avatar-lg); border-radius: 50%; object-fit: cover; }
+/* "None of these right?" between two dashed lines — as the "or" of call-deals. */
+.results__agent-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-lg);
+  color: var(--color-text-secondary);
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.results__agent-or::before, .results__agent-or::after {
+  content: "";
+  flex: auto;
+  border-top: var(--size-border-default) dashed var(--color-border-default);
+}
+.results__agent-actions {
+  display: grid;
+  grid-template-columns: minmax(var(--size-container-width-200), 1fr) minmax(var(--size-container-width-120), 1fr);
+  gap: var(--space-component-gap-md);
+}
+/* Material reply, 16 px (from the Figma frame; the system has no reply icon). */
+.options-icon--reply { -webkit-mask-image: url(images/icon-reply.svg); mask-image: url(images/icon-reply.svg); }
+
+/* ---------- Right: the options panel ---------- */
+.results__panel {
+  position: relative;
+  grid-column: middle / full-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+  row-gap: var(--space-container-gap-lg);
+  padding: var(--space-component-py-xl) 0 var(--space-container-py-lg) var(--space-container-px-xl);
+  border-radius: var(--shape-container-flush) 0 0 var(--shape-container-flush); /* top-left and bottom-left over the photo */
+  background: var(--color-bg-canvas-default);
+}
+.results__panel > * { grid-column: middle / content-end; }
+.results__header { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-component-gap-md); }
+.results__heading .heading-group__text { color: var(--color-text-primary); }
+
+/* The filters stay at the top of the window while the options scroll. */
+.results__tools {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  padding-top: var(--space-component-py-sm);
+  background: var(--color-bg-canvas-default);
+}
+
+/* A tab: its name and, under it, the lowest price in the tab («from $2,760») — body.md, a step quieter than the name:
+   the color of the tab, secondary once chosen. All has no price: its lowest price is another tab's. */
+.options__filters .tabs__tab { display: grid; justify-items: start; align-content: start; gap: var(--space-component-gap-2xs); }
+.options__tab-price {
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.options__filters .tabs__tab[aria-selected="true"] .options__tab-price { color: var(--color-text-secondary); }
+
+/* From the tabs to the cards — space.component.gap.lg, as in Figma (the panel's gap is larger). */
+.options__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-component-gap-lg);
+  margin-top: calc(var(--space-component-gap-lg) - var(--space-container-gap-lg));
+}
+.options__panel[hidden] { display: none; }
+/* One group alone has no tabs (options-logic.md): the cards follow the heading at the panel's gap. */
+.results__tools[hidden] + .options__panel { margin-top: 0; }
+/* Sorting of All options (Figma: Untitled, Split buttons, node 44:2904): dropdown--small of the collection, as wide as
+   its text («Sort: Recommended»), like Class/Travelers; on the left above the cards. */
+.options__sort { display: flex; }
+.options__sort[hidden] { display: none; }
+.dropdown.options__sort-button { width: auto; }
+.options__list { display: grid; gap: var(--space-component-gap-lg); margin: 0; padding: 0; list-style: none; }
+/* At the end of the list — "None of these right?" and the agent's two buttons again: the line runs the width of the
+   list, the buttons are as wide as on the agent card, in the middle. */
+.options__end { display: grid; justify-items: center; gap: var(--space-component-gap-lg); margin-top: var(--space-component-gap-lg); }
+.options__end .results__agent-or { justify-self: stretch; margin: 0; }
+.options__end .results__agent-actions { width: var(--size-container-width-400); max-width: 100%; }
+
+/* ---------- Option card (Figma: Untitled, FlightSegment, node 12:1692; open — 14:2058) ---------- */
+/* Two columns: the flights on the left; a line; the price and Review on the right. */
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-component-gap-xl);
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-default);
+}
+.offer p { margin: 0; }
+.offer__main { display: grid; align-content: start; gap: var(--space-component-gap-md); min-width: 0; }
+.offer__tags { display: flex; flex-wrap: wrap; gap: var(--space-component-gap-sm); margin: 0; padding: 0; list-style: none; }
+
+/* A flight: logo, departure, duration and stops, arrival. Room on the right for «+1». */
+.offer__leg {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-component-gap-md);
+  padding-right: var(--space-component-px-md);
+}
+.offer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+  border-radius: var(--shape-icon-container-sm);
+  background: var(--color-bg-surface-default);
+}
+/* The logo files are the 124 × 124 boxes of Figma (BCDS – Token Studio – Beta, Airline logos Marketing, node 1433:35269)
+   without their white background: the mark keeps its place in the box at any size. */
+.offer__logo img { display: block; width: 100%; height: 100%; }
+/* No logo yet: the airline code in the same box. */
+.offer__logo--code {
+  background: var(--color-bg-surface-subtle);
+  color: var(--color-text-secondary);
+  font: var(--typography-label-md-font-weight) var(--typography-label-md-font-size) / var(--typography-label-md-line-height) var(--typography-label-md-font-family);
+  letter-spacing: var(--typography-label-md-letter-spacing);
+}
+.offer__point { display: grid; }
+.offer__point--end { justify-items: end; }
+.offer__time {
+  position: relative;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+/* «+1» beside the arrival time, in the room on the right of the row. */
+.offer__plus {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: var(--space-component-gap-2xs);
+  color: var(--color-text-secondary);
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.offer__airport {
+  color: var(--color-text-primary);
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.offer__path {
+  display: grid;
+  gap: var(--space-component-gap-2xs);
+  padding: 0 var(--space-component-px-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.offer__line { border-top: var(--size-border-default) solid var(--color-border-strong); }
+.offer__path--stop .offer__line { border-top-style: dashed; }
+
+/* The airline line under the flights (Figma: node 16:2195): the airline or airlines that sell the trip — primary;
+   «, Operated by …» after it — only for a codeshare, tertiary. */
+.offer__airlines {
+  color: var(--color-text-tertiary);
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+
+/* «Why this option»: under a line; the note opens under the button. */
+.offer__why { display: grid; justify-items: start; padding-top: var(--space-component-gap-md); border-top: var(--size-border-default) solid var(--color-border-subtle); }
+.offer__note {
+  color: var(--color-text-secondary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.offer__note:not([hidden]) { display: grid; gap: var(--space-component-gap-sm); }
+.offer__note b { color: var(--color-text-primary); }
+.offer__airline { color: var(--color-text-primary); }
+
+/* The price column, behind a line (Figma: 20, the line, 20, the column 160 — «Review & Book» fits): price at the top,
+   the button at the bottom. */
+.offer__aside {
+  display: grid;
+  grid-template-columns: var(--size-container-width-160);
+  align-content: space-between;
+  gap: var(--space-component-gap-md);
+  padding-left: var(--space-component-gap-xl);
+  border-left: var(--size-border-default) solid var(--color-border-subtle);
+}
+.offer__price { display: grid; gap: var(--space-component-gap-xs); }
+.offer__amount {
+  color: var(--color-text-primary);
+  font: var(--typography-headline-sm-font-weight) var(--typography-headline-sm-font-size) / var(--typography-headline-sm-line-height) var(--typography-headline-sm-font-family);
+  letter-spacing: var(--typography-headline-sm-letter-spacing);
+}
+.offer__per {
+  color: var(--color-text-tertiary);
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.offer__book { width: 100%; }
+
+@media (forced-colors: active) {
+  .offer__line { border-top-color: CanvasText; }
+
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Business Class — Your options (experiment)</title>
+  <!-- An experiment, outside the design system: the options page of the offer-email mock-up (PQ4), laid out by Figma:
+       Untitled, frame 1, Above the fold (node 1:369): the trip and the agent on a photo on the left, a white panel with
+       the options on the right, half and half. Built from the existing components and semantic tokens; it adds
+       nothing to the design system — its own CSS, JS and photo live in sandbox/experiments/. Desktop only for now.
+       Address: http://127.0.0.1:8000/experiments/options. All names, flights and prices are example values. -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="icons/icons.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/dropdown.css">
+  <link rel="stylesheet" href="components/menu.css">
+  <link rel="stylesheet" href="components/heading-group.css">
+  <link rel="stylesheet" href="components/tag.css">
+  <link rel="stylesheet" href="components/tabs.css">
+
+  <link rel="stylesheet" href="sections/section.css">
+  <link rel="stylesheet" href="sections/footer.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+<main class="results">
+  <!-- Left: the trip, on the photo; stays in place while the options scroll. -->
+  <section class="results__trip" aria-labelledby="trip-title">
+    <!-- The photo — only under the left half (and under the panel's corner), not under the cards. -->
+    <div class="results__media" aria-hidden="true"><img src="images/result-nyc.jpg" alt=""></div>
+    <a class="results__logo" href="#"><img src="images/logo-business-class-48.svg" alt="Business Class"></a>
+    <div class="results__trip-body">
+      <div class="results__trip-heading">
+        <hgroup class="results__trip-title">
+          <h1 class="results__title" id="trip-title">New York (JFK)<br> to London (LHR)</h1>
+          <p class="results__dates">Thu, Jan 14 – Thu, Jan 21, 2027</p>
+        </hgroup>
+        <!-- Above the title on the screen, after it in the markup: the heading is read first. -->
+        <ul class="results__trip-tags" aria-label="Trip details">
+          <li class="tag tag--lg results__trip-tag">Business class</li>
+          <li class="tag tag--lg results__trip-tag">Round trip</li>
+          <li class="tag tag--lg results__trip-tag">2 adults</li>
+        </ul>
+      </div>
+      <!-- Trustpilot (Figma: Untitled, TP rating, node 50:2959): as in the hero of Home. -->
+      <p class="results__rating"><span class="results__stars" role="img" aria-label="Rated 5 out of 5"><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""></span> 12,044 reviews on <img class="results__trustpilot" src="images/trustpilot-logo.svg" alt="Trustpilot"></p>
+      <div class="results__agent">
+        <p class="results__agent-head"><img class="results__avatar" src="images/agent-call.jpg" alt=""><span><b>Dana Reyes</b><span class="results__agent-role">Your travel advisor</span></span></p>
+        <p class="results__agent-text">I selected these options for you, each with a short note on why it is here. None of them right? Tell me what to change.</p>
+        <p class="results__agent-or">Not quite right?</p>
+        <div class="results__agent-actions">
+          <a class="button button--sm button--secondary results__agent-reply" href="#"><span class="button__label">Reply with changes</span><span class="button__icon icon options-icon--reply" aria-hidden="true"></span></a>
+          <a class="button button--sm button--secondary results__agent-call" href="tel:+13055550142" aria-label="Call Dana, +1 (305) 555-0142"><span class="button__label">Call Dana</span><span class="button__icon icon icon--call" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: the options. -->
+  <section class="results__panel" aria-labelledby="options-title">
+    <div class="results__header">
+      <button class="button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" popovertarget="site-nav"><span class="button__icon icon icon--menu" aria-hidden="true"></span></button>
+    </div>
+
+    <hgroup class="heading-group heading-group--lg results__heading">
+      <!-- The number of options — options.js, from the options of the page. -->
+      <h2 class="heading-group__title" id="options-title">Flight options for your trip</h2>
+      <p class="heading-group__text">Prices as of Wed, Nov 18, 11:43 AM ET.<br> Fares aren’t held, so we’ll confirm your final price before you pay.</p>
+    </hgroup>
+
+    <div class="results__tools">
+      <!-- The tabs are built by options.js from the options (options-logic.md); one group alone — no tabs. -->
+      <div class="tabs__list options__filters" role="tablist" aria-label="Show options"></div>
+    </div>
+
+    <div class="tabs__panel options__panel" id="options-panel">
+      <!-- Sorting — only in All options (options-logic.md, «Сортировка»); options.js hides it in the other tabs. -->
+      <div class="options__sort" hidden>
+        <button class="dropdown dropdown--small options__sort-button" type="button" aria-haspopup="listbox" aria-expanded="false" popovertarget="sort-menu" data-name="Sort" data-value="recommended" aria-label="Sort: Recommended"><span class="dropdown__label">Sort: Recommended</span><span class="dropdown__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
+      </div>
+      <ul class="options__list" id="options-list" aria-label="Flight options"></ul>
+      <!-- The same way out as on the agent card, for whoever has scrolled to the end of the list. -->
+      <div class="options__end">
+        <p class="results__agent-or">Not quite right?</p>
+        <div class="results__agent-actions">
+          <a class="button button--sm button--secondary" href="#"><span class="button__label">Reply with changes</span><span class="button__icon icon options-icon--reply" aria-hidden="true"></span></a>
+          <a class="button button--sm button--secondary" href="tel:+13055550142" aria-label="Call Dana, +1 (305) 555-0142"><span class="button__label">Call Dana</span><span class="button__icon icon icon--call" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- The site footer, as on Home page (sections/footer.css, #153). -->
+<footer class="section section--inverse footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand"><a href="#examples"><img class="footer__logo" src="images/logo-business-class-24.svg" alt="Business Class"></a><p class="footer__legal">© Business Travel Group LLC<br>Florida FST #ST41395</p></div>
+        <nav class="footer__nav" aria-label="Footer">
+            <div class="footer__group"><h2 class="footer__title">Information</h2>
+              <ul class="footer__links">
+              <li><a href="#examples">Frequently Asked Questions</a></li>
+              <li><a href="#examples">Payment Options</a></li>
+              <li><a href="#examples">Contact</a></li>
+              <li><a href="#examples">How it Works</a></li>
+              <li><a href="#examples">Reviews</a></li>
+              <li><a href="#examples">Glossary</a></li>
+              </ul></div>
+            <div class="footer__group"><h2 class="footer__title">Company</h2>
+              <ul class="footer__links">
+              <li><a href="#examples">Best Deals</a></li>
+              <li><a href="#examples">What We Offer</a></li>
+              <li><a href="#examples">About Us</a></li>
+              <li><a href="#examples">Corporate</a></li>
+              <li><a href="#examples">Blog</a></li>
+              </ul></div>
+            <div class="footer__group"><h2 class="footer__title">Policies</h2>
+              <ul class="footer__links">
+              <li><a href="#examples">Privacy Policy</a></li>
+              <li><a href="#examples">Terms and Conditions</a></li>
+              <li><a href="#examples">Cookie Policy</a></li>
+              </ul></div>
+        </nav>
+        <div class="footer__media"><h2 class="footer__title">Social media</h2><p class="footer__note">Stay updated on our latest developments by following us on Social Media</p><ul class="footer__social" aria-label="Social media"><li><a href="#examples" aria-label="Business Class on LinkedIn"><span class="icon icon--linkedin" aria-hidden="true"></span></a></li><li><a href="#examples" aria-label="Business Class on Instagram"><span class="icon icon--instagram" aria-hidden="true"></span></a></li><li><a href="#examples" aria-label="Business Class on Facebook"><span class="icon icon--facebook" aria-hidden="true"></span></a></li></ul></div>
+      </div>
+      <hr class="footer__divider">
+      <p class="footer__terms">* The prices shown are in U.S. dollars and are per person based on weekday travel (Monday-Thursday) from the United States including all taxes and fees. The fares will vary based on class of travel, availability, airline and city of departure. <a href="#examples">Business-Class.com</a> will not identify all travel partners or details to not to compete with retail sales of our partners. Savings up to 60% off are based on un-restricted fares of major airlines and can vary depending on the fare rules. All fares are non-refundable and cannot be exchanged or transferred. Please call us directly to check the most current prices and availability. Other restrictions may apply. All fares are subject to change until ticketed.<br>* Payment options through Affirm are subject to an eligibility check and are provided by these lending partners: <a href="#examples">Affirm’s lending partners</a>.</p>
+      <ul class="footer__badges" aria-label="Accreditations"><li><span role="img" aria-label="ASTA, American Society of Travel Advisors"><span class="icon icon--asta" aria-hidden="true"></span></span></li><li><img src="images/badge-iata-40.svg" alt="IATA"></li><li><img src="images/badge-fda.png" alt="Florida Department of Agriculture and Consumer Services"></li></ul>
+    </div>
+  </footer>
+
+<div class="menu menu--text" id="sort-menu" role="listbox" aria-label="Sort" popover>
+  <button class="menu__option" type="button" role="option" aria-selected="true" tabindex="-1" data-value="recommended"><span class="menu__label">Recommended</span><span class="menu__check icon icon--check" aria-hidden="true"></span></button>
+  <button class="menu__option" type="button" role="option" aria-selected="false" tabindex="-1" data-value="price"><span class="menu__label">Price</span><span class="menu__check icon icon--check" aria-hidden="true"></span></button>
+  <button class="menu__option" type="button" role="option" aria-selected="false" tabindex="-1" data-value="duration"><span class="menu__label">Duration</span><span class="menu__check icon icon--check" aria-hidden="true"></span></button>
+</div>
+<!-- For the experiment the site menu switches between the variants of the page: 3, 6 and 10 options. -->
+<nav class="menu menu--nav" id="site-nav" aria-label="Page variants" popover>
+  <ul class="menu__group"><li><a class="menu__option" href="./?variant=min" data-variant="min"><span class="menu__label">Minimal: 3 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="./?variant=mid" data-variant="mid"><span class="menu__label">Medium: 6 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="./?variant=max" data-variant="max"><span class="menu__label">Full: 10 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li></ul>
+</nav>
+
+<script type="module" src="page.js"></script>
+<script type="module" src="components/modality.js"></script>
+<script type="module" src="components/menu.js"></script>
+<script type="module" src="components/dropdown.js"></script>
+<script type="module" src="components/tabs.js"></script>
+
+<script type="module" src="options.js"></script>
+</body>
+</html>
