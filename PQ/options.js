@@ -5,7 +5,7 @@
 // tabs.js sends tabs-change; menu.js and dropdown.js run the sort menu and the site menu.
 
 // The traveler's request. from / to — the airports they named (a whole city, "New York, all airports", would list all
-// of them). Date Flexibility does not change the groups: any other date is Alternate dates (options-logic.md).
+// of them). Date Flexibility does not change the groups: any other date is Flexible dates (options-logic.md).
 const REQUEST = { from: ['JFK'], to: ['LHR'], out: [2027, 0, 14], back: [2027, 0, 21], pax: 2 };
 
 // The options the expert found, in the expert's order (rank). A flight's shift — days from the requested date.
@@ -71,7 +71,7 @@ const AIRLINE = {
 };
 const AIRPORT = { JFK: 'JFK', EWR: 'Newark (EWR)', LGA: 'LaGuardia (LGA)', LHR: 'Heathrow (LHR)', LGW: 'Gatwick (LGW)', LCY: 'London City (LCY)' };
 // Tab names. Under each name but All options — the lowest price in the tab (options-logic.md, «Табы»).
-const TAB = { exact: 'As requested', dates: 'Alternate dates', airports: 'Nearby airports', all: 'All options' };
+const TAB = { exact: 'As requested', dates: 'Flexible dates', airports: 'Nearby airports', all: 'All options' };
 
 const fmt = (n) => `$${n.toLocaleString('en-US')}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -155,7 +155,7 @@ function warningTags(o) {
 }
 
 // What an option changes against the request: its groups (the tabs) and the information tags. Any date other than the
-// requested one is Alternate dates; an airport the traveler named (a city's airports) is still «as requested».
+// requested one is Flexible dates; an airport the traveler named (a city's airports) is still «as requested».
 function classify(o) {
   const home = (a) => REQUEST.from.includes(a);
   const away = (a) => REQUEST.to.includes(a);
