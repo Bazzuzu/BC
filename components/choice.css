@@ -1,0 +1,140 @@
+/* Choice — pick one value with buttons (Figma: Gift Card, Form 2 steps, Settings, node 23:9462; #157): native radios
+   drawn as collection buttons — the chosen one is primary, the others secondary (#86, #95). E.g. the value of a gift
+   voucher. Two equal columns, space.component.gap.md apart; buttons md.
+   Markup: <fieldset class="choice" aria-labelledby="title">
+             <label class="button button--secondary choice__option" for="id">
+               <input class="choice__radio" id="id" type="radio" name="…" value="200" checked>
+               <span class="button__label">$200</span></label>
+             …
+           </fieldset>
+   Own value (#160, #193) — the last option is Custom (value="custom"); after the options, in the same fieldset:
+             <div class="choice__other">
+               <div class="input choice__field"><div class="input__field">
+                 <input class="input__control choice__input" id="…" type="text" name="…" inputmode="numeric"
+                   autocomplete="off" aria-label="Your amount, US dollars" data-min="100" data-max="5000">
+               </div></div>
+               <button class="button button--secondary choice__apply" type="button" aria-label="Apply amount">
+                 check icon </button>
+               <button class="button button--sm button--ghost choice__cancel" type="button" aria-label="Cancel your
+                 amount"> close icon </button>
+             </div>
+             <p class="choice__error" id="…" aria-live="polite"></p>
+   Choosing Custom opens the field; the check (or Enter) applies an amount from data-min to data-max — it becomes the
+   label of Custom and Custom stays chosen; otherwise the error says what to type. The cross, a click elsewhere,
+   Escape or the focus leaving the choice close it with nothing changed.
+   The radio stays in the accessibility tree and takes the focus (one Tab stop, the arrows choose); the label shows it.
+   The chosen one is filled — a change of fill, not of hue (WCAG 1.4.1); its state is the radio's checked.
+   Semantic tokens only (#82). */
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-component-gap-md);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The radio under the button: invisible, still focusable and clickable through the label. */
+.choice__radio {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The text changes color together with the fill, so it never stands light on a light fill. */
+.choice__option { transition-property: background-color, color; }
+
+/* Chosen: the primary look of the collection. */
+.choice__option:has(:checked) {
+  --button-bg: var(--color-bg-action-primary-default);
+  --button-bg-hover: var(--color-bg-action-primary-hover);
+  --button-bg-pressed: var(--color-bg-action-primary-pressed);
+  --button-bg-disabled: var(--color-bg-action-primary-disabled);
+  --button-fg: var(--color-text-on-action);
+  --button-icon: var(--color-icon-on-action);
+}
+
+/* The focus ring of the radio is drawn on its button. */
+.choice__option:has(:focus-visible) {
+  outline: var(--size-focus-ring-width) solid var(--button-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+/* Own value (#160, #193; Figma: Gift Card, Custom Button, node 94:10028 — Default, Pressed, Active, Filled, Error): the
+   last option, Custom, opens a row over the last row of the choice — as wide as the choice, as tall as a button, so
+   nothing moves: the field, the apply button (icon-secondary md, check) and the cancel button (icon-ghost sm, close),
+   space.component.gap.md apart. The field is the text field of the collection md (#89) in the shape of a button: the
+   border color.border.active (the field is in use; hover and focus as in every field), the amount
+   typography.body.lg centered, no placeholder (the name is aria-label). The row grows from the place of Custom
+   (motion.duration.fast, motion.easing.enter; without movement under prefers-reduced-motion).
+   The error (Figma: Error) — typography.body.sm color.text.critical, centered under the row, space.component.gap.sm
+   below it; the choice makes room for one line of it (margin), so the parts under the choice move down while it
+   shows, as under any field with an error. Behaviour — choice.js. */
+.choice { position: relative; }
+.choice__other {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-md);
+  background: var(--color-bg-surface-default); /* covers the last row: the buttons are see-through (Figma: over white) */
+}
+.choice:not([data-open]) :is(.choice__other, .choice__error) { visibility: hidden; }
+.choice__field {
+  flex: auto;
+  min-width: 0;
+  --input-border: var(--color-border-active);
+  --input-font-family: var(--typography-body-lg-font-family);
+  --input-font-size: var(--typography-body-lg-font-size);
+  --input-font-weight: var(--typography-body-lg-font-weight);
+  --input-line-height: var(--typography-body-lg-line-height);
+  --input-letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+.choice__field .input__field { border-radius: var(--shape-button); background: var(--color-bg-surface-default); }
+.choice__input { text-align: center; }
+.choice__other .button { flex: none; }
+
+.choice__error {
+  position: absolute;
+  top: calc(100% + var(--space-component-gap-sm));
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--color-text-critical);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+  text-align: center;
+}
+.choice:has(.choice__error:not(:empty)) {
+  margin-bottom: calc(var(--space-component-gap-sm) + var(--typography-body-sm-font-size) * var(--typography-body-sm-line-height));
+}
+
+/* Grows from the place of Custom: the clip opens to the left. At rest it reaches past the row (-50%), so the focus
+   rings of the buttons are not cut. */
+.choice[data-open] .choice__other {
+  clip-path: inset(-50%);
+  transition: clip-path var(--motion-duration-fast) var(--motion-easing-enter);
+}
+@starting-style {
+  .choice[data-open] .choice__other { clip-path: inset(0 0 0 50%); }
+}
+@media (prefers-reduced-motion: reduce) { .choice[data-open] .choice__other { transition: none; } }
+
+/* Accessibility: forced colors drop the fill — the chosen button takes the system highlight. */
+@media (forced-colors: active) {
+  .choice__option { border: var(--size-border-default) solid ButtonText; }
+  .choice__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .choice__option:has(:focus-visible) { outline-color: Highlight; }
+}
+
+/* Mobile (#186; Figma: Gift Card, ATF, node 58:9391): with an own value, the amounts three in a row and Custom across
+   the last row — the field of an own value opens over it, as before. */
+[data-breakpoint="mobile"] .choice:has(.choice__other) { grid-template-columns: [across-start] 1fr 1fr 1fr [across-end]; }
+[data-breakpoint="mobile"] .choice__option:has(> .choice__radio[value="custom"]) { grid-column: across-start / across-end; }

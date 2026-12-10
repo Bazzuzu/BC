@@ -6,7 +6,7 @@
    so the section after it has no line. A section that goes on from the one above it (.section--joined, #198 — the
    subscription box right under the deals) has no line either.
    Background: .section (color.bg.section.default) | .section--sunken (#165) | .section--subtle | .section--accent |
-   .section--inverse. On mobile a section scrolls sideways inside itself when its content is wider (#176).
+   .section--inverse | .section--brand (#257: the color of the logo, white text only large). On mobile a section scrolls sideways inside itself when its content is wider (#176).
    Markup: <section class="section [section--sunken | section--subtle | section--accent | section--inverse] logos"
              aria-labelledby="title"> … </section>
            <footer class="section section--inverse footer"> … </footer>
@@ -25,6 +25,7 @@
 .section--sunken { --section-bg: var(--color-bg-section-sunken); }
 .section--subtle { --section-bg: var(--color-bg-section-subtle); }
 .section--accent { --section-bg: var(--color-bg-section-accent); }
+.section--brand { --section-divider: var(--color-border-inverse-default); --section-bg: var(--color-bg-section-brand); }
 .section--inverse { --section-divider: var(--color-border-inverse-default); --section-bg: var(--color-bg-section-inverse-default); }
 
 /* On a phone (#176) and a tablet (#200) a section not built for that width yet scrolls sideways inside itself, not the
@@ -34,12 +35,13 @@
 
 /* The same background: default after default (no modifier), subtle after subtle, and so on. */
 :is(
-  .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse) + .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse),
+  .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse, .section--brand) + .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse, .section--brand),
   .section--sunken + .section--sunken,
   .section--subtle + .section--subtle,
   .section--accent + .section--accent,
   .section--inverse + .section--inverse,
-  main:has(> .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse):last-child) + .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse),
+  .section--brand + .section--brand,
+  main:has(> .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse, .section--brand):last-child) + .section:not(.section--sunken, .section--subtle, .section--accent, .section--inverse, .section--brand),
   main:has(> .section--sunken:last-child) + .section--sunken,
   main:has(> .section--subtle:last-child) + .section--subtle,
   main:has(> .section--accent:last-child) + .section--accent,

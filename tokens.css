@@ -416,6 +416,7 @@
   --color-bg-section-sunken: var(--palette-black-alpha-2);
   --color-bg-section-subtle: var(--palette-black-alpha-4);
   --color-bg-section-accent: var(--palette-bronze-95);
+  --color-bg-section-brand: var(--palette-bronze-65);
   --color-bg-section-transparent: var(--palette-transparent);
   --color-bg-section-inverse-default: var(--palette-black-alpha-88);
   --color-bg-overlay-default: var(--palette-black-alpha-48);
