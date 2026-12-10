@@ -1,0 +1,746 @@
+/* Checkout, step 1 «Your flight» — a draft (#252; Figma: Checkout concept, 1. Your flight, node 914:7044): the
+   concept rebuilt from the design system to see how it looks. Desktop only. The new parts — the step indicator
+   (.checkout-steps), the flight segment (.flight) and the price summary (.price-summary) — live here as drafts,
+   not in the component collection: they move there only after the owner's review.
+   Markup (checkout-1.html):
+     <header class="section checkout-header"> logo, dropdown--phone </header>
+     <nav class="section section--subtle checkout-steps" aria-label="Checkout steps"> back button, <ol> steps </nav>
+     <main class="section checkout"> <div class="checkout__content"> heading group, <ol> of .flight, cta </div>
+       <aside class="price-summary"> … </aside> </main>
+   Semantic tokens only (#82). */
+
+/* Header: a light header, as from tablet md up on Home (#203): space.component.py.xl above and below. */
+.checkout-header { padding: var(--space-component-py-xl) var(--space-section-px-md); }
+.checkout-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-md);
+  max-width: var(--size-content-max-width);
+  margin-inline: auto;
+}
+.checkout-header__logo { display: flex; border-radius: var(--shape-button); }
+.checkout-header__logo img { display: block; }
+.checkout-header__logo:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+/* Step indicator: the back button on the left, the steps in the middle; the right column is as wide as the left,
+   so the steps stay in the middle of the page. A step — a number in a circle and its name; between steps a line
+   that takes the rest of the row. The current step is filled (color.bg.surface.inverse.default) and named in
+   color.text.primary, the next ones are outlined (color.border.strong) and color.text.secondary. */
+.checkout-steps { padding: var(--space-component-py-md) var(--space-section-px-md); }
+.checkout-steps__inner {
+  display: grid;
+  grid-template-columns: var(--size-touch-target-min) 1fr var(--size-touch-target-min);
+  align-items: center;
+  column-gap: var(--space-section-gap-2xl);
+  max-width: var(--size-content-max-width);
+  margin-inline: auto;
+}
+.checkout-steps__inner > .button { justify-self: start; }
+.checkout-steps__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-container-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checkout-steps__item {
+  display: flex;
+  flex: auto;
+  align-items: center;
+  gap: var(--space-container-gap-sm);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+  white-space: nowrap;
+}
+.checkout-steps__item:last-child { flex: none; }
+/* The line after a step, up to the next one. */
+.checkout-steps__item:not(:last-child)::after {
+  content: "";
+  flex: auto;
+  border-top: var(--size-border-default) solid var(--color-border-default);
+}
+.checkout-steps__step { display: flex; align-items: center; gap: var(--space-component-gap-sm); }
+.checkout-steps__number {
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border: var(--size-border-default) solid var(--color-border-strong);
+  border-radius: var(--shape-indicator);
+}
+.checkout-steps__item[aria-current="step"] { color: var(--color-text-primary); }
+.checkout-steps__item[aria-current="step"] .checkout-steps__number {
+  border-color: var(--color-bg-surface-inverse-default);
+  background: var(--color-bg-surface-inverse-default);
+  color: var(--color-text-inverse-primary);
+}
+
+/* Body: the flight on the left, the price on the right (size.container.width.400; in Figma 360 — no token). */
+.checkout { padding: var(--space-section-py-sm) var(--space-section-px-md) var(--space-section-py-md); }
+.checkout__inner {
+  display: grid;
+  grid-template-columns: 1fr var(--size-container-width-400);
+  align-items: start;
+  gap: var(--space-container-gap-md);
+  max-width: var(--size-content-max-width);
+  margin-inline: auto;
+}
+.checkout__content { display: flex; flex-direction: column; gap: var(--space-container-gap-lg); min-width: 0; }
+.checkout__flights { display: flex; flex-direction: column; gap: var(--space-container-gap-sm); margin: 0; padding: 0; list-style: none; }
+.checkout__next { width: 100%; }
+
+/* A dot between the parts of a line: «Miami to London • Nonstop • 23h 1m». */
+.checkout-dot { color: var(--color-text-tertiary); }
+
+/* Flight segment: a card with a border; the title line, then the departure and the arrival — a marker with the
+   plane in a circle and the line down to the next marker, the time, the place; the airline at the right of the
+   departure. */
+.flight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-lg);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+}
+.flight__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-component-gap-sm);
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.flight__title-note {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: inherit;
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+.flight__stops { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); margin: 0; padding: 0; list-style: none; }
+.flight__stop {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-component-gap-lg);
+}
+.flight__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-component-gap-sm);
+}
+/* The line from the departure down to the arrival. */
+.flight__stop:not(:last-child) .flight__track::after {
+  content: "";
+  flex: auto;
+  border-left: var(--size-border-default) solid var(--color-border-default);
+}
+.flight__marker {
+  display: flex;
+  padding: var(--space-component-px-xs);
+  border: var(--size-border-default) solid var(--color-border-strong);
+  border-radius: var(--shape-indicator);
+}
+.flight__marker .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); background-color: var(--color-icon-primary); }
+.flight__place {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xs);
+  align-self: start;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.flight__stop:not(:last-child) .flight__place { padding-bottom: var(--space-component-py-xl); }
+.flight__place p { margin: 0; }
+.flight__time { display: flex; gap: var(--space-component-gap-sm); }
+.flight__time strong {
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+.flight__airport {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-component-gap-sm);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.flight__duration { padding-top: var(--space-component-gap-md); }
+.flight__airline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-component-gap-xs);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+  text-align: right;
+}
+.flight__airline img { display: block; }
+.flight__airline p { display: flex; gap: var(--space-component-gap-sm); margin: 0; }
+.flight__fare {
+  color: var(--color-text-primary);
+  font-family: var(--typography-label-md-font-family);
+  font-size: var(--typography-label-md-font-size);
+  font-weight: var(--typography-label-md-font-weight);
+  line-height: var(--typography-label-md-line-height);
+  letter-spacing: var(--typography-label-md-letter-spacing);
+}
+
+/* Price summary: the ticket id, the price rows between lines, the total, then the reasons to book, the rating and
+   the accreditations — blocks through space.component.gap.md. */
+.price-summary { display: flex; flex-direction: column; gap: var(--space-component-gap-lg); }
+.price-summary__price { display: flex; flex-direction: column; gap: var(--space-component-gap-md); }
+.price-summary__id {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-component-gap-xs);
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.price-summary__id span { color: var(--color-text-secondary); }
+.price-summary__divider { width: 100%; margin: 0; border: 0; border-top: var(--size-border-default) solid var(--color-border-subtle); }
+.price-summary__rows { display: flex; flex-direction: column; gap: var(--space-component-gap-xs); margin: 0; }
+.price-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-component-gap-lg);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.price-summary__row dt { color: var(--color-text-secondary); }
+.price-summary__row dd { margin: 0; text-align: right; white-space: nowrap; }
+.price-summary__row--main {
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+.price-summary__row--main dt { color: var(--color-text-primary); }
+.price-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.price-summary__total strong {
+  font-family: var(--typography-headline-sm-font-family);
+  font-size: var(--typography-headline-sm-font-size);
+  font-weight: var(--typography-headline-sm-font-weight);
+  line-height: var(--typography-headline-sm-line-height);
+  letter-spacing: var(--typography-headline-sm-letter-spacing);
+}
+
+/* A block on color.bg.surface.subtle: the reasons to book and the rating. */
+.price-summary__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-sm);
+  padding: var(--space-component-py-sm) var(--space-component-px-md);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.price-summary__block-title {
+  margin: 0;
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+.price-summary__block p { margin: 0; }
+.price-summary__checks { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); margin: 0; padding: 0; list-style: none; }
+.price-summary__checks li { display: flex; align-items: flex-start; gap: var(--space-component-gap-sm); }
+.price-summary__checks .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); background-color: var(--color-icon-positive); }
+.price-summary__rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-component-gap-md); }
+.price-summary__rating img { display: block; }
+.price-summary__stars { display: flex; gap: var(--space-component-gap-2xs); }
+.price-summary__score {
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+.price-summary__badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--space-component-py-xs) var(--space-component-px-md) 0;
+  list-style: none;
+}
+.price-summary__badges img { display: block; }
+
+/* ── Step 2 «Who’s flying» (#253; Figma: Checkout concept, node 914:7057) ─────────────────────────────────────── */
+
+/* A done step: a link back to it, the number replaced by a check on color.bg.action.positive.default. */
+.checkout-steps__step:is(a) { color: inherit; text-decoration: none; border-radius: var(--shape-button); }
+.checkout-steps__step:is(a):hover { text-decoration: underline; }
+.checkout-steps__step:is(a):focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.checkout-steps__item--done { color: var(--color-text-primary); }
+.checkout-steps__item--done .checkout-steps__number {
+  border-color: var(--color-bg-action-positive-default);
+  background: var(--color-bg-action-positive-default);
+}
+.checkout-steps__item--done .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); background-color: var(--color-icon-on-action); }
+
+/* The heading of step 2: the title, under it the trip and «View flight details» after a divider. */
+.checkout__heading { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); }
+.checkout__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-component-gap-lg);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.checkout__meta p { margin: 0; }
+.checkout__meta-divider { align-self: stretch; border-left: var(--size-border-default) solid var(--color-border-subtle); }
+
+/* A form card: the same frame as the flight segment; parts through space.component.gap.xl. */
+.checkout-form { display: flex; flex-direction: column; gap: var(--space-container-gap-sm); }
+.checkout-card {
+  --surface-bg: var(--color-bg-surface-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+  margin: 0;
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+  background: var(--surface-bg);
+}
+.checkout-card__head { display: flex; flex-direction: column; gap: var(--space-component-gap-md); }
+.checkout-card__note { margin: 0; color: var(--color-text-secondary); font-family: var(--typography-body-md-font-family); font-size: var(--typography-body-md-font-size); font-weight: var(--typography-body-md-font-weight); line-height: var(--typography-body-md-line-height); letter-spacing: var(--typography-body-md-letter-spacing); }
+.checkout-card__divider { width: 100%; margin: 0; border: 0; border-top: var(--size-border-default) solid var(--color-border-subtle); }
+
+/* Fields in equal columns: two in the contact card, three for a traveler; a field may leave its column empty. */
+.checkout-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-container-gap-sm); }
+.checkout-fields--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* A group of fields with a title (a passenger, the date of birth, the gender). */
+.checkout-group { display: flex; flex-direction: column; gap: var(--space-component-gap-lg); min-width: 0; margin: 0; padding: 0; border: 0; }
+.checkout-group__title {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.checkout-group__title--sm {
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+
+/* MISSING: a checkbox component — the native checkbox in the action color (BACKLOG.md «Черновик чекаута»). */
+.checkout-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  min-height: var(--size-touch-target-min);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+  cursor: pointer;
+}
+.checkout-check input { margin: 0; accent-color: var(--color-bg-action-primary-default); cursor: pointer; }
+.checkout-check input:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+/* An option with its own fields: they show only while its checkbox is checked (display: none — no Tab, no tree). */
+.checkout-option { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); }
+.checkout-option .checkout-fields { display: none; padding-bottom: var(--space-component-py-xs); }
+.checkout-option:has(> .checkout-check input:checked) .checkout-fields { display: grid; }
+
+/* More details: a disclosure; its summary looks like the text-brand button, the arrow turns over when open. */
+.checkout-more { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); }
+.checkout-more > summary { align-self: flex-start; list-style: none; cursor: pointer; }
+.checkout-more > summary::-webkit-details-marker { display: none; }
+.checkout-more[open] .icon--expand-more, .checkout-more:not([open]) .icon--expand-less { display: none; }
+.checkout-more__body { display: flex; flex-direction: column; gap: var(--space-component-gap-xs); }
+.checkout-more__body > .input { margin-top: var(--space-component-gap-md); }
+.checkout-more__body .checkout-fields { grid-template-columns: 1fr 1fr 1fr; }
+
+/* The flight details dialog: the shared modal (#102), the flights of step 1 without their frames, a line between. */
+.checkout-flights[open] { display: flex; }
+.checkout-flights {
+  flex-direction: column;
+  width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md));
+  max-width: var(--size-container-width-640);
+}
+.checkout-flights__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-md);
+  padding: var(--space-component-py-sm) var(--space-component-px-sm) var(--space-component-py-sm) var(--space-component-px-xl);
+}
+.checkout-flights__title {
+  margin: 0;
+  font-family: var(--typography-title-lg-font-family);
+  font-size: var(--typography-title-lg-font-size);
+  font-weight: var(--typography-title-lg-font-weight);
+  line-height: var(--typography-title-lg-line-height);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.checkout-flights__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-xl);
+  min-height: 0;
+  padding: 0 var(--space-component-px-xl) var(--space-component-py-xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.checkout-flights .flight { padding: 0; border: 0; border-radius: 0; }
+.checkout-flights .checkout__flights { gap: var(--space-component-gap-xl); }
+.checkout-flights .checkout__flights > li + li { padding-top: var(--space-component-gap-xl); border-top: var(--size-border-default) solid var(--color-border-subtle); }
+
+/* ── Step 3 «Enhance your flight» (#254; Figma: Checkout concept, node 914:7140) ──────────────────────────────── */
+
+/* The text under a card heading: body.lg, as in the heading group text of the larger sizes. */
+.checkout-card__lead {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+
+/* Protection plans: radio cards — two in a row, «No protection» across under them on color.bg.surface.subtle.
+   The whole card is the label of its radio; the chosen card gets a 2 px color.border.active frame (an inset line
+   over the border, so the layout does not move). */
+.checkout-plans { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "standard premium" "declined declined"; gap: var(--space-container-gap-sm); min-width: 0; margin: 0; padding: 0; border: 0; }
+.checkout-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-lg);
+  padding: var(--space-component-py-xl) var(--space-component-px-xl);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+  cursor: pointer;
+  transition: border-color var(--motion-duration-normal) var(--motion-easing-move), box-shadow var(--motion-duration-normal) var(--motion-easing-move);
+}
+.checkout-plan:hover { border-color: var(--color-border-default); }
+.checkout-plan:has(input:checked) {
+  border-color: var(--color-border-active);
+  box-shadow: inset 0 0 0 var(--size-border-default) var(--color-border-active);
+}
+.checkout-plan:has(input:focus-visible) {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.checkout-plan--none { grid-area: declined; border-color: transparent; background: var(--color-bg-surface-subtle); }
+.checkout-plan__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-md);
+  padding-bottom: var(--space-component-py-md);
+  border-bottom: var(--size-border-default) solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+/* MISSING: a radio button component — the native radio in the action color (BACKLOG.md «Черновик чекаута»). */
+.checkout-plan__head input { margin: 0; accent-color: var(--color-bg-action-primary-default); cursor: pointer; }
+.checkout-plan__head input:focus-visible { outline: none; } /* the ring is around the card */
+.checkout-plan__head .tag { margin-left: auto; }
+.checkout-plan__body { display: flex; flex: auto; flex-direction: column; gap: var(--space-component-gap-sm); }
+
+/* A list of what is and what is not included: a check (color.icon.positive) or a cross (color.icon.tertiary,
+   the text color.text.tertiary) before each line. */
+.checkout-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.checkout-list li { display: flex; align-items: flex-start; gap: var(--space-component-gap-md); }
+.checkout-list .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); background-color: var(--color-icon-positive); }
+.checkout-list--excluded { color: var(--color-text-tertiary); }
+.checkout-list--excluded .icon { background-color: var(--color-icon-tertiary); }
+.checkout-list__accent { color: var(--color-text-positive); }
+
+/* The price line of a plan or an extra: «Price per traveler:» and the price, a line above it. */
+.checkout-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-lg);
+  margin: 0;
+  padding-top: var(--space-component-py-md);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.checkout-price__value {
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-lg-font-family);
+  font-size: var(--typography-title-lg-font-size);
+  font-weight: var(--typography-title-lg-font-weight);
+  line-height: var(--typography-title-lg-line-height);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.checkout-price__label { display: flex; align-items: baseline; gap: var(--space-component-gap-sm); }
+.checkout-price .checkout-check { min-height: 0; font-family: var(--typography-title-sm-font-family); font-weight: var(--typography-title-sm-font-weight); }
+
+/* The error of a card with a choice (no plan chosen): body.sm color.text.critical. */
+.checkout-card__error {
+  margin: 0;
+  color: var(--color-text-critical);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.checkout-card__error:empty { display: none; }
+
+/* The extras in the price summary: shown only when chosen; a note under the name. */
+.price-summary__row[hidden] { display: none; }
+.price-summary__note {
+  display: block;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-plan { transition: none; }
+}
+
+/* ── Step 4 «Check & Pay» (#255; Figma: Checkout concept, node 914:7532) ──────────────────────────────────────── */
+
+/* Review boxes inside Trip details: contact, passengers, flights — a frame, a title with Edit at the right. */
+.checkout-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-md);
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+}
+.checkout-review__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-component-gap-md); }
+.checkout-review__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+}
+.checkout-review .button--text-brand { flex: none; }
+
+/* Contact: label over value, a divider between the pairs. */
+.checkout-review__pairs { display: flex; gap: var(--space-component-gap-lg); margin: 0; }
+.checkout-review__pairs > div { display: flex; flex-direction: column; gap: var(--space-component-gap-xs); }
+.checkout-review__pairs > div + div { padding-left: var(--space-component-gap-lg); border-left: var(--size-border-default) solid var(--color-border-subtle); }
+.checkout-review__pairs dt {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.checkout-review__pairs dd { margin: 0; }
+.checkout-review__pairs dd, .checkout-review__line {
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-lg-font-family);
+  font-size: var(--typography-body-lg-font-size);
+  font-weight: var(--typography-body-lg-font-weight);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+
+/* Passengers and flights: rows with a line between them. */
+.checkout-review__rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.checkout-review__rows > li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-component-gap-md); padding-block: var(--space-component-py-sm); }
+.checkout-review__rows > li:first-child { padding-top: 0; }
+.checkout-review__rows > li:last-child { padding-bottom: 0; }
+.checkout-review__rows > li + li { border-top: var(--size-border-default) solid var(--color-border-subtle); }
+.checkout-review__line { display: flex; flex-wrap: wrap; gap: var(--space-component-gap-sm); margin: 0; }
+.checkout-review__flight { display: flex; flex-direction: column; gap: var(--space-component-gap-xs); }
+.checkout-review__flight p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-size: var(--typography-body-md-font-size);
+  font-weight: var(--typography-body-md-font-weight);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.checkout-review__flight .checkout-review__title { color: var(--color-text-primary); }
+
+/* Payment options: the same frame as the plans; an option not chosen lies on color.bg.surface.subtle without a
+   border, the chosen one is white in the color.border.active frame and opens its panel. Only the head is the label:
+   the panel holds fields. */
+.checkout-pay { display: flex; flex-direction: column; gap: var(--space-container-gap-sm); min-width: 0; margin: 0; padding: 0; border: 0; }
+.checkout-pay .checkout-plan { cursor: auto; }
+.checkout-pay .checkout-plan:not(:has(.checkout-plan__head input:checked)) { border-color: transparent; background: var(--color-bg-surface-subtle); }
+.checkout-pay .checkout-plan:not(:has(.checkout-plan__head input:checked)) .checkout-plan__head { padding-bottom: 0; border-bottom: 0; }
+.checkout-pay .checkout-plan__head { cursor: pointer; }
+.checkout-pay__name { display: flex; flex: auto; flex-direction: column; gap: var(--space-component-gap-xs); }
+.checkout-pay__note {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.checkout-pay__logos { display: flex; flex: none; align-items: center; gap: var(--space-component-gap-xs); }
+.checkout-pay__logos img { display: block; }
+.checkout-pay__panel { display: none; flex-direction: column; gap: var(--space-component-gap-xl); }
+.checkout-plan:has(.checkout-plan__head input:checked) .checkout-pay__panel { display: flex; }
+
+/* Terms: the checkbox with links in its text. */
+.checkout-terms { display: flex; flex-direction: column; gap: var(--space-component-gap-xs); }
+.checkout-terms .checkout-check { align-items: center; }
+.checkout-terms a { color: var(--color-text-link); text-decoration: underline; border-radius: var(--shape-menu-item); }
+.checkout-terms a:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
+
+/* A discount in the price summary. */
+.price-summary__row--discount dd { color: var(--color-text-positive); }
+
+/* ── Checkout on one page (#256): steps 1–4 in one form; the price column stays on screen while the page scrolls ── */
+.checkout--onepage .price-summary { position: sticky; top: var(--space-section-py-sm); }
+
+/* The header on the color of the logo (#257, one-page checkout): .section--brand, the logo white, the focus ring
+   white (color.border.inverse.focus — 3.32:1 on bronze.65). */
+.section--brand .checkout-header__logo:focus-visible { outline-color: var(--color-border-inverse-focus); }
+
+/* Credit card by the Stripe checkout guidance (#258): few fields — the card number on its own row, the expiry and the
+   security code side by side, the name, the country and the ZIP code (no street address: the ZIP is what address
+   verification needs); a trust line on top. The card number shows the logos of the accepted cards until the brand is
+   known, then only that brand (checkout.js sets hidden on the others). */
+.checkout-stack { display: flex; flex-direction: column; gap: var(--space-container-gap-sm); max-width: var(--size-container-width-480); }
+.checkout-card-number .input__images img[hidden] { display: none; }
+.checkout-secure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.checkout-secure .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); background-color: var(--color-icon-positive); }
+
+/* Date of birth (#259): one group — a hint with an example, the fields as wide as their values (month — the longest
+   name with the arrow, day and year — the narrowest container width), one error for the date and a note when the
+   age changes during the trip. */
+.checkout-dob, .checkout-gender { gap: var(--space-component-gap-sm); }
+.checkout-dob__fields {
+  display: grid;
+  grid-template-columns: minmax(0, var(--size-container-width-160)) minmax(0, var(--size-container-width-120)) minmax(0, var(--size-container-width-120));
+  gap: var(--space-container-gap-sm);
+  padding-top: var(--space-component-py-xs);
+}
+.checkout-dob__hint, .checkout-hint, .checkout-dob__note {
+  margin: 0;
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.checkout-dob__hint, .checkout-hint { color: var(--color-text-secondary); }
+.checkout-dob__note { color: var(--color-text-primary); }
+.checkout-dob__note:empty { display: none; }

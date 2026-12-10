@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Business Class — Checkout on one page (test)</title>
+  <!-- A draft test page (#256): the second version of the checkout — steps 1–4 (#252–#255) on one page, one form,
+       the price column sticky; http://127.0.0.1:8000/checkout-onepage. Desktop. -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="icons/icons.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/dropdown.css">
+  <link rel="stylesheet" href="components/menu.css">
+  <link rel="stylesheet" href="components/modal.css">
+  <link rel="stylesheet" href="components/input.css">
+  <link rel="stylesheet" href="components/phone.css">
+  <link rel="stylesheet" href="components/tag.css">
+  <link rel="stylesheet" href="components/choice.css">
+  <link rel="stylesheet" href="components/heading-group.css">
+  <link rel="stylesheet" href="sections/section.css">
+  <link rel="stylesheet" href="sections/checkout.css">
+</head>
+<body>
+
+<header class="section section--brand checkout-header">
+  <div class="checkout-header__inner">
+    <a class="checkout-header__logo" href="../Home-Page"><img src="images/logo-business-class.svg" alt="Business Class"></a>
+    <button class="dropdown dropdown--phone dropdown--inverse" type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="dropdown-call"><span class="dropdown__label"><span class="dropdown__caption">24/7 Phone Deals</span> <span class="dropdown__value">+1 888-315-7838</span></span><span class="dropdown__divider" aria-hidden="true"></span><span class="dropdown__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main>
+  <div class="section section--sunken checkout checkout--onepage">
+  <div class="checkout__inner">
+    <div class="checkout__content">
+      <div class="checkout__heading">
+        <hgroup class="heading-group heading-group--lg"><h1 class="heading-group__title">Miami (MIA) to London (LHR)</h1></hgroup>
+        <div class="checkout__meta">
+          <p>Mon, May 1 – Sat, May 6 <span class="checkout-dot" aria-hidden="true">•</span> Round-trip <span class="checkout-dot" aria-hidden="true">•</span> 4 travelers</p>
+          <span class="checkout__meta-divider" aria-hidden="true"></span>
+          <button class="button button--text-brand" type="button" aria-haspopup="dialog" aria-controls="flight-details"><span class="button__label">View flight details</span></button>
+        </div>
+      </div>
+      <form class="checkout-form" id="checkout-form" aria-label="Book your trip" novalidate>
+        <section class="checkout-card" aria-labelledby="contact-title">
+          <div class="checkout-card__head">
+            <hgroup class="heading-group heading-group--sm"><h2 class="heading-group__title" id="contact-title">Contact details</h2></hgroup>
+            <p class="checkout-card__note">Contact information is required to receive the booking confirmation and e-ticket, as well as flight change SMS notifications.</p>
+          </div>
+          <hr class="checkout-card__divider">
+          <div class="checkout-fields">
+            <div class="input"><label class="input__label" for="contact-email">Contact email<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="contact-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+            <div class="input phone" data-country="US">
+              <label class="input__label" for="contact-phone">Phone number<span aria-hidden="true">*</span></label>
+              <div class="input__field">
+                <button class="phone__country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: United States, +1" popovertarget="phone-countries" data-value="US"><img class="phone__flag" src="flags/us.svg" alt=""><span class="phone__code">+1</span><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
+                <span class="phone__divider" aria-hidden="true"></span>
+                <input class="input__control phone__number" type="tel" id="contact-phone" name="phone" autocomplete="tel-national" placeholder="XXX XXX XXXX" required>
+              </div>
+            </div>
+          </div>
+          <label class="checkout-check" for="contact-offers"><input id="contact-offers" type="checkbox" name="contact-offers">Send me special offers, travel deals and discounts</label>
+        </section>
+
+        <section class="checkout-card" aria-labelledby="travelers-title">
+          <div class="checkout-card__head">
+            <hgroup class="heading-group heading-group--sm"><h2 class="heading-group__title" id="travelers-title">Who’s flying</h2></hgroup>
+            <p class="checkout-card__note">Enter each passenger’s full name exactly as it appears on their passport or government-issued photo ID. Names can’t be changed after booking.</p>
+          </div>
+          <hr class="checkout-card__divider">
+          <div class="checkout-group" role="group" aria-labelledby="p1-group-title">
+            <h3 class="checkout-group__title" id="p1-group-title">Passenger 1 — Adult</h3>
+            <div class="checkout-fields checkout-fields--3">
+              <div class="input"><label class="input__label" for="p1-title">Title</label><div class="input__field"><select class="input__control" id="p1-title" name="title" autocomplete="honorific-prefix" aria-describedby="p1-title-text"><option value="">Select</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Dr</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div><p class="input__supporting" id="p1-title-text">Optional</p></div>
+            </div>
+            <div class="checkout-fields checkout-fields--3">
+              <div class="input"><label class="input__label" for="p1-first-name">First name<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="p1-first-name" type="text" name="first-name" autocomplete="given-name" value="John" required></div></div>
+              <div class="input"><label class="input__label" for="p1-middle-name">Middle name</label><div class="input__field"><input class="input__control" id="p1-middle-name" type="text" name="middle-name" autocomplete="additional-name" aria-describedby="p1-middle-name-text"></div><p class="input__supporting" id="p1-middle-name-text">Optional, include if listed on passport or ID</p></div>
+              <div class="input"><label class="input__label" for="p1-last-name">Last name<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="p1-last-name" type="text" name="last-name" autocomplete="family-name" required></div></div>
+            </div>
+            <div class="checkout-group checkout-dob" role="group" aria-labelledby="p1-birth-title" aria-describedby="p1-birth-hint" data-dob data-passenger="Passenger 1" data-type="adult" data-flights="2028-05-01 2028-05-06">
+              <p class="checkout-group__title checkout-group__title--sm" id="p1-birth-title">Date of birth<span aria-hidden="true">*</span></p>
+              <p class="checkout-dob__hint" id="p1-birth-hint">For example, May 27 1988 — as in the passport</p>
+              <div class="checkout-dob__fields">
+                <div class="input"><label class="input__label" for="p1-birth-month">Month</label><div class="input__field"><select aria-required="true" class="input__control" id="p1-birth-month" name="birth-month" autocomplete="bday-month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>
+                <div class="input"><label class="input__label" for="p1-birth-day">Day</label><div class="input__field"><input class="input__control" id="p1-birth-day" type="text" name="birth-day" autocomplete="bday-day" placeholder="DD" inputmode="numeric" maxlength="2" aria-required="true"></div></div>
+                <div class="input"><label class="input__label" for="p1-birth-year">Year</label><div class="input__field"><input class="input__control" id="p1-birth-year" type="text" name="birth-year" autocomplete="bday-year" placeholder="YYYY" inputmode="numeric" maxlength="4" aria-required="true"></div></div>
+              </div>
+              <p class="checkout-card__error" id="p1-birth-error" aria-live="polite"></p>
+              <p class="checkout-dob__note" id="p1-birth-note" aria-live="polite"></p>
+            </div>
+            <div class="checkout-group checkout-gender">
+              <p class="checkout-group__title checkout-group__title--sm" id="p1-gender-title">Gender<span aria-hidden="true">*</span></p>
+              <p class="checkout-hint" id="p1-gender-hint">As shown on the passport. Required by TSA Secure Flight.</p>
+              <div class="checkout-fields checkout-fields--3">
+                <fieldset class="choice" aria-labelledby="p1-gender-title" aria-describedby="p1-gender-hint" data-required-choice="Select the gender as shown on the passport" data-error="p1-gender-error">
+                  <label class="button button--secondary choice__option" for="p1-gender-male"><input class="choice__radio" id="p1-gender-male" type="radio" name="p1-gender" value="male" required><span class="button__label">Male</span></label>
+                  <label class="button button--secondary choice__option" for="p1-gender-female"><input class="choice__radio" id="p1-gender-female" type="radio" name="p1-gender" value="female"><span class="button__label">Female</span></label>
+                </fieldset>
+              </div>
+              <p class="checkout-card__error" id="p1-gender-error" aria-live="polite"></p>
+            </div>
+            <details class="checkout-more" open>
+              <summary class="button button--text-brand"><span class="button__label">Frequent flyer number, redress number and meal preferences</span><span class="button__icon icon icon--expand-more" aria-hidden="true"></span><span class="button__icon icon icon--expand-less" aria-hidden="true"></span></summary>
+              <div class="checkout-more__body">
+                <div class="checkout-option">
+                  <label class="checkout-check" for="p1-has-redress"><input id="p1-has-redress" type="checkbox" name="p1-has-redress" checked>I have a redress number</label>
+                  <div class="checkout-fields">
+                    <div class="input"><label class="input__label" for="p1-redress-country">Country of issuance<span aria-hidden="true">*</span></label><div class="input__field"><select class="input__control" id="p1-redress-country" name="redress-country" required><option value="">Select</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Mexico</option><option>Germany</option><option>France</option><option>India</option><option>Japan</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>
+                    <div class="input"><label class="input__label" for="p1-redress-number">TSA redress number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="p1-redress-number" type="text" name="redress-number" placeholder="7 digits" inputmode="numeric" required></div></div>
+                  </div>
+                </div>
+                <div class="checkout-option">
+                  <label class="checkout-check" for="p1-has-ffn"><input id="p1-has-ffn" type="checkbox" name="p1-has-ffn">I have a frequent flyer number</label>
+                  <div class="checkout-fields">
+                    <div class="input"><label class="input__label" for="p1-ffn-airline">Airline program<span aria-hidden="true">*</span></label><div class="input__field"><select class="input__control" id="p1-ffn-airline" name="ffn-airline" required><option value="">Select</option><option>American Airlines</option><option>Delta Air Lines</option><option>United Airlines</option><option>British Airways</option><option>Lufthansa</option><option>Emirates</option><option>Qatar Airways</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>
+                    <div class="input"><label class="input__label" for="p1-ffn-number">Frequent flyer number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="p1-ffn-number" type="text" name="ffn-number" required></div></div>
+                  </div>
+                </div>
+                <div class="checkout-option">
+                  <label class="checkout-check" for="p1-has-ktn"><input id="p1-has-ktn" type="checkbox" name="p1-has-ktn">I have a Known Traveler Number</label>
+                  <div class="checkout-fields">
+                    <div class="input"><label class="input__label" for="p1-ktn-number">Known Traveler Number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="p1-ktn-number" type="text" name="ktn-number" aria-describedby="p1-ktn-number-text" required></div><p class="input__supporting" id="p1-ktn-number-text">TSA PreCheck, Global Entry, NEXUS or SENTRI</p></div>
+                  </div>
+                </div>
+                <label class="checkout-check" for="p1-wheelchair"><input id="p1-wheelchair" type="checkbox" name="p1-wheelchair">I need wheelchair assistance</label>
+                <div class="checkout-fields checkout-fields--3">
+                  <div class="input"><label class="input__label" for="p1-meal">Special meal request</label><div class="input__field"><select class="input__control" id="p1-meal" name="meal"><option value="">No preference</option><option>Vegetarian</option><option>Vegan</option><option>Kosher</option><option>Halal</option><option>Gluten-free</option><option>Diabetic</option><option>Child meal</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="checkout-card" aria-labelledby="protection-title">
+          <div class="checkout-card__head">
+            <hgroup class="heading-group heading-group--sm"><h2 class="heading-group__title" id="protection-title">Ticket protection</h2></hgroup>
+            <p class="checkout-card__lead" id="protection-text">Ticket protection for unexpected travel occurrences. Covered reasons for cancelling or interrupting your trip.</p>
+          </div>
+          <fieldset class="checkout-plans" aria-labelledby="protection-title" aria-describedby="protection-text protection-error">
+            <label class="checkout-plan" for="plan-standard">
+                <span class="checkout-plan__head"><input id="plan-standard" type="radio" name="protection" value="plan-standard" data-extra-for="protection" data-price="150" data-name="Standard plan" aria-labelledby="plan-standard-name plan-standard-price"><span id="plan-standard-name">Standard plan</span></span>
+                <span class="checkout-plan__body"><ul class="checkout-list" aria-label="Included"><li><span class="icon icon--check" aria-hidden="true"></span><span>Flight delay compensation</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Hospitalization (not allowing to travel)</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Sickness (not allowing to travel)</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Lost or mishandled luggage</span></li></ul><ul class="checkout-list checkout-list--excluded" aria-label="Not included"><li><span class="icon icon--close" aria-hidden="true"></span><span>30% off with Bundle Deal</span></li><li><span class="icon icon--close" aria-hidden="true"></span><span>24/7 priority concierge service</span></li><li><span class="icon icon--close" aria-hidden="true"></span><span>Price drop protection</span></li><li><span class="icon icon--close" aria-hidden="true"></span><span>Free seat selection</span></li><li><span class="icon icon--close" aria-hidden="true"></span><span>Refund in form of voucher</span></li><li><span class="icon icon--close" aria-hidden="true"></span><span>Upgrade waitlist priority against a fare difference</span></li></ul></span>
+                <span class="checkout-price"><span>Price per traveler:</span><span class="checkout-price__value" id="plan-standard-price">$150.00</span></span>
+              </label>
+            <label class="checkout-plan" for="plan-premium">
+                <span class="checkout-plan__head"><input id="plan-premium" type="radio" name="protection" value="plan-premium" data-extra-for="protection" data-price="175" data-name="Premium plan" aria-labelledby="plan-premium-name plan-premium-price"><span id="plan-premium-name">Premium plan</span><span class="tag tag--sm tag--positive">Popular choice</span></span>
+                <span class="checkout-plan__body"><ul class="checkout-list" aria-label="Included"><li><span class="icon icon--check" aria-hidden="true"></span><span>Flight delay compensation</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Hospitalization (not allowing to travel)</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Sickness (not allowing to travel)</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Lost or mishandled luggage</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span><span class="checkout-list__accent">30% off</span> with Bundle Deal</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>24/7 priority concierge service</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Price drop protection</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Free seat selection</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Refund in form of voucher</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Upgrade waitlist priority against a fare difference</span></li></ul></span>
+                <span class="checkout-price"><span>Price per traveler:</span><span class="checkout-price__value" id="plan-premium-price">$175.00</span></span>
+              </label>
+            <label class="checkout-plan checkout-plan--none" for="plan-none">
+              <span class="checkout-plan__head"><input id="plan-none" type="radio" name="protection" value="none" data-extra-for="protection" data-price="0" aria-labelledby="plan-none-name"><span id="plan-none-name">No protection</span></span>
+              <span class="checkout-plan__body"><span class="checkout-list"><span>I am declining travel protection for this trip</span></span></span>
+            </label>
+          </fieldset>
+          <p class="checkout-card__error" id="protection-error" aria-live="polite"></p>
+        </section>
+
+        <section class="checkout-card" aria-labelledby="flexible-title">
+          <div class="checkout-card__head">
+            <hgroup class="heading-group heading-group--sm"><h2 class="heading-group__title" id="flexible-title">Flexible ticket</h2></hgroup>
+            <p class="checkout-card__lead">If you or any member of the traveling party has a change of plan and cannot go on the trip as it was intended, this is the perfect option.</p>
+          </div>
+          <hr class="checkout-card__divider">
+          <ul class="checkout-list" aria-label="Included"><li><span class="icon icon--check" aria-hidden="true"></span><span>Avoid all agency and airline fees when changing travel dates</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Rebook your ticket for no additional cost other than the fare difference, if any</span></li></ul>
+          <div class="checkout-price">
+            <span class="checkout-price__label">Price per traveler: <span class="checkout-price__value">$500.00</span></span>
+            <label class="checkout-check" for="add-flexible"><input id="add-flexible" type="checkbox" name="flexible" value="flexible" data-extra-for="flexible" data-price="500" checked>Add flexible ticket</label>
+          </div>
+        </section>
+
+        <section class="checkout-card" aria-labelledby="payment-title">
+          <div class="checkout-card__head">
+            <hgroup class="heading-group heading-group--sm"><h2 class="heading-group__title" id="payment-title">Your payment</h2></hgroup>
+            <p class="checkout-card__lead" id="payment-text">What’s your preferred payment method? We offer simple, secure and safe options.</p>
+          </div>
+          <fieldset class="checkout-pay" aria-labelledby="payment-title" aria-describedby="payment-text">
+            <div class="checkout-plan">
+              <label class="checkout-plan__head" for="pay-bank"><input id="pay-bank" type="radio" name="payment" value="pay-bank" aria-labelledby="pay-bank-name" aria-describedby="pay-bank-note"><span class="checkout-pay__name"><span id="pay-bank-name">Pay by bank</span><span class="checkout-pay__note" id="pay-bank-note">No middlemen and no hidden fees. For UK bank account holders only.</span></span></label>
+              
+            </div>
+            <div class="checkout-plan">
+              <label class="checkout-plan__head" for="pay-card"><input id="pay-card" type="radio" name="payment" value="pay-card" checked aria-labelledby="pay-card-name"><span class="checkout-pay__name"><span id="pay-card-name">Credit card</span></span><span class="checkout-pay__logos" role="img" aria-label="Mastercard, American Express, Visa, Discover"><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-visa.svg" alt=""><img src="images/payment-discover.svg" alt=""></span></label>
+              <div class="checkout-pay__panel"><p class="checkout-secure"><span class="icon icon--verified-user" aria-hidden="true"></span>Payments are secure and encrypted.</p>
+              <div class="checkout-group" role="group" aria-labelledby="card-details-title">
+                <h3 class="checkout-group__title checkout-group__title--sm" id="card-details-title">Card details</h3>
+                <div class="checkout-stack">
+                  <div class="input checkout-card-number"><label class="input__label" for="card-number">Card number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-number" type="text" name="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required><span class="input__images" role="img" aria-label="Visa, Mastercard, American Express, Discover"><img src="images/payment-visa.svg" alt="" data-brand="visa"><img src="images/payment-mastercard.svg" alt="" data-brand="mastercard"><img src="images/payment-amex.svg" alt="" data-brand="amex"><img src="images/payment-discover.svg" alt="" data-brand="discover"></span></div></div>
+                  <div class="checkout-fields">
+                    <div class="input"><label class="input__label" for="card-expiry">Expiration date<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-expiry" type="text" name="card-expiry" autocomplete="cc-exp" placeholder="MM / YY" inputmode="numeric" required></div></div>
+                    <div class="input"><label class="input__label" for="card-csc">Security code<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-csc" type="text" name="card-csc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" required><span class="input__icon icon icon--cvc" aria-hidden="true"></span></div></div>
+                  </div>
+                  <div class="input"><label class="input__label" for="card-name">Name on card<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-name" type="text" name="card-name" autocomplete="cc-name" required></div></div>
+                  <div class="checkout-fields">
+                    <div class="input"><label class="input__label" for="billing-country">Country<span aria-hidden="true">*</span></label><div class="input__field"><select class="input__control" id="billing-country" name="country" autocomplete="country" required><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Mexico</option><option>Germany</option><option>France</option><option>India</option><option>Japan</option></select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>
+                    <div class="input"><label class="input__label" for="billing-postal-code">ZIP code<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="billing-postal-code" type="text" name="postal-code" autocomplete="postal-code" required></div></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+            <div class="checkout-plan">
+              <label class="checkout-plan__head" for="pay-affirm"><input id="pay-affirm" type="radio" name="payment" value="pay-affirm" aria-labelledby="pay-affirm-name" aria-describedby="pay-affirm-note"><span class="checkout-pay__name"><span id="pay-affirm-name">Book now, pay over time</span><span class="checkout-pay__note" id="pay-affirm-note">Starting at $104.07 / month</span></span></label>
+              
+            </div>
+            <div class="checkout-plan">
+              <label class="checkout-plan__head" for="pay-points"><input id="pay-points" type="radio" name="payment" value="pay-points" aria-labelledby="pay-points-name" aria-describedby="pay-points-note"><span class="checkout-pay__name"><span id="pay-points-name">Pay with points</span><span class="checkout-pay__note" id="pay-points-note">Use the loyalty points of your bank card</span></span></label>
+              
+            </div>
+          </fieldset>
+        </section>
+
+        <div class="checkout-terms">
+          <label class="checkout-check" for="terms"><input id="terms" type="checkbox" name="terms" data-error="Accept the rules and terms to book" aria-describedby="terms-error"><span>I confirm that I have read and accepted <a href="#rules">Rules and Restrictions</a>, <a href="#terms-and-conditions">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>.</span></label>
+          <p class="checkout-card__error" id="terms-error" aria-live="polite"></p>
+        </div>
+
+        <button class="button button--lg button--shadow-md checkout__next checkout__pay" type="submit"><span class="button__label">Pay $5,000.00</span><span class="button__icon icon icon--verified-user" aria-hidden="true"></span></button>
+      </form>
+    </div>
+
+    <aside class="price-summary" aria-label="Price details" data-base="3000" data-travelers="4">
+      <div class="price-summary__price">
+        <p class="price-summary__id"><span>Ticket ID:</span> #11171-163</p>
+        <hr class="price-summary__divider">
+        <dl class="price-summary__rows">
+          <div class="price-summary__row price-summary__row--main"><dt>Tickets (2 Adults, 2 Children)</dt><dd>$3,000.00</dd></div>
+          <div class="price-summary__row"><dt>Total fare</dt><dd>$2,500.00</dd></div>
+          <div class="price-summary__row"><dt>Taxes and fees</dt><dd>$500.00</dd></div>
+        </dl>
+        <dl class="price-summary__rows" aria-label="Extras">
+          <div class="price-summary__row price-summary__row--main" data-extra="protection" hidden><dt>Ticket protection<span class="price-summary__note"></span></dt><dd></dd></div>
+          <div class="price-summary__row price-summary__row--main" data-extra="flexible" hidden><dt>Flexible ticket<span class="price-summary__note"></span></dt><dd></dd></div>
+        </dl>
+        <hr class="price-summary__divider">
+        <p class="price-summary__total">Total <strong>$3,000.00</strong></p>
+      </div>
+
+      <section class="price-summary__block" aria-labelledby="confidence-title">
+        <h2 class="price-summary__block-title" id="confidence-title">Book With Confidence</h2>
+        <ul class="price-summary__checks">
+          <li><span class="icon icon--check" aria-hidden="true"></span>100% transparent pricing — never be surprised by a fee</li>
+          <li><span class="icon icon--check" aria-hidden="true"></span>100% flexible tickets</li>
+          <li><span class="icon icon--check" aria-hidden="true"></span>Exclusive discounts with all major airlines</li>
+          <li><span class="icon icon--check" aria-hidden="true"></span>There’s no fee to cancel within 24 hours of booking</li>
+        </ul>
+      </section>
+
+      <section class="price-summary__block" aria-labelledby="customers-title">
+        <h2 class="price-summary__block-title" id="customers-title">Customers love us!</h2>
+        <p>Over <strong>70K+</strong> satisfied travelers</p>
+        <p class="price-summary__rating"><img src="images/trustpilot-logo-on-light.svg" alt="Trustpilot"><span class="price-summary__stars" role="img" aria-label="Rated 5 out of 5"><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""></span><span class="price-summary__score">4.8</span></p>
+      </section>
+
+      <ul class="price-summary__badges" aria-label="Accreditations">
+        <li><img src="images/badge-bbb-on-light.svg" alt="BBB A+ Accredited Business"></li>
+        <li><img src="images/badge-iatan-on-light.svg" alt="IATAN"></li>
+        <li><img src="images/badge-arc-on-light.svg" alt="ARC"></li>
+        <li><img src="images/badge-iata-on-light.svg" alt="IATA"></li>
+      </ul>
+    </aside>
+  </div>
+  </div>
+</main>
+
+<div class="menu menu--caption call-menu" id="dropdown-call" role="menu" aria-label="Call" popover>
+  <a class="menu__option" role="menuitem" href="tel:+18883157838" tabindex="-1" aria-label="Call 24/7 Phone Deals, USA 888-315-7838"><span class="menu__caption">24/7 Phone Deals</span><span class="menu__label">USA 888-315-7838</span></a>
+  <a class="menu__option" role="menuitem" href="tel:+18778529150" tabindex="-1" aria-label="Call Customer Service, USA 877-852-9150"><span class="menu__caption">Customer Service</span><span class="menu__label">USA 877-852-9150</span></a>
+</div>
+<div class="menu phone-menu" id="phone-countries" role="listbox" aria-label="Country code" popover></div>
+
+<dialog class="modal checkout-flights" id="flight-details" aria-labelledby="flight-details-title">
+  <div class="checkout-flights__header"><h2 class="checkout-flights__title" id="flight-details-title">Your flight</h2><button class="button button--sm button--secondary modal__close" type="button" aria-label="Close"><span class="button__icon icon icon--close" aria-hidden="true"></span></button></div>
+  <div class="checkout-flights__body">
+      <ol class="checkout__flights" aria-label="Flights">
+        <li>
+          <article class="flight" aria-labelledby="dialog-flight-1-title">
+            <h2 class="flight__title" id="dialog-flight-1-title">Miami to London <span class="flight__title-note"><span class="checkout-dot" aria-hidden="true">•</span> Nonstop <span class="checkout-dot" aria-hidden="true">•</span> 23h 1m</span></h2>
+            <ol class="flight__stops">
+              <li class="flight__stop">
+                <span class="flight__track"><span class="flight__marker"><span class="icon icon--flight-takeoff" aria-hidden="true"></span></span></span>
+                <div class="flight__place">
+                  <p class="flight__time"><strong>12:52 PM</strong><span class="checkout-dot" aria-hidden="true">•</span><span>Mon, May 1</span></p>
+                  <p class="flight__airport"><span>Miami</span><span class="checkout-dot" aria-hidden="true">•</span><span>Miami International Airport</span><span class="checkout-dot" aria-hidden="true">•</span><span>MIA</span></p>
+                  <p>Terminal: 1</p>
+                  <p class="flight__duration">Flight duration: 23h 1m</p>
+                </div>
+                <div class="flight__airline">
+                  <img src="images/airline-american-airlines.svg" alt="">
+                  <p><span>American Airlines</span><span class="checkout-dot" aria-hidden="true">•</span><span>DA4107</span></p>
+                  <p>Boeing 747</p>
+                  <p class="flight__fare"><span>Business class</span><span class="checkout-dot" aria-hidden="true">•</span><span>1 checked bag</span></p>
+                </div>
+              </li>
+              <li class="flight__stop">
+                <span class="flight__track"><span class="flight__marker"><span class="icon icon--flight-land" aria-hidden="true"></span></span></span>
+                <div class="flight__place">
+                  <p class="flight__time"><strong>2:41 PM</strong><span class="checkout-dot" aria-hidden="true">•</span><span>Tue, May 2</span></p>
+                  <p class="flight__airport"><span>London</span><span class="checkout-dot" aria-hidden="true">•</span><span>London Heathrow Airport</span><span class="checkout-dot" aria-hidden="true">•</span><span>LHR</span></p>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </li>
+        <li>
+          <article class="flight" aria-labelledby="dialog-flight-2-title">
+            <h2 class="flight__title" id="dialog-flight-2-title">London to Miami <span class="flight__title-note"><span class="checkout-dot" aria-hidden="true">•</span> Nonstop <span class="checkout-dot" aria-hidden="true">•</span> 10h 49m</span></h2>
+            <ol class="flight__stops">
+              <li class="flight__stop">
+                <span class="flight__track"><span class="flight__marker"><span class="icon icon--flight-takeoff" aria-hidden="true"></span></span></span>
+                <div class="flight__place">
+                  <p class="flight__time"><strong>12:52 PM</strong><span class="checkout-dot" aria-hidden="true">•</span><span>Sat, May 6</span></p>
+                  <p class="flight__airport"><span>London</span><span class="checkout-dot" aria-hidden="true">•</span><span>London Heathrow Airport</span><span class="checkout-dot" aria-hidden="true">•</span><span>LHR</span></p>
+                  <p>Terminal: 3</p>
+                  <p class="flight__duration">Flight duration: 10h 49m</p>
+                </div>
+                <div class="flight__airline">
+                  <img src="images/airline-american-airlines.svg" alt="">
+                  <p><span>American Airlines</span><span class="checkout-dot" aria-hidden="true">•</span><span>DA4108</span></p>
+                  <p>Boeing 747</p>
+                  <p class="flight__fare"><span>Business class</span><span class="checkout-dot" aria-hidden="true">•</span><span>1 checked bag</span></p>
+                </div>
+              </li>
+              <li class="flight__stop">
+                <span class="flight__track"><span class="flight__marker"><span class="icon icon--flight-land" aria-hidden="true"></span></span></span>
+                <div class="flight__place">
+                  <p class="flight__time"><strong>6:41 PM</strong><span class="checkout-dot" aria-hidden="true">•</span><span>Sat, May 6</span></p>
+                  <p class="flight__airport"><span>Miami</span><span class="checkout-dot" aria-hidden="true">•</span><span>Miami International Airport</span><span class="checkout-dot" aria-hidden="true">•</span><span>MIA</span></p>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </li>
+      
+      </ol>
+  </div>
+</dialog>
+
+  <script type="module" src="page.js"></script>
+  <script type="module" src="components/modality.js"></script>
+  <script type="module" src="components/modal.js"></script>
+  <script type="module" src="components/menu.js"></script>
+  <script type="module" src="components/dropdown.js"></script>
+  <script type="module" src="components/phone.js"></script>
+  <script type="module" src="components/choice.js"></script>
+  <script type="module" src="sections/checkout.js"></script>
+</body>
+</html>
