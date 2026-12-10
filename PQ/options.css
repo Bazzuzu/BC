@@ -42,18 +42,18 @@
   padding: var(--space-section-py-md) var(--space-section-px-md) var(--space-section-py-sm) 0; /* bottom 40 on desktop */
   color: var(--color-text-inverse-primary);
 }
-/* The logo — in the header row, over the photo; the trip itself stands at the bottom of the whole column. */
+/* The logo — in the header row, over the photo; the trip itself stands in the middle of the whole column. */
 .results__logo { position: absolute; grid-column: content-start / middle; top: var(--space-component-py-xl); left: 0; display: flex; }
 .results__logo img { display: block; max-width: 100%; }
 .results__logo:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus); outline-offset: var(--size-focus-ring-offset); }
-/* The trip and the agent — at the bottom of the column (Figma: Untitled, Text, node 1:370): the agent card under the
-   heading through space.section.gap.xl, so the heading stands about the middle of the screen. On a low screen it does
-   not go up under the logo (safe): what does not fit goes down. */
+/* The trip and the agent — in the middle of the column (Figma: Untitled, Text, node 1:370): the agent card under the
+   heading through space.section.gap.xl, the whole block centered vertically. On a low screen it does not go up under
+   the logo (safe): what does not fit goes down. */
 .results__trip-body {
   position: relative; /* over the photo, which is positioned before it */
   grid-column: content-start / middle;
   display: grid;
-  align-content: safe end;
+  align-content: safe center;
   justify-items: center;
   gap: var(--space-section-gap-xl);
   text-align: center;
