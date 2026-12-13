@@ -1,0 +1,379 @@
+/* Options page, variant 2 — an experiment outside the design system (see options-2.html; Figma: auto-PQ, frame 2,
+   node 119:14463). Semantic tokens only. The option card is variant 1's (.offer in options.css); .pq2-offer changes it
+   as in Figma. Desktop only. */
+
+body { background: var(--color-bg-canvas-default); }
+
+/* ---------- The banner (Figma: node 119:15417) ---------- */
+/* A photo under color.bg.scrim.dark.default; the logo on top, the trip at the bottom: the route in headline.lg and
+   the facts in body.lg on the left, Trustpilot on the right. */
+.pq2-hero { position: relative; color: var(--color-text-inverse-primary); }
+.pq2-hero__media { position: absolute; inset: 0; }
+.pq2-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pq2-hero__media::after { content: ""; position: absolute; inset: 0; background: var(--color-bg-scrim-dark-default); }
+.pq2-hero__inner {
+  position: relative;
+  display: grid;
+  max-width: var(--size-content-max-width);
+  margin: 0 auto;
+  padding: var(--space-container-py-sm) var(--space-section-px-md) var(--space-container-py-lg);
+  box-sizing: content-box;
+}
+.pq2-hero__bar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-component-py-sm) 0; }
+.pq2-hero__logo { display: flex; }
+.pq2-hero__logo img { display: block; }
+.pq2-hero__logo:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus); outline-offset: var(--size-focus-ring-offset); }
+.pq2-hero__bar .button:focus-visible { outline-color: var(--color-border-inverse-focus); }
+.pq2-hero__trip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-section-gap-md);
+  padding-top: var(--space-section-py-sm);
+}
+.pq2-hero__heading { display: grid; gap: var(--space-component-gap-md); max-width: var(--size-container-width-640); margin: 0; }
+.pq2-hero__title {
+  margin: 0;
+  font: var(--typography-headline-lg-font-weight) var(--typography-headline-lg-font-size) / var(--typography-headline-lg-line-height) var(--typography-headline-lg-font-family);
+  letter-spacing: var(--typography-headline-lg-letter-spacing);
+}
+/* The facts through «•» — the dots are only the look (aria-hidden). */
+.pq2-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-component-gap-sm);
+  margin: 0;
+  font: var(--typography-body-lg-font-weight) var(--typography-body-lg-font-size) / var(--typography-body-lg-line-height) var(--typography-body-lg-font-family);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+/* Trustpilot — as in variant 1 (and the hero of Home). */
+.pq2-hero__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  margin: 0;
+  white-space: nowrap;
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.pq2-hero__stars { display: flex; gap: var(--space-component-gap-2xs); padding-right: var(--space-component-gap-2xs); }
+.pq2-hero__stars img, .pq2-hero__trustpilot { display: block; }
+
+/* ---------- Body: the options on the left, the agent on the right (Figma: 840 + 40 + 400) ---------- */
+.pq2-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-container-width-400);
+  align-items: start;
+  gap: var(--space-section-gap-md);
+  max-width: var(--size-content-max-width);
+  margin: 0 auto;
+  padding: var(--space-section-py-sm) var(--space-section-px-md);
+  box-sizing: content-box;
+}
+.pq2-main { display: grid; gap: var(--space-container-gap-md); min-width: 0; }
+
+/* A white card in a line (the options; How booking works). */
+.pq2-card {
+  display: grid;
+  gap: var(--space-container-gap-md);
+  padding: var(--space-container-py-md) var(--space-container-px-md);
+  border: var(--size-border-default) solid var(--color-border-subtle);
+  border-radius: var(--shape-card);
+}
+.pq2-options__panel { display: grid; }
+.pq2-options__panel[hidden] { display: none; }
+
+/* ---------- The filters (Figma: Segmented controls, node 119:14556) ---------- */
+/* Four equal segments 2 apart: the name in title.md and, under it, what the filter stands for in body.md. The chosen
+   one — dark (color.bg.surface.inverse.subtle) with a check after the name; the others — color.bg.action.secondary.*.
+   The outer corners — shape.menu. */
+.pq2-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-component-gap-2xs); }
+.pq2-tabs__tab {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+  border: 0;
+  background: var(--color-bg-action-secondary-default);
+  color: var(--color-text-primary);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move);
+}
+.pq2-tabs__tab:first-child { border-radius: var(--shape-menu) 0 0 var(--shape-menu); }
+.pq2-tabs__tab:last-child { border-radius: 0 var(--shape-menu) var(--shape-menu) 0; }
+.pq2-tabs__tab:hover { background: var(--color-bg-action-secondary-hover); }
+.pq2-tabs__tab[aria-selected="true"] { background: var(--color-bg-surface-inverse-subtle); color: var(--color-text-inverse-primary); }
+.pq2-tabs__tab:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
+.pq2-tabs__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-xs);
+  white-space: nowrap;
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.pq2-tabs__name .icon { display: none; width: var(--size-icon-xs); height: var(--size-icon-xs); }
+.pq2-tabs__tab[aria-selected="true"] .pq2-tabs__name .icon { display: inline-block; }
+.pq2-tabs__note {
+  white-space: nowrap;
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+@media (prefers-reduced-motion: reduce) { .pq2-tabs__tab { transition: none; } }
+@media (forced-colors: active) {
+  .pq2-tabs__tab { border: var(--size-border-default) solid ButtonText; }
+  .pq2-tabs__tab[aria-selected="true"] { border-color: Highlight; border-width: var(--size-focus-ring-width); }
+}
+
+/* ---------- The option card: variant 2 (Figma: Flight deals, node 119:14573; with amenities — 119:14577) ---------- */
+.pq2-offer { border-color: var(--color-border-default); }
+.pq2-offer .offer__time {
+  font: var(--typography-title-lg-font-weight) var(--typography-title-lg-font-size) / var(--typography-title-lg-line-height) var(--typography-title-lg-font-family);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+}
+.pq2-offer .offer__airport {
+  white-space: nowrap;
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+/* An airport or a date other than the requested one (Figma: «EWR • Wed, Jan 13»). */
+.pq2-offer .offer__airport.pq2-changed { color: var(--color-text-brand); }
+.pq2-offer .offer__plus { color: var(--color-text-primary); }
+.pq2-offer .offer__path {
+  color: var(--color-text-primary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+/* The airlines, then «·» and the codeshare in tertiary. */
+.pq2-offer__airlines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-component-gap-sm);
+  color: var(--color-text-primary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-offer__dot, .pq2-offer__facts { color: var(--color-text-tertiary); }
+/* Amenities: icons 16 and names in body.md on color.bg.surface.sunken. */
+.pq2-offer__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-component-gap-xs) var(--space-component-gap-md);
+  margin: 0;
+  padding: var(--space-component-py-xs) var(--space-component-px-xs);
+  border-radius: var(--shape-menu);
+  background: var(--color-bg-surface-sunken);
+  color: var(--color-text-primary);
+  list-style: none;
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-offer__amenities li { display: flex; align-items: center; gap: var(--space-component-gap-xs); white-space: nowrap; }
+.pq2-offer__amenities .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-icon-primary); }
+/* The card: the summary and the price on top; the open part under the summary, in the left column. The line before
+   the price goes the whole height: open, the price column takes both rows (subgrid), the price and the button stay in
+   the first (Figma: node 116:13245). */
+.pq2-offer { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main aside"; row-gap: var(--space-component-gap-lg); }
+.pq2-offer:has(> .pq2-offer__details:not([hidden])) { grid-template-areas: "main aside" "details aside"; }
+.pq2-offer .offer__main { grid-area: main; }
+/* The price column: 200 wide (Figma). The airline's price, the saving in positive, the price in headline.md. */
+.pq2-offer .offer__aside { grid-area: aside; grid-template-columns: var(--size-container-width-200); align-content: stretch; }
+.pq2-offer:has(> .pq2-offer__details:not([hidden])) .offer__aside { grid-template-rows: subgrid; }
+.pq2-offer__deal { display: grid; align-content: space-between; gap: var(--space-component-gap-md); }
+.pq2-offer__airline-price {
+  color: var(--color-text-primary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-offer__airline-price b { color: var(--color-text-positive); font-weight: var(--typography-title-sm-font-weight); }
+.pq2-offer__amount {
+  color: var(--color-text-primary);
+  font: var(--typography-headline-md-font-weight) var(--typography-headline-md-font-size) / var(--typography-headline-md-line-height) var(--typography-headline-md-font-family);
+  letter-spacing: var(--typography-headline-md-letter-spacing);
+}
+.pq2-offer__per {
+  color: var(--color-text-primary);
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+
+/* ---------- The open card (Figma: node 116:13245) ---------- */
+/* The expert's note, then each leg under a line: the heading and a timeline of takeoffs, landings and layovers. */
+.pq2-offer__details { grid-area: details; display: grid; gap: var(--space-component-gap-2xl); min-width: 0; }
+.pq2-offer__details[hidden] { display: none; }
+.pq2-offer__note {
+  color: var(--color-text-secondary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-trip {
+  display: grid;
+  gap: var(--space-component-gap-lg);
+  padding-top: var(--space-component-gap-2xl);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-trip__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-component-gap-md); }
+.pq2-trip__title {
+  margin: 0;
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.pq2-trip__steps { display: grid; gap: var(--space-component-gap-sm); margin: 0; padding: 0; list-style: none; }
+.pq2-trip b { font-weight: var(--typography-title-sm-font-weight); }
+/* A step: the marker and its line; the text; the airline (takeoffs only). */
+.pq2-step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-component-gap-md); }
+.pq2-step__marker { display: flex; flex-direction: column; align-items: center; gap: var(--space-component-gap-sm); }
+.pq2-step__marker::after { content: ""; flex: auto; border-left: var(--size-border-default) dashed var(--color-border-default); }
+.pq2-step--takeoff .pq2-step__marker::after { border-left-style: solid; }
+.pq2-step--end .pq2-step__marker::after { content: none; }
+.pq2-step__icon {
+  display: flex;
+  padding: var(--space-component-py-xs) var(--space-component-px-xs);
+  border: var(--size-border-default) solid var(--color-border-default);
+  border-radius: var(--shape-button);
+}
+.pq2-step--layover .pq2-step__icon { border-color: transparent; background: var(--color-bg-surface-subtle); }
+.pq2-step__icon .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-icon-primary); }
+.pq2-step__body { display: grid; align-content: start; gap: var(--space-component-gap-md); padding-top: var(--space-component-py-2xs); }
+.pq2-step--land:not(.pq2-step--end) .pq2-step__body { padding-bottom: var(--space-component-py-sm); }
+.pq2-step--layover .pq2-step__body { padding-bottom: var(--space-component-py-xl); }
+.pq2-step__airline {
+  display: grid;
+  justify-items: end;
+  align-self: center;
+  gap: var(--space-component-gap-sm);
+  text-align: right;
+  white-space: nowrap;
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+/* The airline's logo: 32 on color.bg.surface.subtle (Figma: 36 — no such size). */
+.pq2-step__logo { display: flex; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--shape-icon-container-sm); background: var(--color-bg-surface-subtle); }
+.pq2-step__logo img { display: block; width: 100%; height: 100%; }
+@media (forced-colors: active) {
+  .pq2-step__marker::after, .pq2-step__icon { border-color: CanvasText; }
+  .pq2-step__icon .icon { forced-color-adjust: none; background-color: CanvasText; }
+}
+
+/* Icons from the Figma frame (the system has none of them): amenities, the layover and How booking works. */
+.pq2-icon--standard-seat { -webkit-mask-image: url(images/amenity-standard-seat.svg); mask-image: url(images/amenity-standard-seat.svg); }
+.pq2-icon--middle-free { -webkit-mask-image: url(images/amenity-middle-free.svg); mask-image: url(images/amenity-middle-free.svg); }
+.pq2-icon--snack { -webkit-mask-image: url(images/amenity-snack.svg); mask-image: url(images/amenity-snack.svg); }
+.pq2-icon--layover { -webkit-mask-image: url(images/icon-layover.svg); mask-image: url(images/icon-layover.svg); }
+.pq2-icon--lie-flat { -webkit-mask-image: url(images/amenity-lie-flat.svg); mask-image: url(images/amenity-lie-flat.svg); }
+.pq2-icon--suite { -webkit-mask-image: url(images/amenity-suite.svg); mask-image: url(images/amenity-suite.svg); }
+.pq2-icon--wifi { -webkit-mask-image: url(images/amenity-wifi.svg); mask-image: url(images/amenity-wifi.svg); }
+.pq2-icon--aisle { -webkit-mask-image: url(images/amenity-aisle.svg); mask-image: url(images/amenity-aisle.svg); }
+.pq2-icon--bar { -webkit-mask-image: url(images/amenity-bar.svg); mask-image: url(images/amenity-bar.svg); }
+.pq2-icon--lounge { -webkit-mask-image: url(images/amenity-lounge.svg); mask-image: url(images/amenity-lounge.svg); }
+.pq2-icon--choose { -webkit-mask-image: url(images/booking-choose.svg); mask-image: url(images/booking-choose.svg); }
+.pq2-icon--confirm { -webkit-mask-image: url(images/booking-confirm.svg); mask-image: url(images/booking-confirm.svg); }
+.pq2-icon--tickets { -webkit-mask-image: url(images/booking-tickets.svg); mask-image: url(images/booking-tickets.svg); }
+
+/* ---------- How booking works (Figma: HWW, node 121:23175) ---------- */
+.pq2-how .heading-group__text a { color: var(--color-text-link); }
+.pq2-how .heading-group__text a:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
+.pq2-how__steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-container-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pq2-how__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-component-px-md);
+  color: var(--color-text-secondary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-how__step p { margin: 0; }
+.pq2-how__icon {
+  display: flex;
+  flex: none;
+  padding: var(--space-component-px-sm);
+  border-radius: var(--shape-icon-container-sm);
+  background: var(--color-bg-surface-accent);
+}
+.pq2-how__icon .icon { width: var(--size-icon-md); height: var(--size-icon-md); color: var(--color-icon-brand); }
+
+/* ---------- Right: the agent, Book With Confidence, the badges ---------- */
+.pq2-aside { position: sticky; top: var(--space-section-py-sm); display: grid; gap: var(--space-container-gap-sm); }
+.pq2-aside p { margin: 0; }
+/* The agent (Figma: agent card, node 119:14580): color.bg.surface.sunken, shape.card. */
+.pq2-agent {
+  display: grid;
+  gap: var(--space-container-gap-sm);
+  padding: var(--space-container-gap-md) var(--space-container-px-md) var(--space-container-gap-sm);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-sunken);
+  color: var(--color-text-primary);
+  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+.pq2-agent__head { display: flex; align-items: center; gap: var(--space-container-gap-xs); }
+.pq2-agent__head > span { display: grid; gap: var(--space-component-gap-xs); }
+.pq2-agent__head b {
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.pq2-agent__photo { width: var(--size-avatar-lg); height: var(--size-avatar-lg); border-radius: 50%; object-fit: cover; }
+.pq2-agent__role { color: var(--color-text-secondary); }
+/* «None of these right?» between dashed lines — as at the end of variant 1's list. */
+.pq2-agent__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-lg);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.pq2-agent__or::before, .pq2-agent__or::after { content: ""; flex: auto; border-top: var(--size-border-default) dashed var(--color-border-default); }
+.pq2-agent__actions { display: grid; gap: var(--space-component-gap-md); }
+.pq2-agent__actions .button { width: 100%; }
+/* Book With Confidence (Figma: Points, node 119:14594). */
+.pq2-trust {
+  display: grid;
+  gap: var(--space-container-gap-sm);
+  padding: var(--space-container-gap-md) var(--space-container-px-md);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-sunken);
+}
+.pq2-trust__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.pq2-trust__list { display: grid; gap: var(--space-container-gap-sm); margin: 0; padding: 0; list-style: none; }
+.pq2-trust__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-md);
+  color: var(--color-text-primary);
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.pq2-trust__list .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-icon-positive); }
+/* The badges (Figma: Badges, node 119:14602): the light-surface copies, muted. */
+.pq2-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-container-gap-md);
+  margin: 0;
+  padding: var(--space-container-py-xs) 0;
+  list-style: none;
+  opacity: var(--state-opacity-muted);
+}
+.pq2-badges img { display: block; }
