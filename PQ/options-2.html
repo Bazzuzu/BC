@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="components/menu.css">
   <link rel="stylesheet" href="components/heading-group.css">
   <link rel="stylesheet" href="components/tag.css">
+  <link rel="stylesheet" href="components/modal.css">
 
   <link rel="stylesheet" href="sections/section.css">
   <link rel="stylesheet" href="sections/footer.css">
@@ -57,6 +58,12 @@
       <!-- The filters (Figma: Segmented controls, node 119:14556) — options-2.js builds them from the options. -->
       <div class="pq2-tabs" role="tablist" aria-label="Show options"></div>
       <div class="pq2-options__panel" id="options-panel" role="tabpanel">
+        <!-- Compare (on All only): the recommended, cheapest and fastest options side by side, in a dialog. -->
+        <div class="pq2-compare-banner" hidden>
+          <span class="pq2-compare-banner__icon"><span class="icon icon--swap-horiz" aria-hidden="true"></span></span>
+          <p class="pq2-compare-banner__text"><b>Not sure which to choose?</b> See the recommended, cheapest and fastest options side by side.</p>
+          <button class="button button--sm button--secondary" type="button" aria-haspopup="dialog" aria-controls="compare-dialog"><span class="button__label">Compare options</span></button>
+        </div>
         <ul class="options__list" id="options-list" aria-label="Flight options"></ul>
       </div>
     </section>
@@ -140,6 +147,16 @@
     </div>
   </footer>
 
+<!-- Compare (shared .modal, #102): the options in columns, the trip and the price in rows; options-2.js fills the table.
+     The column heads — the price and «Review & Book» — stay on top while the table scrolls. -->
+<dialog class="modal pq2-compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
+  <div class="pq2-compare-dialog__head">
+    <h2 class="pq2-compare-dialog__title" id="compare-title">Compare flight options</h2>
+    <button class="button button--sm button--secondary modal__close" type="button" aria-label="Close"><span class="button__icon icon icon--close" aria-hidden="true"></span></button>
+  </div>
+  <div class="pq2-compare-dialog__body" id="compare-body"></div>
+</dialog>
+
 <!-- For the experiment the site menu switches between the variants of the page: 3, 6 and 10 options, and variant 1. -->
 <nav class="menu menu--nav" id="site-nav" aria-label="Page variants" popover>
   <ul class="menu__group"><li><a class="menu__option" href="options-2?variant=min" data-variant="min"><span class="menu__label">Minimal: 3 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="options-2?variant=mid" data-variant="mid"><span class="menu__label">Medium: 6 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li><li><a class="menu__option" href="options-2?variant=max" data-variant="max"><span class="menu__label">Full: 10 options</span><span class="menu__check icon icon--check" aria-hidden="true"></span></a></li></ul>
@@ -150,6 +167,7 @@
 <script type="module" src="components/modality.js"></script>
 <script type="module" src="components/menu.js"></script>
 <script type="module" src="components/tabs.js"></script>
+<script type="module" src="components/modal.js"></script>
 
 <script type="module" src="options-2.js"></script>
 </body>
