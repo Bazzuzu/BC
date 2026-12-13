@@ -461,7 +461,7 @@ body { background: var(--color-bg-canvas-default); }
   font: var(--typography-title-sm-font-weight) var(--typography-title-sm-font-size) / var(--typography-title-sm-line-height) var(--typography-title-sm-font-family);
   letter-spacing: var(--typography-title-sm-letter-spacing);
 }
-.pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group) > * { background: var(--color-bg-surface-subtle); }
+.pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group, .pq2-compare__picks, .pq2-compare__same) > * { background: var(--color-bg-surface-subtle); }
 .pq2-compare tbody tr > :first-child { border-radius: var(--shape-menu) 0 0 var(--shape-menu); }
 .pq2-compare tbody tr > :last-child { border-radius: 0 var(--shape-menu) var(--shape-menu) 0; }
 .pq2-compare__group th {
@@ -506,8 +506,27 @@ body { background: var(--color-bg-canvas-default); }
   letter-spacing: var(--typography-label-md-letter-spacing);
 }
 .pq2-best .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+/* «Show only differences» — a native checkbox, as in the checkout (no checkbox in the collection yet). */
+.pq2-compare-dialog__diff {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  min-height: var(--size-touch-target-min);
+  margin-bottom: var(--space-component-gap-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.pq2-compare-dialog__diff input { margin: 0; accent-color: var(--color-bg-action-primary-default); cursor: pointer; }
+.pq2-compare-dialog__diff input:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
+/* Change option: the list of the page's options under each column head. */
+.pq2-compare .pq2-compare__picks > * { vertical-align: middle; }
+.pq2-compare__pick { width: 100%; }
+/* A group with nothing different. */
+.pq2-compare__same td { color: var(--color-text-tertiary); }
 /* Words only for screen readers («to», «next day», «No»). */
 .pq2-sr { position: absolute; clip-path: inset(50%); white-space: nowrap; }
 @media (forced-colors: active) {
-  .pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group) > * { border-top: var(--size-border-default) solid CanvasText; }
+  .pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group, .pq2-compare__picks, .pq2-compare__same) > * { border-top: var(--size-border-default) solid CanvasText; }
 }

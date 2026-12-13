@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="components/menu.css">
   <link rel="stylesheet" href="components/heading-group.css">
   <link rel="stylesheet" href="components/tag.css">
+  <link rel="stylesheet" href="components/input.css">
   <link rel="stylesheet" href="components/modal.css">
 
   <link rel="stylesheet" href="sections/section.css">
@@ -154,7 +155,10 @@
     <h2 class="pq2-compare-dialog__title" id="compare-title">Compare flight options</h2>
     <button class="button button--sm button--secondary modal__close" type="button" aria-label="Close"><span class="button__icon icon icon--close" aria-hidden="true"></span></button>
   </div>
-  <div class="pq2-compare-dialog__body" id="compare-body"></div>
+  <div class="pq2-compare-dialog__body">
+    <label class="pq2-compare-dialog__diff" for="compare-diff"><input id="compare-diff" type="checkbox" checked>Show only differences</label>
+    <div id="compare-table"></div>
+  </div>
 </dialog>
 
 <!-- For the experiment the site menu switches between the variants of the page: 3, 6 and 10 options, and variant 1. -->
