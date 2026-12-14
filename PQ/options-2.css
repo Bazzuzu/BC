@@ -274,6 +274,21 @@ body { background: var(--color-bg-canvas-default); }
   font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
   letter-spacing: var(--typography-body-md-letter-spacing);
 }
+/* The last row of an open card (Figma: node 116:13339): «Almost right?» and «Like this, but…» under a line. */
+.pq2-offer__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-component-gap-md);
+  padding-top: var(--space-component-py-xs);
+  border-top: var(--size-border-default) solid var(--color-border-subtle);
+}
+.pq2-offer__almost {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
 .pq2-trip {
   display: grid;
   gap: var(--space-component-gap-lg);
@@ -579,4 +594,41 @@ body { background: var(--color-bg-canvas-default); }
 .pq2-sr { position: absolute; clip-path: inset(50%); white-space: nowrap; }
 @media (forced-colors: active) {
   .pq2-compare__stripe { border: var(--size-border-default) solid CanvasText; }
+}
+
+/* ---------- Like this, but…: the dialog (Figma: auto-PQ, Reply with changes, node 205:5312) ---------- */
+/* 640 wide, container.px.lg / py.lg; the parts through container.gap.md; the close button in the corner. */
+.pq2-change-dialog { width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md)); max-width: var(--size-container-width-640); }
+.pq2-change-dialog .modal__close { position: absolute; top: var(--space-container-gap-xs); right: var(--space-container-gap-xs); }
+.pq2-change { display: grid; gap: var(--space-container-gap-md); padding: var(--space-container-py-lg) var(--space-container-px-lg); }
+.pq2-change__chips { display: flex; flex-wrap: wrap; gap: var(--space-container-gap-sm); }
+.pq2-change__send { width: 100%; }
+.pq2-icon--send { -webkit-mask-image: url(images/icon-send.svg); mask-image: url(images/icon-send.svg); }
+/* A suggestion: a pill with a dashed line and «+»; pressed — a solid line of color.border.active and a check. */
+.pq2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  min-height: var(--size-touch-target-min);
+  margin: 0;
+  padding: var(--space-component-py-sm) var(--space-component-px-xl) var(--space-component-py-sm) var(--space-component-px-sm);
+  border: var(--size-border-default) dashed var(--color-border-default);
+  border-radius: var(--shape-button);
+  background: var(--color-bg-action-ghost-default);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move), border-color var(--motion-duration-normal) var(--motion-easing-move);
+}
+.pq2-chip[hidden] { display: none; }
+.pq2-chip .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+.pq2-chip:hover { background: var(--color-bg-action-ghost-hover); }
+.pq2-chip:active { background: var(--color-bg-action-ghost-pressed); }
+.pq2-chip[aria-pressed="true"] { border-style: solid; border-color: var(--color-border-active); }
+.pq2-chip:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
+@media (prefers-reduced-motion: reduce) { .pq2-chip { transition: none; } }
+@media (forced-colors: active) {
+  .pq2-chip { border-color: ButtonText; }
+  .pq2-chip[aria-pressed="true"] { border-color: Highlight; }
 }

@@ -153,6 +153,10 @@ function cardHtml(o) {
       <p class="pq2-offer__note">${esc(o.note)}</p>
       ${tripHtml(o, 'out', REQUEST.out)}
       ${tripHtml(o, 'back', REQUEST.back)}
+      <div class="pq2-offer__more">
+        <p class="pq2-offer__almost">Almost right?</p>
+        <button class="button button--text-brand" type="button" aria-haspopup="dialog" aria-controls="change-dialog" data-offer="${o.id}" aria-label="Like this, but…: tell Dana what to change about ${esc(name)}"><span class="button__label">Like this, but…</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></button>
+      </div>
     </div>
   </article></li>`;
 }
@@ -289,6 +293,106 @@ document.addEventListener('change', (event) => {
   columns[i] = o;
   renderCompare();
   compareBody.querySelector(`select[data-column="${i}"]`).focus();
+});
+
+// ---------- Reply with changes / Like this, but… (Figma: auto-PQ, Reply with changes, node 205:5312) ----------
+// One dialog, two openers. «Reply with changes» next to Dana — about all the options (Figma: node 208:5997): «What
+// should we change?», an empty field with an example in the placeholder, every suggestion. «Like this, but…» under an
+// open card — about that option: its airline in the title, the price and the stops under it, the field begins «Like
+// British Airways, but…», only the suggestions that fit it: «Nonstop only» — with a stop, «Lowest price» — not the
+// cheapest, «Other dates or times» — always. The suggestions add their words to the text and take them away on a
+// second press (aria-pressed). «Send to Dana» looks disabled (aria-disabled, the reason in its description) until
+// something is written after the beginning; pressed anyway — the error under the field and the focus in it.
+// «Send to Dana» checks that something was added to the beginning; then it says «Sent to Dana» and the dialog stays
+// open until it is closed. Sending is a stub: the experiment has no back end.
+const changeDialog = document.getElementById('change-dialog');
+const changeForm = changeDialog.querySelector('form');
+const changeText = changeDialog.querySelector('textarea');
+const changeHint = document.getElementById('change-hint');
+const changeSend = changeDialog.querySelector('.pq2-change__send');
+const HINT = changeHint.textContent;
+let changeStart = '';
+const stopsOf2 = (o) => [o.out, o.back].filter(Boolean).map((l) => segmentsOf(l).length - 1);
+function setChangeError(message) {
+  changeHint.textContent = message || HINT;
+  if (message) changeText.setAttribute('aria-invalid', 'true'); else changeText.removeAttribute('aria-invalid');
+}
+let changeSent = false;
+const changeAdded = () => (changeText.value.startsWith(changeStart) ? changeText.value.slice(changeStart.length) : changeText.value).trim();
+// The button: sent — «Sent to Dana» with a check; nothing written yet — disabled look, the reason in its description.
+function updateSend() {
+  const empty = !changeAdded();
+  changeSend.querySelector('.button__label').textContent = changeSent ? 'Sent to Dana' : 'Send to Dana';
+  changeSend.querySelector('.button__icon').className = `button__icon icon ${changeSent ? 'icon--check' : 'pq2-icon--send'}`;
+  if (changeSent || empty) changeSend.setAttribute('aria-disabled', 'true'); else changeSend.removeAttribute('aria-disabled');
+  if (!changeSent && empty) changeSend.setAttribute('aria-describedby', 'change-send-why'); else changeSend.removeAttribute('aria-describedby');
+}
+function setSent(sent) {
+  changeSent = sent;
+  updateSend();
+  changeDialog.querySelector('.pq2-change__status').textContent = sent ? 'Sent to Dana. Dana will email new options by 4:30 PM ET.' : '';
+}
+changeDialog.addEventListener('modal-open', () => {
+  const o = options.find((x) => x.id === Number(changeDialog.opener.dataset.offer));
+  const cheapestPrice = Math.min(...options.map((x) => x.price));
+  let fitsOf = { nonstop: true, price: true, dates: true };
+  if (o) {
+    const stops = stopsOf2(o);
+    const stopsText = stops.every((n) => n === 0) ? 'Nonstop' : stops.every((n) => n === stops[0]) ? `${plural(stops[0], 'stop')} each way` : stops.map((n, i) => `${n ? plural(n, 'stop') : 'nonstop'} ${i ? 'back' : 'out'}`).join(', ');
+    changeStart = `Like ${airlinesOf(o)}, but…`;
+    document.getElementById('change-title').textContent = changeStart;
+    document.getElementById('change-text').textContent = `${fmt(o.price)} per traveler · ${stopsText}. Your current options stay on the page.`;
+    fitsOf = { nonstop: stops.some((n) => n > 0), price: o.price > cheapestPrice, dates: true };
+  } else {
+    changeStart = '';
+    document.getElementById('change-title').textContent = 'What should we change?';
+    document.getElementById('change-text').textContent = 'Your current options stay on the page.';
+  }
+  changeText.value = changeStart;
+  changeText.placeholder = o ? '' : 'e.g. land before 10 AM, or keep it under $3,000';
+  for (const chip of changeDialog.querySelectorAll('.pq2-chip')) {
+    const fits = fitsOf[chip.dataset.fits];
+    chip.hidden = !fits;
+    chip.setAttribute('aria-pressed', 'false');
+    chip.querySelector('.icon').className = 'icon icon--plus';
+  }
+  setChangeError('');
+  setSent(false);
+});
+// The focus goes to the end of the text, ready to type.
+changeDialog.addEventListener('modal-opened', () => {
+  changeText.focus();
+  changeText.setSelectionRange(changeText.value.length, changeText.value.length);
+});
+// A suggestion: its words after the beginning («Like British Airways, but… nonstop only, other dates or times»).
+changeDialog.addEventListener('click', (event) => {
+  const chip = event.target.closest('.pq2-chip');
+  if (!chip) return;
+  const words = chip.dataset.words;
+  const on = chip.getAttribute('aria-pressed') !== 'true';
+  chip.setAttribute('aria-pressed', String(on));
+  chip.querySelector('.icon').className = `icon ${on ? 'icon--check' : 'icon--plus'}`;
+  const parts = changeText.value.slice(changeStart.length).split(',').map((x) => x.trim()).filter(Boolean);
+  const next = on ? [...parts, words] : parts.filter((x) => x !== words);
+  // Without a beginning («Reply with changes») the text starts with a capital: «Nonstop only, a lower price».
+  const added = next.join(', ');
+  changeText.value = changeStart ? `${changeStart}${added ? ` ${added}` : ''}` : added.charAt(0).toUpperCase() + added.slice(1);
+  setSent(false);
+  if (on) setChangeError('');
+});
+changeText.addEventListener('input', () => {
+  setSent(false);
+  if (changeAdded()) setChangeError('');
+});
+changeForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (changeSent) return;
+  if (!changeAdded()) {
+    setChangeError('Tell Dana what to change: the price, the dates, the stops or the airline');
+    changeText.focus();
+    return;
+  }
+  setSent(true);
 });
 
 // ---------- The page ----------
