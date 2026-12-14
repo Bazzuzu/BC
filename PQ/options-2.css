@@ -480,124 +480,103 @@ body { background: var(--color-bg-canvas-default); }
 .pq2-compare-banner .button { flex: none; }
 
 /* ---------- Compare: the dialog ---------- */
-/* As wide as the content allows; the head stays, the table scrolls under it (its column heads stick to the top). */
+/* Figma: auto-PQ, Compare, Version 1 (node 184:4198). As wide as the content allows; the title and the flight tabs
+   stay, the rest scrolls under them — the lists over the columns stick to the top. The parts follow each other through
+   container.gap.md, inside container.px.lg / py.lg. */
 .pq2-compare-dialog[open] { display: flex; } /* the layout stays while it closes (modal.css, #228) */
 .pq2-compare-dialog {
   flex-direction: column;
   width: calc(100% - var(--space-section-px-md) - var(--space-section-px-md));
   max-width: var(--size-content-max-width);
 }
-.pq2-compare-dialog__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-component-gap-md);
-  padding: var(--space-container-py-md) var(--space-container-px-md) var(--space-component-py-sm);
+.pq2-compare-dialog__head { padding: var(--space-container-py-lg) var(--space-container-px-lg) var(--space-container-gap-md); }
+/* The close button sits in the corner, container.gap.xs from the edges, as in Figma: the title keeps its own spacing. */
+.pq2-compare-dialog__head .modal__close {
+  position: absolute;
+  top: var(--space-container-gap-xs);
+  right: var(--space-container-gap-xs);
 }
 .pq2-compare-dialog__title {
   margin: 0;
   font: var(--typography-headline-sm-font-weight) var(--typography-headline-sm-font-size) / var(--typography-headline-sm-line-height) var(--typography-headline-sm-font-family);
   letter-spacing: var(--typography-headline-sm-letter-spacing);
 }
-/* Under the title: the flight tabs (more than one flight) and «Show only differences» on the right; they stay put while
-   the table scrolls. */
-.pq2-compare-dialog__bar {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-container-gap-lg);
-  padding: 0 var(--space-container-px-md) var(--space-component-gap-md);
-}
-.pq2-compare-dialog__flights { min-width: 0; }
+/* Under the title: the flight tabs (more than one flight). */
+.pq2-compare-dialog__bar { padding: 0 var(--space-container-px-lg) var(--space-container-gap-md); }
+.pq2-compare-dialog__bar[hidden] { display: none; }
 .pq2-compare-dialog__body {
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 0 var(--space-container-px-md) var(--space-container-py-md);
+  padding: 0 var(--space-container-px-lg) var(--space-container-py-lg);
 }
 
-/* The table: the labels in the first column (200), the options in equal columns; rows on a stripe of
-   color.bg.surface.subtle every second row, as in the reference. */
+/* The table, laid out by a grid (its parts carry their roles — options-2.js): every row — equal columns, one a cell
+   (a title or a name alone takes the whole row; the row labels are out of the flow). The
+   lists and the options in short keep container.gap.lg between the columns; the rows of values — container.gap.md,
+   container.px.sm before the first one and container.py.sm above and under, one after another without a gap. The row
+   labels are for screen readers only. */
 .pq2-compare {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
+  display: block;
   color: var(--color-text-primary);
   text-align: left;
-  font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
-  letter-spacing: var(--typography-body-md-letter-spacing);
+  font: var(--typography-body-lg-font-weight) var(--typography-body-lg-font-size) / var(--typography-body-lg-line-height) var(--typography-body-lg-font-family);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
 }
-.pq2-compare th, .pq2-compare td { padding: var(--space-component-py-sm) var(--space-component-px-md); vertical-align: top; }
-.pq2-compare tbody th { width: var(--size-container-width-200); }
-.pq2-compare tbody th[scope="row"] {
-  font: var(--typography-title-sm-font-weight) var(--typography-title-sm-font-size) / var(--typography-title-sm-line-height) var(--typography-title-sm-font-family);
-  letter-spacing: var(--typography-title-sm-letter-spacing);
+.pq2-compare thead, .pq2-compare tbody { display: block; }
+.pq2-compare tr {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--space-container-gap-md);
+  padding: var(--space-container-py-sm) 0 var(--space-container-py-sm) var(--space-container-px-sm);
 }
-.pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group, .pq2-compare__picks, .pq2-compare__same) > * { background: var(--color-bg-surface-subtle); }
-.pq2-compare tbody tr > :first-child { border-radius: var(--shape-menu) 0 0 var(--shape-menu); }
-.pq2-compare tbody tr > :last-child { border-radius: 0 var(--shape-menu) var(--shape-menu) 0; }
+.pq2-compare th, .pq2-compare td { padding: 0; font-weight: inherit; }
+/* The lists over the columns: they stick to the top; a line under them, container.gap.md from them and from the deals. */
+.pq2-compare thead { position: sticky; top: 0; z-index: var(--layer-raised); background: var(--color-bg-surface-default); }
+.pq2-compare thead tr {
+  column-gap: var(--space-container-gap-lg);
+  padding: 0 0 var(--space-container-gap-md);
+  border-bottom: var(--size-border-default) solid var(--color-border-subtle);
+}
+.pq2-compare__pick { width: 100%; }
+/* Each option in short: the tags, the price with the logo, «Review & Book» — through component.gap.sm. */
+.pq2-compare .pq2-compare__deal { column-gap: var(--space-container-gap-lg); padding: var(--space-container-gap-md) 0 0; }
+.pq2-compare__deal td { display: flex; flex-direction: column; gap: var(--space-component-gap-sm); }
+.pq2-compare__tags { display: flex; flex-wrap: wrap; gap: var(--space-component-gap-xs) var(--space-component-gap-md); margin: 0; padding: 0; list-style: none; }
+.pq2-compare__tags:empty { display: none; }
+.pq2-compare__price { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-component-gap-md); }
+.pq2-compare__price p { display: grid; gap: var(--space-component-gap-xs); margin: 0; }
+.pq2-compare__amount {
+  font: var(--typography-headline-md-font-weight) var(--typography-headline-md-font-size) / var(--typography-headline-md-line-height) var(--typography-headline-md-font-family);
+  letter-spacing: var(--typography-headline-md-letter-spacing);
+}
+.pq2-compare__total {
+  font: var(--typography-body-sm-font-weight) var(--typography-body-sm-font-size) / var(--typography-body-sm-line-height) var(--typography-body-sm-font-family);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.pq2-compare__book { width: 100%; }
+/* A group: its title, container.gap.md from what is above and from its rows; no line. */
+.pq2-compare .pq2-compare__group { padding: var(--space-container-gap-md) 0; }
 .pq2-compare__group th {
-  padding-top: var(--space-container-gap-md);
   font: var(--typography-title-lg-font-weight) var(--typography-title-lg-font-size) / var(--typography-title-lg-line-height) var(--typography-title-lg-font-family);
   letter-spacing: var(--typography-title-lg-letter-spacing);
 }
-/* The column heads: why the option is here, the airline; then the price and «Review & Book». They stick to the top. */
-.pq2-compare thead { position: sticky; top: 0; z-index: var(--layer-raised); }
-.pq2-compare thead > tr > * { background: var(--color-bg-surface-default); }
-.pq2-compare__deal > * { border-bottom: var(--size-border-default) solid var(--color-border-subtle); }
-.pq2-compare__corner { width: var(--size-container-width-200); color: var(--color-text-secondary); vertical-align: bottom; }
-.pq2-compare__labels { display: flex; flex-wrap: wrap; gap: var(--space-component-gap-xs); margin-bottom: var(--space-component-gap-sm); }
-.pq2-compare__airline {
-  display: flex;
-  align-items: center;
-  gap: var(--space-component-gap-md);
-  font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
-  letter-spacing: var(--typography-title-md-letter-spacing);
+/* The stripes: every second row of Flight details, every row of Amenities. */
+.pq2-compare__stripe { border-radius: var(--shape-menu); background: var(--color-bg-surface-subtle); }
+/* Amenities: the name over its row (container.gap.2xs), the amenities through container.gap.sm. */
+.pq2-compare .pq2-compare__name { padding: var(--space-container-gap-sm) 0 var(--space-container-gap-2xs); }
+.pq2-compare .pq2-compare__group + .pq2-compare__name { padding-top: 0; }
+.pq2-compare__name td {
+  font: var(--typography-title-sm-font-weight) var(--typography-title-sm-font-size) / var(--typography-title-sm-line-height) var(--typography-title-sm-font-family);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
 }
-.pq2-compare__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-component-gap-xs) var(--space-component-gap-sm); margin: 0 0 var(--space-component-gap-md); }
-.pq2-compare__amount {
-  font: var(--typography-headline-sm-font-weight) var(--typography-headline-sm-font-size) / var(--typography-headline-sm-line-height) var(--typography-headline-sm-font-family);
-  letter-spacing: var(--typography-headline-sm-letter-spacing);
-}
-.pq2-compare__note { color: var(--color-text-secondary); }
-.pq2-compare__plus { color: var(--color-text-secondary); }
+.pq2-compare__list { margin: 0; padding-left: var(--space-component-px-xl); }
 .pq2-compare .pq2-changed { color: var(--color-text-brand); }
-.pq2-compare__save { color: var(--color-text-positive); font-weight: var(--typography-title-sm-font-weight); }
-.pq2-compare__amenity, .pq2-compare__yes { display: inline-flex; align-items: center; gap: var(--space-component-gap-sm); }
-.pq2-compare__amenity .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-icon-primary); }
-.pq2-compare__yes .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-icon-positive); }
-.pq2-compare__no { color: var(--color-text-tertiary); }
-/* The best value of a row: in words, with a check. */
-.pq2-best {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-component-gap-2xs);
-  color: var(--color-text-positive);
-  white-space: nowrap;
-  font: var(--typography-label-md-font-weight) var(--typography-label-md-font-size) / var(--typography-label-md-line-height) var(--typography-label-md-font-family);
-  letter-spacing: var(--typography-label-md-letter-spacing);
-}
-.pq2-best .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
-/* «Show only differences» — a native checkbox, as in the checkout (no checkbox in the collection yet). */
-.pq2-compare-dialog__diff {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-component-gap-sm);
-  min-height: var(--size-touch-target-min);
-  margin-left: auto;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);
-  letter-spacing: var(--typography-label-lg-letter-spacing);
-}
-.pq2-compare-dialog__diff input { margin: 0; accent-color: var(--color-bg-action-primary-default); cursor: pointer; }
-.pq2-compare-dialog__diff input:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
-/* Change option: the list of the page's options under each column head. */
-.pq2-compare .pq2-compare__picks > * { vertical-align: middle; }
-.pq2-compare__pick { width: 100%; }
-/* A group with nothing different. */
-.pq2-compare__same td { color: var(--color-text-tertiary); }
-/* Words only for screen readers («to», «next day», «No»). */
+/* The best value of a row: the word in green and a check (component.gap.sm after the text); «Yes» has the same check. */
+.pq2-best { color: var(--color-text-positive); }
+.pq2-compare__check { margin-left: var(--space-component-gap-sm); vertical-align: middle; color: var(--color-icon-positive); }
+/* Words only for screen readers («to», «day», «No», the row labels). */
 .pq2-sr { position: absolute; clip-path: inset(50%); white-space: nowrap; }
 @media (forced-colors: active) {
-  .pq2-compare tbody tr:nth-child(odd):not(.pq2-compare__group, .pq2-compare__picks, .pq2-compare__same) > * { border-top: var(--size-border-default) solid CanvasText; }
+  .pq2-compare__stripe { border: var(--size-border-default) solid CanvasText; }
 }

@@ -158,23 +158,34 @@ function cardHtml(o) {
 }
 
 // ---------- Compare (on All): the options side by side, in a dialog ----------
-// Columns: at first the first option of Recommended, Cheapest and Fastest; one option that is best in two ways is one
-// column with both labels, and the next of the expert's picks fills the place — up to three columns. Each column head
-// has a list to put another option in its place (one already in another column swaps places with it).
-// Rows: each flight (date, times, duration, route, stops, flights, planes, cabins), what is on board, the price.
-// «Show only differences» (on at first) hides the rows that are the same in every column; a group with nothing
-// different says so. The best value of a row is named in words («Shortest», «Lowest price»), not only by color.
+// Figma: auto-PQ, Compare, Version 1 (node 184:4198). Columns: at first Recommended, Lowest price and Fastest
+// (the roles below). Over each column — a list to put another option in its place (one already in another column swaps
+// places with it); the flight tabs and the lists stay on top while the rest scrolls.
+// Then each option in short: its tags (as on its card), the price, the airline, «Review & Book». Then the chosen flight
+// (Flight details) and what its cabin has (Amenities): values only, in rows — the row says what it is to screen readers.
+// The best value of a row has a check, and its word («Fastest») where the value alone does not say it.
 
-let columns = (() => {
-  const cols = [];
-  for (const o of [recommended[0], cheapest[0], fastest[0]]) if (!cols.includes(o)) cols.push(o);
-  for (const o of [...options].sort((a, b) => a.rank - b.rank)) {
-    if (cols.length >= 3) break;
-    if (!cols.includes(o)) cols.push(o);
-  }
-  return cols;
-})();
-let diffOnly = true;
+// The three roles of the columns at first: Recommended (the expert's first pick), Lowest price, Fastest. An option that
+// already has a column keeps it: the next one of that role takes the place — the next cheapest, the next fastest
+// («Next fastest»), the expert's next pick; a page of fewer options has fewer columns.
+const byRank = (a, b) => a.rank - b.rank;
+const byTime = (a, b) => tripTime(a) - tripTime(b) || byPrice(a, b);
+const ROLES = [['Recommended', byRank], ['Lowest price', byPrice], ['Fastest', byTime]];
+const roleOf = new Map(); // option → the role of its column at first, when it is not the first of that role
+let columns = ROLES.reduce((cols, [role, order]) => {
+  const sorted = [...options].sort(order);
+  const o = sorted.find((x) => !cols.includes(x));
+  if (o && o !== sorted[0]) roleOf.set(o, `Next ${role.toLowerCase()}`);
+  return o ? [...cols, o] : cols;
+}, []);
+// The tags of a column: the roles the option is first in (one option can be both the lowest price and the fastest) or
+// the role it took at first («Next fastest»), then the other tags of its card.
+const ROLE_WORDS = ROLES.map(([role]) => role);
+const tagsOf = (o) => {
+  const firsts = ROLES.filter(([, order]) => [...options].sort(order)[0] === o).map(([role]) => role);
+  const roles = firsts.length ? firsts : roleOf.has(o) ? [roleOf.get(o)] : [];
+  return [...roles.map((r) => ['tag--positive', r]), ...badges(o).filter(([, label]) => !ROLE_WORDS.includes(label))];
+};
 
 // The flights of the trip, in order: one way — one, round trip — two, multi-city — as many as in the request
 // (REQUEST.flights: [{ key, from, to, date }], each option then carries a leg under each key). More than one — tabs
@@ -183,89 +194,71 @@ const FLIGHTS = REQUEST.flights || [
   { key: 'out', from: REQUEST.from, to: REQUEST.to, date: REQUEST.out },
   ...(REQUEST.back ? [{ key: 'back', from: REQUEST.to, to: REQUEST.from, date: REQUEST.back }] : []),
 ];
-const TRIP = FLIGHTS.length === 1 ? 'one way' : REQUEST.flights ? 'multi-city' : 'round trip';
 let flight = 0;
 const cityOf = (codes) => esc(PLACE[codes[0]][0]);
 
-// Why an option is worth comparing: the filters it is best in; otherwise its first tag on the card.
-const labelsOf = (o) => {
-  const won = [[recommended[0], 'Recommended'], [cheapest[0], 'Cheapest'], [fastest[0], 'Fastest']].filter(([w]) => w === o).map(([, l]) => [l, 'tag--positive']);
-  if (won.length) return won;
-  const [first] = badges(o);
-  return [[first ? first[1] : 'Also recommended', 'tag--subtle']];
-};
-
 const sr = (text) => `<span class="pq2-sr">${text}</span>`;
 const arrow = `<span aria-hidden="true">→</span>${sr('to')}`;
+const check = '<span class="icon icon--check pq2-compare__check" aria-hidden="true"></span>';
 const minutesOf = (dur) => dur.match(/(\d+)h (\d+)m/).slice(1).reduce((h, m) => h * 60 + Number(m));
-// The best value of a row (the lowest, or the highest with most): only when the values differ.
-const bestOf = (values, word, most = false) => {
+// The best value of a row (the lowest, or the highest with most), only when the values differ: a check, and the word —
+// shown («6h 55m · Fastest») or, when the value says it already («Nonstop»), for screen readers only.
+const bestOf = (values, word, { most = false, show = true } = {}) => {
   const top = most ? Math.max(...values) : Math.min(...values);
-  return values.map((v) => (values.some((x) => x !== top) && v === top ? ` <span class="pq2-best"><span class="icon icon--check" aria-hidden="true"></span>${word}</span>` : ''));
+  return values.map((v) => (values.some((x) => x !== top) && v === top
+    ? `${show ? ` · <span class="pq2-best">${word}</span>` : sr(`, ${word}`)}${check}` : ''));
 };
-// A row: the cells, then the best marks. The same in every column (marks aside) — left out in «only differences».
-const row = (label, cells, marks = []) => {
-  if (diffOnly && cells.every((c) => c === cells[0])) return '';
-  return `<tr><th scope="row">${label}</th>${cells.map((c, i) => `<td>${c}${marks[i] || ''}</td>`).join('')}</tr>`;
-};
-const group = (title, rows) => `<tbody><tr class="pq2-compare__group"><th scope="rowgroup" colspan="${columns.length + 1}">${title}</th></tr>${rows.join('')
-  || `<tr class="pq2-compare__same"><td colspan="${columns.length + 1}">Same for all options</td></tr>`}</tbody>`;
+// The table is laid out by a grid (the columns of the lists and of the options keep a wider gap than the rows of
+// values, as in Figma), so its parts carry their roles: a table's display other than table drops them in some browsers.
+// A row: the label (for screen readers only), the cells, the best marks; every second row of a group on a stripe.
+const row = (label, cells, marks = []) => `<tr role="row"><th scope="row" role="rowheader" class="pq2-sr">${label}</th>${cells.map((c, i) => `<td role="cell">${c}${marks[i] || ''}</td>`).join('')}</tr>`;
+const stripe = (rows) => rows.map((r, i) => (i % 2 ? r : r.replace('<tr role="row">', '<tr role="row" class="pq2-compare__stripe">')));
+const group = (title, rows) => `<tbody role="rowgroup"><tr role="row" class="pq2-compare__group"><th scope="rowgroup" role="rowheader" colspan="${columns.length + 1}">${title}</th></tr>${rows.join('')}</tbody>`;
 const shiftWords = (s) => `${plural(Math.abs(s), 'day')} ${s > 0 ? 'later' : 'earlier'}`;
 const layovers = (segs) => segs.slice(0, -1).map((g, i) => ({ at: g.to,
   wait: clock(segs[i + 1].dep) + segs[i + 1].day * 1440 - clock(g.arr) - g.arrDay * 1440 }));
+// One value per flight of the leg: one — as is; more — a numbered list, in the order of the flights.
+const perFlight = (list) => (list.length === 1 ? esc(list[0]) : `<ol class="pq2-compare__list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`);
 
 // The rows of one flight of the trip.
 function legRows(f) {
   const legs = columns.map((o) => o[f.key]);
-  const requested = f.from, requestedTo = f.to;
   const segs = legs.map(segmentsOf);
-  return group(`${cityOf(f.from)} to ${cityOf(f.to)}`, [
-    row('Date', legs.map((l) => (l.shift ? `<span class="pq2-changed">${day(f.date, l.shift)}</span><br><span class="pq2-compare__note">${shiftWords(l.shift)}</span>` : day(f.date, 0)))),
-    row('Time', legs.map((l) => `${esc(l.dep)} ${arrow} ${esc(l.arr)}${l.plus ? ` <span class="pq2-compare__plus">+${l.plus}</span>${sr('next day')}` : ''}`)),
-    row('Duration', legs.map((l) => esc(l.dur)), bestOf(legs.map((l) => minutesOf(l.dur)), 'Shortest')),
+  return group('Flight details', stripe([
+    row('Date', legs.map((l) => (l.shift ? `<span class="pq2-changed">${day(f.date, l.shift)}</span> · ${shiftWords(l.shift)}` : day(f.date, 0)))),
+    row('Time', legs.map((l) => `${esc(l.dep)} ${arrow} ${esc(l.arr)}${l.plus ? ` +${l.plus}${sr(' day')}` : ''}`)),
+    row('Duration', legs.map((l) => esc(l.dur)), bestOf(legs.map((l) => minutesOf(l.dur)), 'Fastest')),
     row('Route', segs.map((ss) => [ss[0].from, ...ss.map((g) => g.to)].map((c, i, all) => {
-      const changed = (i === 0 && !requested.includes(c)) || (i === all.length - 1 && !requestedTo.includes(c));
+      const changed = (i === 0 && !f.from.includes(c)) || (i === all.length - 1 && !f.to.includes(c));
       return changed ? `<span class="pq2-changed">${c}</span>` : c;
     }).join(` ${arrow} `))),
-    row('Stops', segs.map((ss) => (ss.length === 1 ? 'Nonstop' : `${plural(ss.length - 1, 'stop')}<br>${layovers(ss).map((w) => `${hours(w.wait)} in ${esc(PLACE[w.at][0])}${f.key === 'back' && PRECLEARANCE.includes(w.at) ? ' · US preclearance' : ''}`).join('<br>')}`)),
-      bestOf(segs.map((ss) => ss.length), 'Fewest stops')),
-    row('Flights', segs.map((ss) => ss.map((g) => esc(g.no)).join(', '))),
-    row('Aircraft', segs.map((ss) => ss.map((g) => esc(g.plane)).join('<br>'))),
-    row('Cabin', segs.map((ss) => [...new Set(ss.map((g) => g.cabin))].map(esc).join('<br>'))),
-  ]);
+    row('Stops', segs.map((ss) => (ss.length === 1 ? 'Nonstop' : [plural(ss.length - 1, 'stop'), ...layovers(ss).map((w) => `${hours(w.wait)} in ${esc(PLACE[w.at][0])}${f.key === 'back' && PRECLEARANCE.includes(w.at) ? ' · US preclearance' : ''}`)].join(' · '))),
+      bestOf(segs.map((ss) => ss.length), 'Fewest stops', { show: false })),
+    row('Aircraft', segs.map((ss) => perFlight(ss.map((g) => g.plane)))),
+    row('Cabin', segs.map((ss) => perFlight([...new Set(ss.map((g) => g.cabin))]))),
+  ]));
 }
 
-// On board: what the cabin of the long flight of this flight of the trip has.
+// Amenities: what the cabin of the long flight of this flight of the trip has; each — its name, then a row of yes / no.
 function boardRows(f) {
   const main = (l) => segmentsOf(l).reduce((a, b) => (minutesOf(b.dur) > minutesOf(a.dur) ? b : a));
   const has = columns.map((o) => CABIN[main(o[f.key]).cabin] || []);
-  return group('On board', Object.keys(AMENITY).filter((a) => has.some((h) => h.includes(a))).map((a) => row(
-    `<span class="pq2-compare__amenity"><span class="icon pq2-icon--${a}" aria-hidden="true"></span>${AMENITY[a]}</span>`,
-    has.map((h) => (h.includes(a) ? `<span class="pq2-compare__yes"><span class="icon icon--check" aria-hidden="true"></span>Yes</span>`
-      : `<span class="pq2-compare__no"><span aria-hidden="true">—</span>${sr('No')}</span>`)))));
+  return group('Amenities', Object.keys(AMENITY).filter((a) => has.some((h) => h.includes(a))).map((a) => `<tr class="pq2-compare__name" aria-hidden="true"><td colspan="${columns.length + 1}">${AMENITY[a]}</td></tr>${
+    row(AMENITY[a], has.map((h) => (h.includes(a) ? `Yes${check}` : `<span aria-hidden="true">—</span>${sr('No')}`))).replace('<tr role="row">', '<tr role="row" class="pq2-compare__stripe">')}`));
 }
 
-function priceRows() {
-  const save = columns.map((o) => Math.max(0, (o.airlinePrice || 0) - o.price));
-  return group('Price per traveler', [
-    row('Airline price', columns.map((o) => (o.airlinePrice ? fmt(o.airlinePrice) : '—'))),
-    row('You save', save.map((v) => (v ? `<span class="pq2-compare__save">${fmt(v)}</span>` : '—')), bestOf(save, 'Biggest saving', true)),
-    row(`Total for ${REQUEST.pax} adults`, columns.map((o) => fmt(o.price * REQUEST.pax))),
-  ]);
-}
+// Over each column: the list of the page's options — it names the column (its column head).
+const pickerHtml = (o, i) => `<div class="input input--lg pq2-compare__pick"><div class="input__field"><select class="input__control" aria-label="Option in column ${i + 1}" data-column="${i}">${[...options].sort((a, b) => a.rank - b.rank).map((x) => `<option value="${x.id}"${x === o ? ' selected' : ''}>${esc(airlinesOf(x))} · ${fmt(x.price)}</option>`).join('')}</select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>`;
 
-// The column head: why it is here and the airline; then the price and «Review & Book». The list puts another option in.
-const pickerHtml = (o, i) => `<div class="input pq2-compare__pick"><div class="input__field"><select class="input__control" aria-label="Change option in column ${i + 1}" data-column="${i}">${[...options].sort((a, b) => a.rank - b.rank).map((x) => `<option value="${x.id}"${x === o ? ' selected' : ''}>${esc(airlinesOf(x))} · ${fmt(x.price)}</option>`).join('')}</select><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></div></div>`;
+// Each option in short: the tags of its card, the price per traveler and the total, the airline's logo, «Review & Book».
+const dealHtml = (o) => `<ul class="pq2-compare__tags" aria-label="Tags">${tagsOf(o).map(([type, label]) => `<li class="tag tag--sm ${type}">${esc(label)}</li>`).join('')}</ul>
+  <div class="pq2-compare__price"><p><span class="pq2-compare__amount">${fmt(o.price)}</span>${sr(' per traveler')}<span class="pq2-compare__total">${fmt(o.price * REQUEST.pax)} total for ${plural(REQUEST.pax, 'adult')}</span></p>${logoHtml(o.out.code)}</div>
+  <a class="button button--sm pq2-compare__book" href="#" aria-label="Review & Book: ${esc(airlinesOf(o))}, ${fmt(o.price)} per traveler"><span class="button__label">Review &amp; Book</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></a>`;
 
 function compareHtml() {
-  const prices = bestOf(columns.map((o) => o.price), 'Lowest price');
-  const head = `<thead>
-    <tr><td class="pq2-compare__corner"></td>${columns.map((o, i) => `<th scope="col"><span class="pq2-compare__labels">${labelsOf(o).map(([l, type]) => `<span class="tag tag--sm ${type}">${esc(l)}</span>`).join('')}</span><span class="pq2-compare__airline">${logoHtml(o.out.code)}<span class="pq2-compare__name">${esc(airlinesOf(o))}</span></span></th>`).join('')}</tr>
-    <tr class="pq2-compare__deal"><td class="pq2-compare__corner">Per traveler, ${TRIP}</td>${columns.map((o, i) => `<td><p class="pq2-compare__price"><span class="pq2-compare__amount">${fmt(o.price)}</span> <span class="pq2-compare__note">${fmt(o.price * REQUEST.pax)} total</span>${prices[i]}</p><a class="button button--sm pq2-compare__book" href="#" aria-label="Review & Book: ${esc(airlinesOf(o))}, ${fmt(o.price)} per traveler"><span class="button__label">Review &amp; Book</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></a></td>`).join('')}</tr>
-  </thead>`;
-  // Changing a column comes under the sticky heads: it is secondary, and the heads stay short.
-  const picks = `<tbody><tr class="pq2-compare__picks"><th scope="row">Change option</th>${columns.map((o, i) => `<td>${pickerHtml(o, i)}</td>`).join('')}</tr></tbody>`;
-  return `<table class="pq2-compare" aria-labelledby="compare-title">${head}${picks}${legRows(FLIGHTS[flight])}${boardRows(FLIGHTS[flight])}${priceRows()}</table>`;
+  const head = `<thead role="rowgroup"><tr role="row"><td role="cell" class="pq2-sr"></td>${columns.map((o, i) => `<th scope="col" role="columnheader">${pickerHtml(o, i)}</th>`).join('')}</tr></thead>`;
+  const deals = `<tbody role="rowgroup"><tr role="row" class="pq2-compare__deal"><th scope="row" role="rowheader" class="pq2-sr">Price</th>${columns.map((o) => `<td role="cell">${dealHtml(o)}</td>`).join('')}</tr></tbody>`;
+  return `<table class="pq2-compare" role="table" aria-labelledby="compare-title">${head}${deals}${legRows(FLIGHTS[flight])}${boardRows(FLIGHTS[flight])}</table>`;
 }
 
 const banner = document.querySelector('.pq2-compare-banner');
@@ -276,7 +269,7 @@ if (FLIGHTS.length > 1) {
   document.querySelector('.pq2-compare-dialog__bar').insertAdjacentHTML('afterbegin', `<div class="tabs__list pq2-compare-dialog__flights" role="tablist" aria-label="Flights">${FLIGHTS.map((f, i) => `<button class="tabs__tab" type="button" role="tab" id="compare-flight-${i}" aria-selected="${i === 0}" aria-controls="compare-table"${i ? ' tabindex="-1"' : ''} data-flight="${i}">${cityOf(f.from)} ${arrow} ${cityOf(f.to)}</button>`).join('')}</div>`);
   compareBody.setAttribute('role', 'tabpanel');
   compareBody.setAttribute('aria-labelledby', 'compare-flight-0');
-}
+} else document.querySelector('.pq2-compare-dialog__bar').hidden = true;
 document.addEventListener('tabs-change', (event) => {
   const { tab } = event.detail;
   if (!tab.closest('.pq2-compare-dialog')) return;
@@ -290,16 +283,12 @@ if (columns.length > 1) renderCompare();
 // Another option in a column; one already shown elsewhere swaps places. The focus stays on the same list.
 document.addEventListener('change', (event) => {
   const select = event.target.closest('.pq2-compare__pick select');
-  if (select) {
-    const i = Number(select.dataset.column), o = options.find((x) => x.id === Number(select.value)), j = columns.indexOf(o);
-    if (j >= 0) columns[j] = columns[i];
-    columns[i] = o;
-    renderCompare();
-    compareBody.querySelector(`select[data-column="${i}"]`).focus();
-  } else if (event.target.id === 'compare-diff') {
-    diffOnly = event.target.checked;
-    renderCompare();
-  }
+  if (!select) return;
+  const i = Number(select.dataset.column), o = options.find((x) => x.id === Number(select.value)), j = columns.indexOf(o);
+  if (j >= 0) columns[j] = columns[i];
+  columns[i] = o;
+  renderCompare();
+  compareBody.querySelector(`select[data-column="${i}"]`).focus();
 });
 
 // ---------- The page ----------
