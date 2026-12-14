@@ -48,6 +48,22 @@ function logoHtml(code) {
 // The stops line: «1 stop · 2h 20m in DUB» when the layover time is known, else «1 stop · DUB».
 const stopsText = (l) => (l.layover ? l.stops.replace(/·\s*(\w+)$/, `· ${l.layover} in $1`) : l.stops);
 
+// The line between the times (Figma: Stops & duration, node 65:9139; two stops — node 173:4044): the time in the air
+// above, a thin line cut by a short dark mark at each stop, and under it the stops — «Nonstop», «1 stop · 2h 20m in
+// DUB», «2 stops · 13h 05m total». Stops — from the flights of the leg (segments), else from «1 stop · DUB».
+const stopCount = (l) => (l.segments ? l.segments.length - 1 : Number((l.stops.match(/^(\d+) stop/) || [0, 0])[1]));
+function pathHtml(l) {
+  const n = stopCount(l);
+  let text = stopsText(l);
+  if (n > 1 && l.segments) {
+    const segs = segmentsOf(l);
+    const wait = segs.slice(0, -1).reduce((sum, g, i) => sum + clock(segs[i + 1].dep) + segs[i + 1].day * 1440 - clock(g.arr) - g.arrDay * 1440, 0);
+    text = `${n} stops · ${hours(wait)} total`;
+  }
+  const line = Array.from({ length: n + 1 }, () => '<span class="pq2-route__part"></span>').join('<span class="pq2-route__stop"></span>');
+  return `<p class="offer__path"><span>${esc(l.dur)}</span><span class="pq2-route" aria-hidden="true">${line}</span><span>${esc(text)}</span></p>`;
+}
+
 // A flight. An airport other than the requested one and a date other than the requested one are named under the
 // time in the brand color (Figma: «EWR • Wed, Jan 13»), so a change is seen in the flight itself, not only in a tag.
 function legHtml(label, l, requested, date) {
@@ -57,7 +73,7 @@ function legHtml(label, l, requested, date) {
   return `<div class="offer__leg" role="group" aria-label="${label}">
     ${logoHtml(l.code)}
     <p class="offer__point"><span class="offer__time">${esc(l.dep)}</span><span class="offer__airport${changed ? ' pq2-changed' : ''}">${from}</span></p>
-    <p class="offer__path${l.stop ? ' offer__path--stop' : ''}"><span>${esc(l.dur)}</span><span class="offer__line" aria-hidden="true"></span><span>${esc(stopsText(l))}</span></p>
+    ${pathHtml(l)}
     <p class="offer__point offer__point--end"><span class="offer__time">${esc(l.arr)}${l.plus ? `<span class="offer__plus" aria-label=", next day">+${l.plus}</span>` : ''}</span><span class="offer__airport${toChanged ? ' pq2-changed' : ''}">${esc(l.to)}</span></p>
   </div>`;
 }

@@ -146,6 +146,16 @@ body { background: var(--color-bg-canvas-default); }
   font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
   letter-spacing: var(--typography-body-md-letter-spacing);
 }
+/* The line of a flight (Figma: Stops & duration, nodes 65:9139, 173:4044): thin parts in color.border.strong (in Figma
+   black 40% — no border token for it) and at each stop a mark size.border.strong thick in color.border.active, as wide
+   as space.component.gap.xs, space.component.gap.sm from the parts. */
+/* The parts and the marks take turns: the columns repeat «a part, a mark». */
+.pq2-route { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-component-gap-sm); }
+.pq2-route__part { border-top: var(--size-border-default) solid var(--color-border-strong); }
+.pq2-route__stop { width: var(--space-component-gap-xs); border-top: var(--size-border-strong) solid var(--color-border-active); }
+@media (forced-colors: active) {
+  .pq2-route__part, .pq2-route__stop { border-top-color: CanvasText; }
+}
 /* The airlines, then «·» and the codeshare in tertiary. */
 .pq2-offer__airlines {
   display: flex;
