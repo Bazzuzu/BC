@@ -330,7 +330,20 @@ const render = (id) => {
   banner.hidden = id !== 'all' || columns.length < 2;
 };
 
-document.querySelector('.pq2-tabs').innerHTML = FILTERS.map(({ id, name, note }, i) => `<button class="pq2-tabs__tab" type="button" role="tab" id="filter-${id}" aria-selected="${i === 0}" aria-controls="options-panel"${i ? ' tabindex="-1"' : ''} data-filter="${id}"><span class="pq2-tabs__name">${name}<span class="icon icon--check" aria-hidden="true"></span></span><span class="pq2-tabs__note">${note}</span></button>`).join('');
+document.querySelector('.pq2-tabs').innerHTML = FILTERS.map(({ id, name, note }, i) => `<button class="pq2-tabs__tab" type="button" role="tab" id="filter-${id}" aria-selected="${i === 0}" aria-controls="options-panel"${i ? ' tabindex="-1"' : ''} data-filter="${id}"><span class="pq2-tabs__name">${name}<span class="icon icon--check" aria-hidden="true"></span></span><span class="pq2-tabs__note">${note}</span></button>`).join('')
+  + '<span class="pq2-tabs__thumb" aria-hidden="true"></span>';
+// The thumb under the chosen filter: its place, width and corners (the first and the last tab are rounded outside).
+// Placed at once on load, then it slides (data-ready turns the move on after the first frame).
+const thumb = filters.querySelector('.pq2-tabs__thumb');
+const placeThumb = () => {
+  const tab = filters.querySelector('[role="tab"][aria-selected="true"]');
+  thumb.style.translate = `${tab.offsetLeft}px 0`;
+  thumb.style.width = `${tab.offsetWidth}px`;
+  thumb.style.borderRadius = getComputedStyle(tab).borderRadius;
+};
+placeThumb();
+requestAnimationFrame(() => requestAnimationFrame(() => filters.setAttribute('data-ready', '')));
+new ResizeObserver(placeThumb).observe(filters);
 panel.setAttribute('aria-labelledby', `filter-${FILTERS[0].id}`);
 render(FILTERS[0].id);
 
@@ -338,6 +351,7 @@ render(FILTERS[0].id);
 document.addEventListener('tabs-change', (event) => {
   const { tab } = event.detail;
   if (!tab.closest('.pq2-tabs')) return;
+  placeThumb();
   panel.hidden = false;
   panel.setAttribute('aria-labelledby', tab.id);
   // Chosen while the filters are stuck: the new list starts right under them, not in its middle.

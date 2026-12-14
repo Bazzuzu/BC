@@ -118,32 +118,65 @@ body { background: var(--color-bg-canvas-default); }
   color: var(--color-text-primary);
   text-align: center;
   cursor: pointer;
-  transition: background-color var(--motion-duration-normal) var(--motion-easing-move);
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-move), color var(--motion-duration-slow) var(--motion-easing-move);
 }
-.pq2-tabs__tab:first-child { border-radius: var(--shape-menu) 0 0 var(--shape-menu); }
-.pq2-tabs__tab:last-child { border-radius: 0 var(--shape-menu) var(--shape-menu) 0; }
+.pq2-tabs__tab:first-of-type { border-radius: var(--shape-menu) 0 0 var(--shape-menu); }
+.pq2-tabs__tab:last-of-type { border-radius: 0 var(--shape-menu) var(--shape-menu) 0; }
 .pq2-tabs__tab:hover { background: var(--color-bg-action-secondary-hover); }
-.pq2-tabs__tab[aria-selected="true"] { background: var(--color-bg-surface-inverse-subtle); color: var(--color-text-inverse-primary); }
+.pq2-tabs__tab:active { background: var(--color-bg-action-secondary-pressed); }
+/* The chosen tab is see-through: the thumb under it is its color. Tabs are over the thumb (layer.raised). */
+.pq2-tabs__tab { position: relative; z-index: var(--layer-raised); }
+.pq2-tabs__tab[aria-selected="true"] { background: transparent; color: var(--color-text-inverse-primary); }
+/* The thumb (best practice for segmented controls: the choice slides, it does not jump): one dark plate under the chosen
+   tab; options-2.js gives it the tab's place, width and corners. It moves in motion.duration.slow with motion.easing.move;
+   the text color changes with it. Before the first placement — no move (data-ready). */
+.pq2-tabs__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--layer-base);
+  background: var(--color-bg-surface-inverse-subtle);
+}
+.pq2-tabs[data-ready] .pq2-tabs__thumb {
+  transition: translate var(--motion-duration-slow) var(--motion-easing-move), width var(--motion-duration-slow) var(--motion-easing-move), border-radius var(--motion-duration-slow) var(--motion-easing-move);
+}
 .pq2-tabs__tab:focus-visible { outline: var(--size-focus-ring-width) solid var(--color-border-focus); outline-offset: var(--size-focus-ring-offset); }
 .pq2-tabs__name {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-component-gap-xs);
   white-space: nowrap;
   font: var(--typography-title-md-font-weight) var(--typography-title-md-font-size) / var(--typography-title-md-line-height) var(--typography-title-md-font-family);
   letter-spacing: var(--typography-title-md-letter-spacing);
 }
-.pq2-tabs__name .icon { display: none; width: var(--size-icon-xs); height: var(--size-icon-xs); }
-.pq2-tabs__tab[aria-selected="true"] .pq2-tabs__name .icon { display: inline-block; }
+/* The check of the chosen tab hangs after the name (out of the line): the name stays in the middle and does not move when
+   the check appears. It fades in and slides into place after the thumb has started (motion.easing.enter). */
+.pq2-tabs__name .icon {
+  position: absolute;
+  left: 100%;
+  margin-left: var(--space-component-gap-xs);
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  opacity: 0;
+  translate: var(--space-component-gap-xs) 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-exit), translate var(--motion-duration-fast) var(--motion-easing-exit);
+}
+.pq2-tabs__tab[aria-selected="true"] .pq2-tabs__name .icon {
+  opacity: initial;
+  translate: 0 0;
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-enter) var(--motion-duration-fast), translate var(--motion-duration-normal) var(--motion-easing-enter) var(--motion-duration-fast);
+}
 .pq2-tabs__note {
   white-space: nowrap;
   font: var(--typography-body-md-font-weight) var(--typography-body-md-font-size) / var(--typography-body-md-line-height) var(--typography-body-md-font-family);
   letter-spacing: var(--typography-body-md-letter-spacing);
 }
-@media (prefers-reduced-motion: reduce) { .pq2-tabs__tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pq2-tabs__tab, .pq2-tabs[data-ready] .pq2-tabs__thumb, .pq2-tabs__name .icon, .pq2-tabs__tab[aria-selected="true"] .pq2-tabs__name .icon { transition: none; } }
 @media (forced-colors: active) {
   .pq2-tabs__tab { border: var(--size-border-default) solid ButtonText; }
   .pq2-tabs__tab[aria-selected="true"] { border-color: Highlight; border-width: var(--size-focus-ring-width); }
+  .pq2-tabs__thumb { display: none; }
 }
 
 /* ---------- The option card: variant 2 (Figma: Flight deals, node 119:14573; with amenities — 119:14577) ---------- */
