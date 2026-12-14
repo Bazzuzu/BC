@@ -437,6 +437,15 @@ body { background: var(--color-bg-canvas-default); }
   font: var(--typography-headline-sm-font-weight) var(--typography-headline-sm-font-size) / var(--typography-headline-sm-line-height) var(--typography-headline-sm-font-family);
   letter-spacing: var(--typography-headline-sm-letter-spacing);
 }
+/* Under the title: the flight tabs (more than one flight) and «Show only differences» on the right; they stay put while
+   the table scrolls. */
+.pq2-compare-dialog__bar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-container-gap-lg);
+  padding: 0 var(--space-container-px-md) var(--space-component-gap-md);
+}
+.pq2-compare-dialog__flights { min-width: 0; }
 .pq2-compare-dialog__body {
   overflow: auto;
   overscroll-behavior: contain;
@@ -512,7 +521,7 @@ body { background: var(--color-bg-canvas-default); }
   align-items: center;
   gap: var(--space-component-gap-sm);
   min-height: var(--size-touch-target-min);
-  margin-bottom: var(--space-component-gap-sm);
+  margin-left: auto;
   color: var(--color-text-primary);
   cursor: pointer;
   font: var(--typography-label-lg-font-weight) var(--typography-label-lg-font-size) / var(--typography-label-lg-line-height) var(--typography-label-lg-font-family);

@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="components/tag.css">
   <link rel="stylesheet" href="components/input.css">
   <link rel="stylesheet" href="components/modal.css">
+  <link rel="stylesheet" href="components/tabs.css">
 
   <link rel="stylesheet" href="sections/section.css">
   <link rel="stylesheet" href="sections/footer.css">
@@ -148,15 +149,18 @@
     </div>
   </footer>
 
-<!-- Compare (shared .modal, #102): the options in columns, the trip and the price in rows; options-2.js fills the table.
+<!-- Compare (shared .modal, #102): the options in columns, the trip and the price in rows; options-2.js fills the table
+     and, for more than one flight, puts the flight tabs into the bar.
      The column heads — the price and «Review & Book» — stay on top while the table scrolls. -->
 <dialog class="modal pq2-compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
   <div class="pq2-compare-dialog__head">
     <h2 class="pq2-compare-dialog__title" id="compare-title">Compare flight options</h2>
     <button class="button button--sm button--secondary modal__close" type="button" aria-label="Close"><span class="button__icon icon icon--close" aria-hidden="true"></span></button>
   </div>
-  <div class="pq2-compare-dialog__body">
+  <div class="pq2-compare-dialog__bar">
     <label class="pq2-compare-dialog__diff" for="compare-diff"><input id="compare-diff" type="checkbox" checked>Show only differences</label>
+  </div>
+  <div class="pq2-compare-dialog__body">
     <div id="compare-table"></div>
   </div>
 </dialog>

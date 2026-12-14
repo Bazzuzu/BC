@@ -100,7 +100,7 @@ function tripHtml(o, which, date) {
   </section>`;
 }
 
-const airlinesOf = (o) => [...new Set([o.out.code, o.back.code])].map((c) => AIRLINE[c][0]).join(' and ');
+const airlinesOf = (o) => [...new Set([o.out, o.back].filter(Boolean).map((l) => l.code))].map((c) => AIRLINE[c][0]).join(' and ');
 
 function cardHtml(o) {
   const tags = [
@@ -160,6 +160,17 @@ let columns = (() => {
 })();
 let diffOnly = true;
 
+// The flights of the trip, in order: one way — one, round trip — two, multi-city — as many as in the request
+// (REQUEST.flights: [{ key, from, to, date }], each option then carries a leg under each key). More than one — tabs
+// over the table, one flight at a time; one — no tabs.
+const FLIGHTS = REQUEST.flights || [
+  { key: 'out', from: REQUEST.from, to: REQUEST.to, date: REQUEST.out },
+  ...(REQUEST.back ? [{ key: 'back', from: REQUEST.to, to: REQUEST.from, date: REQUEST.back }] : []),
+];
+const TRIP = FLIGHTS.length === 1 ? 'one way' : REQUEST.flights ? 'multi-city' : 'round trip';
+let flight = 0;
+const cityOf = (codes) => esc(PLACE[codes[0]][0]);
+
 // Why an option is worth comparing: the filters it is best in; otherwise its first tag on the card.
 const labelsOf = (o) => {
   const won = [[recommended[0], 'Recommended'], [cheapest[0], 'Cheapest'], [fastest[0], 'Fastest']].filter(([w]) => w === o).map(([, l]) => [l, 'tag--positive']);
@@ -187,20 +198,20 @@ const shiftWords = (s) => `${plural(Math.abs(s), 'day')} ${s > 0 ? 'later' : 'ea
 const layovers = (segs) => segs.slice(0, -1).map((g, i) => ({ at: g.to,
   wait: clock(segs[i + 1].dep) + segs[i + 1].day * 1440 - clock(g.arr) - g.arrDay * 1440 }));
 
-function legRows(which) {
-  const legs = columns.map((o) => o[which]);
-  const requested = which === 'out' ? REQUEST.from : REQUEST.to, requestedTo = which === 'out' ? REQUEST.to : REQUEST.from;
-  const title = `${which === 'out' ? 'Out' : 'Back'} · ${esc(PLACE[requested[0]][0])} to ${esc(PLACE[requestedTo[0]][0])}`;
+// The rows of one flight of the trip.
+function legRows(f) {
+  const legs = columns.map((o) => o[f.key]);
+  const requested = f.from, requestedTo = f.to;
   const segs = legs.map(segmentsOf);
-  return group(title, [
-    row('Date', legs.map((l) => (l.shift ? `<span class="pq2-changed">${day(REQUEST[which], l.shift)}</span><br><span class="pq2-compare__note">${shiftWords(l.shift)}</span>` : day(REQUEST[which], 0)))),
+  return group(`${cityOf(f.from)} to ${cityOf(f.to)}`, [
+    row('Date', legs.map((l) => (l.shift ? `<span class="pq2-changed">${day(f.date, l.shift)}</span><br><span class="pq2-compare__note">${shiftWords(l.shift)}</span>` : day(f.date, 0)))),
     row('Time', legs.map((l) => `${esc(l.dep)} ${arrow} ${esc(l.arr)}${l.plus ? ` <span class="pq2-compare__plus">+${l.plus}</span>${sr('next day')}` : ''}`)),
     row('Duration', legs.map((l) => esc(l.dur)), bestOf(legs.map((l) => minutesOf(l.dur)), 'Shortest')),
     row('Route', segs.map((ss) => [ss[0].from, ...ss.map((g) => g.to)].map((c, i, all) => {
       const changed = (i === 0 && !requested.includes(c)) || (i === all.length - 1 && !requestedTo.includes(c));
       return changed ? `<span class="pq2-changed">${c}</span>` : c;
     }).join(` ${arrow} `))),
-    row('Stops', segs.map((ss) => (ss.length === 1 ? 'Nonstop' : `${plural(ss.length - 1, 'stop')}<br>${layovers(ss).map((w) => `${hours(w.wait)} in ${esc(PLACE[w.at][0])}${which === 'back' && PRECLEARANCE.includes(w.at) ? ' · US preclearance' : ''}`).join('<br>')}`)),
+    row('Stops', segs.map((ss) => (ss.length === 1 ? 'Nonstop' : `${plural(ss.length - 1, 'stop')}<br>${layovers(ss).map((w) => `${hours(w.wait)} in ${esc(PLACE[w.at][0])}${f.key === 'back' && PRECLEARANCE.includes(w.at) ? ' · US preclearance' : ''}`).join('<br>')}`)),
       bestOf(segs.map((ss) => ss.length), 'Fewest stops')),
     row('Flights', segs.map((ss) => ss.map((g) => esc(g.no)).join(', '))),
     row('Aircraft', segs.map((ss) => ss.map((g) => esc(g.plane)).join('<br>'))),
@@ -208,14 +219,14 @@ function legRows(which) {
   ]);
 }
 
-// On board: what the cabin of the long flight of each way has. Both ways — «Yes», one way — «Out only» / «Back only».
-function boardRows() {
+// On board: what the cabin of the long flight of this flight of the trip has.
+function boardRows(f) {
   const main = (l) => segmentsOf(l).reduce((a, b) => (minutesOf(b.dur) > minutesOf(a.dur) ? b : a));
-  const has = columns.map((o) => [o.out, o.back].map((l) => CABIN[main(l).cabin] || []));
-  return group('On board', Object.keys(AMENITY).filter((a) => has.some(([out, back]) => out.includes(a) || back.includes(a))).map((a) => row(
+  const has = columns.map((o) => CABIN[main(o[f.key]).cabin] || []);
+  return group('On board', Object.keys(AMENITY).filter((a) => has.some((h) => h.includes(a))).map((a) => row(
     `<span class="pq2-compare__amenity"><span class="icon pq2-icon--${a}" aria-hidden="true"></span>${AMENITY[a]}</span>`,
-    has.map(([out, back]) => (out.includes(a) && back.includes(a) ? `<span class="pq2-compare__yes"><span class="icon icon--check" aria-hidden="true"></span>Yes</span>`
-      : out.includes(a) ? 'Out only' : back.includes(a) ? 'Back only' : `<span class="pq2-compare__no"><span aria-hidden="true">—</span>${sr('No')}</span>`)))));
+    has.map((h) => (h.includes(a) ? `<span class="pq2-compare__yes"><span class="icon icon--check" aria-hidden="true"></span>Yes</span>`
+      : `<span class="pq2-compare__no"><span aria-hidden="true">—</span>${sr('No')}</span>`)))));
 }
 
 function priceRows() {
@@ -234,16 +245,30 @@ function compareHtml() {
   const prices = bestOf(columns.map((o) => o.price), 'Lowest price');
   const head = `<thead>
     <tr><td class="pq2-compare__corner"></td>${columns.map((o, i) => `<th scope="col"><span class="pq2-compare__labels">${labelsOf(o).map(([l, type]) => `<span class="tag tag--sm ${type}">${esc(l)}</span>`).join('')}</span><span class="pq2-compare__airline">${logoHtml(o.out.code)}<span class="pq2-compare__name">${esc(airlinesOf(o))}</span></span></th>`).join('')}</tr>
-    <tr class="pq2-compare__deal"><td class="pq2-compare__corner">Per traveler, round trip</td>${columns.map((o, i) => `<td><p class="pq2-compare__price"><span class="pq2-compare__amount">${fmt(o.price)}</span> <span class="pq2-compare__note">${fmt(o.price * REQUEST.pax)} total</span>${prices[i]}</p><a class="button button--sm pq2-compare__book" href="#" aria-label="Review & Book: ${esc(airlinesOf(o))}, ${fmt(o.price)} per traveler"><span class="button__label">Review &amp; Book</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></a></td>`).join('')}</tr>
+    <tr class="pq2-compare__deal"><td class="pq2-compare__corner">Per traveler, ${TRIP}</td>${columns.map((o, i) => `<td><p class="pq2-compare__price"><span class="pq2-compare__amount">${fmt(o.price)}</span> <span class="pq2-compare__note">${fmt(o.price * REQUEST.pax)} total</span>${prices[i]}</p><a class="button button--sm pq2-compare__book" href="#" aria-label="Review & Book: ${esc(airlinesOf(o))}, ${fmt(o.price)} per traveler"><span class="button__label">Review &amp; Book</span><span class="button__icon icon icon--chevron-right" aria-hidden="true"></span></a></td>`).join('')}</tr>
   </thead>`;
   // Changing a column comes under the sticky heads: it is secondary, and the heads stay short.
   const picks = `<tbody><tr class="pq2-compare__picks"><th scope="row">Change option</th>${columns.map((o, i) => `<td>${pickerHtml(o, i)}</td>`).join('')}</tr></tbody>`;
-  return `<table class="pq2-compare" aria-labelledby="compare-title">${head}${picks}${legRows('out')}${legRows('back')}${boardRows()}${priceRows()}</table>`;
+  return `<table class="pq2-compare" aria-labelledby="compare-title">${head}${picks}${legRows(FLIGHTS[flight])}${boardRows(FLIGHTS[flight])}${priceRows()}</table>`;
 }
 
 const banner = document.querySelector('.pq2-compare-banner');
 const compareBody = document.getElementById('compare-table');
 const renderCompare = () => { compareBody.innerHTML = compareHtml(); };
+// The flight tabs (tabs.js): all of them control the one table, which shows the chosen flight; the price is the trip's.
+if (FLIGHTS.length > 1) {
+  document.querySelector('.pq2-compare-dialog__bar').insertAdjacentHTML('afterbegin', `<div class="tabs__list pq2-compare-dialog__flights" role="tablist" aria-label="Flights">${FLIGHTS.map((f, i) => `<button class="tabs__tab" type="button" role="tab" id="compare-flight-${i}" aria-selected="${i === 0}" aria-controls="compare-table"${i ? ' tabindex="-1"' : ''} data-flight="${i}">${cityOf(f.from)} ${arrow} ${cityOf(f.to)}</button>`).join('')}</div>`);
+  compareBody.setAttribute('role', 'tabpanel');
+  compareBody.setAttribute('aria-labelledby', 'compare-flight-0');
+}
+document.addEventListener('tabs-change', (event) => {
+  const { tab } = event.detail;
+  if (!tab.closest('.pq2-compare-dialog')) return;
+  compareBody.hidden = false;
+  compareBody.setAttribute('aria-labelledby', tab.id);
+  flight = Number(tab.dataset.flight);
+  renderCompare();
+});
 if (columns.length > 1) renderCompare();
 
 // Another option in a column; one already shown elsewhere swaps places. The focus stays on the same list.
@@ -267,8 +292,16 @@ document.getElementById('options-title').textContent = `${plural(options.length,
 
 const list = document.getElementById('options-list');
 const panel = document.getElementById('options-panel');
+// The price with «Review & Book» keeps its place when the card opens: closed, its column stretches to the summary's
+// height (price at the top, the button at the bottom); open, it is sticky and would shrink to its content. So it keeps
+// the summary's height: measured here, kept up to date as the summary changes (width, fonts).
+const keepDeal = new ResizeObserver((entries) => {
+  for (const { target } of entries) target.closest('.offer').querySelector('.pq2-offer__deal').style.minHeight = `${target.offsetHeight}px`;
+});
 const render = (id) => {
+  keepDeal.disconnect();
   list.innerHTML = FILTERS.find((f) => f.id === id).rows.map(cardHtml).join('');
+  for (const main of list.querySelectorAll('.offer__main')) keepDeal.observe(main);
   banner.hidden = id !== 'all' || columns.length < 2;
 };
 
