@@ -88,6 +88,25 @@ body { background: var(--color-bg-canvas-default); }
    one — dark (color.bg.surface.inverse.subtle) with a check after the name; the others — color.bg.action.secondary.*.
    The outer corners — shape.menu. */
 .pq2-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-component-gap-2xs); }
+/* Sticky: while the options scroll, the filters stay space.component.py.sm from the top of the screen, inside their card.
+   The tabs are see-through (color.bg.action.secondary.*), so the row is on the page's color, and a strip of it above and
+   below (::before, ::after — out of the layout, nothing moves) hides the cards going under. */
+.pq2-tabs {
+  position: sticky;
+  top: var(--space-component-py-sm);
+  z-index: var(--layer-sticky);
+  background: var(--color-bg-canvas-default);
+}
+.pq2-tabs::before, .pq2-tabs::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--space-component-py-sm);
+  background: var(--color-bg-canvas-default);
+}
+.pq2-tabs::before { bottom: 100%; }
+.pq2-tabs::after { top: 100%; }
 .pq2-tabs__tab {
   display: grid;
   justify-items: center;

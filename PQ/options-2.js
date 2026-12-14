@@ -314,10 +314,19 @@ const panel = document.getElementById('options-panel');
 const keepDeal = new ResizeObserver((entries) => {
   for (const { target } of entries) target.closest('.offer').querySelector('.pq2-offer__deal').style.minHeight = `${target.offsetHeight}px`;
 });
+// The price of an open card sticks under the sticky filters: their top, their height, the strip under them, and the
+// same space again (the filters' top is space.component.py.sm, read from the page).
+const filters = document.querySelector('.pq2-tabs');
+const placeDeals = () => {
+  const top = `${filters.offsetHeight + 3 * parseFloat(getComputedStyle(filters).top)}px`;
+  for (const deal of list.querySelectorAll('.pq2-offer__deal')) deal.style.top = top;
+};
+new ResizeObserver(placeDeals).observe(filters);
 const render = (id) => {
   keepDeal.disconnect();
   list.innerHTML = FILTERS.find((f) => f.id === id).rows.map(cardHtml).join('');
   for (const main of list.querySelectorAll('.offer__main')) keepDeal.observe(main);
+  placeDeals();
   banner.hidden = id !== 'all' || columns.length < 2;
 };
 
@@ -331,7 +340,10 @@ document.addEventListener('tabs-change', (event) => {
   if (!tab.closest('.pq2-tabs')) return;
   panel.hidden = false;
   panel.setAttribute('aria-labelledby', tab.id);
+  // Chosen while the filters are stuck: the new list starts right under them, not in its middle.
+  const stuck = filters.getBoundingClientRect().top <= parseFloat(getComputedStyle(filters).top);
   render(tab.dataset.filter);
+  if (stuck) window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - filters.offsetHeight - 3 * parseFloat(getComputedStyle(filters).top) });
 });
 
 // The site menu links to the variants of the page; the current one is marked.
