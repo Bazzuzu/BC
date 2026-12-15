@@ -130,7 +130,7 @@ function cardHtml(o) {
   const name = `${airlinesOf(o)}, ${fmt(o.price)} per traveler`;
   const amenities = (o.amenities || []).map((a) => `<li><span class="icon pq2-icon--${a}" aria-hidden="true"></span>${AMENITY[a]}</li>`).join('');
   const save = o.airlinePrice ? o.airlinePrice - o.price : 0;
-  return `<li><article class="offer pq2-offer" aria-label="${esc(name)}">
+  return `<li data-id="${o.id}"><article class="offer pq2-offer" aria-label="${esc(name)}">
     <div class="offer__main">
       ${tags.length ? `<ul class="offer__tags" aria-label="About this option">${tags.join('')}</ul>` : ''}
       ${legHtml('Out', o.out, outward, REQUEST.out)}
@@ -423,6 +423,50 @@ const render = (id) => {
   banner.hidden = id !== 'all' || columns.length < 2;
 };
 
+// The list changes with the filter: «fade through» (Material) with FLIP. The options that leave — and the Compare banner
+// when it leaves All — fade out (motion.duration.fast, easing exit); then an option in both lists moves from its old
+// place to the new one (motion.duration.slow, easing move), a new option — and the banner on All — fades in rising by
+// space.component.gap.md (slow, easing enter), and the panel's height follows instead of jumping, so the page below it
+// moves along. Places are measured from the top of the panel: scrolling back under the stuck filters is not animated.
+// A new choice mid-way starts from where everything is on screen. prefers-reduced-motion — the list just changes.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const token = (name) => getComputedStyle(panel).getPropertyValue(name).trim();
+const msOf = (name) => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000);
+const placeOf = (el) => el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+const hasBanner = (id) => id === 'all' && columns.length > 1;
+let turn = 0;
+async function renderMoving(id) {
+  if (reduceMotion.matches) { render(id); return; }
+  const mine = ++turn;
+  const next = new Set(FILTERS.find((f) => f.id === id).rows.map((o) => String(o.id)));
+  const leaving = [...list.children].filter((li) => !next.has(li.dataset.id));
+  if (!banner.hidden && !hasBanner(id)) leaving.push(banner);
+  const out = { duration: msOf('--motion-duration-fast'), easing: token('--motion-easing-exit'), fill: 'forwards' };
+  await Promise.all(leaving.map((el) => el.animate({ opacity: [getComputedStyle(el).opacity, 0] }, out).finished.catch(() => {})));
+  if (mine !== turn) return;
+  banner.getAnimations().forEach((a) => a.cancel());
+  const before = new Map([...list.children].map((li) => [li.dataset.id, placeOf(li)]));
+  const hadBanner = !banner.hidden;
+  const fromHeight = panel.getBoundingClientRect().height;
+  panel.getAnimations().forEach((a) => a.cancel());
+  render(id);
+  const toHeight = panel.getBoundingClientRect().height;
+  const slow = msOf('--motion-duration-slow'), move = token('--motion-easing-move'), enter = token('--motion-easing-enter');
+  const fadeIn = (el) => el.animate({ opacity: [0, 1], translate: [`0 ${token('--space-component-gap-md')}`, '0 0'] }, { duration: slow, easing: enter });
+  if (!banner.hidden && !hadBanner) fadeIn(banner);
+  for (const li of list.children) {
+    const was = before.get(li.dataset.id);
+    if (was === undefined) { fadeIn(li); continue; }
+    const dy = was - placeOf(li);
+    if (Math.round(dy)) li.animate({ translate: [`0 ${dy}px`, '0 0'] }, { duration: slow, easing: move });
+  }
+  if (Math.round(fromHeight) !== Math.round(toHeight)) {
+    panel.style.overflowY = 'clip';
+    const grow = panel.animate({ height: [`${fromHeight}px`, `${toHeight}px`] }, { duration: slow, easing: move });
+    grow.onfinish = grow.oncancel = () => { if (!panel.getAnimations().length) panel.style.overflowY = ''; };
+  }
+}
+
 document.querySelector('.pq2-tabs').innerHTML = FILTERS.map(({ id, name, note }, i) => `<button class="pq2-tabs__tab" type="button" role="tab" id="filter-${id}" aria-selected="${i === 0}" aria-controls="options-panel"${i ? ' tabindex="-1"' : ''} data-filter="${id}"><span class="pq2-tabs__name">${name}<span class="icon icon--check" aria-hidden="true"></span></span><span class="pq2-tabs__note">${note}</span></button>`).join('')
   + '<span class="pq2-tabs__thumb" aria-hidden="true"></span>';
 // The thumb under the chosen filter: its place, width and corners (the first and the last tab are rounded outside).
@@ -449,7 +493,7 @@ document.addEventListener('tabs-change', (event) => {
   panel.setAttribute('aria-labelledby', tab.id);
   // Chosen while the filters are stuck: the new list starts right under them, not in its middle.
   const stuck = filters.getBoundingClientRect().top <= parseFloat(getComputedStyle(filters).top);
-  render(tab.dataset.filter);
+  renderMoving(tab.dataset.filter);
   if (stuck) window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - filters.offsetHeight - 3 * parseFloat(getComputedStyle(filters).top) });
 });
 
@@ -459,13 +503,44 @@ for (const link of document.querySelectorAll('#site-nav [data-variant]')) {
 }
 
 // «See full details» — a disclosure: the expert's note and the flights of the trip open under the button, inside the card;
-// the button becomes «Hide details».
+// the button becomes «Hide details». Motion as on the filters: the card's height follows (motion.duration.slow, easing
+// move, the card clips what is not in yet); opening, the details fade in rising by space.component.gap.md (easing
+// enter); closing, they fade out (motion.duration.fast, easing exit) while the card shrinks, and are hidden at the end.
+// The price block moves with them (FLIP): open, it sticks under the filters — when the card's top is above the screen
+// it glides down there instead of jumping; closing, it lets go at once (data-closing) and glides back to the top of the
+// card. A press mid-way starts from where things are on screen. prefers-reduced-motion — the details just show or hide.
+const toggleDetails = (card, details, open) => {
+  const deal = card.querySelector('.pq2-offer__deal');
+  const ours = (el, id) => el.getAnimations().filter((a) => a.id === id);
+  const from = card.getBoundingClientRect().height, dealFrom = deal.getBoundingClientRect().top;
+  ours(card, 'details-height').forEach((a) => a.cancel());
+  ours(deal, 'details-deal').forEach((a) => a.cancel());
+  details.getAnimations().forEach((a) => a.cancel());
+  card.toggleAttribute('data-closing', !open);
+  details.hidden = !open;
+  const to = card.getBoundingClientRect().height;
+  details.hidden = false;
+  if (reduceMotion.matches) { card.removeAttribute('data-closing'); details.hidden = !open; return; }
+  const slow = msOf('--motion-duration-slow'), move = token('--motion-easing-move');
+  const dy = dealFrom - deal.getBoundingClientRect().top;
+  if (Math.round(dy)) deal.animate({ translate: [`0 ${dy}px`, '0 0'] }, { duration: slow, easing: move }).id = 'details-deal';
+  card.style.overflowY = 'clip';
+  const grow = card.animate({ height: [`${from}px`, `${to}px`] }, { duration: slow, easing: move });
+  grow.id = 'details-height';
+  if (open) details.animate({ opacity: [0, 1], translate: [`0 ${token('--space-component-gap-md')}`, '0 0'] }, { duration: slow, easing: token('--motion-easing-enter') });
+  else details.animate({ opacity: [getComputedStyle(details).opacity, 0] }, { duration: msOf('--motion-duration-fast'), easing: token('--motion-easing-exit'), fill: 'forwards' });
+  grow.onfinish = () => {
+    card.style.overflowY = '';
+    if (!open) { details.hidden = true; card.removeAttribute('data-closing'); details.getAnimations().forEach((a) => a.cancel()); }
+  };
+  grow.oncancel = () => { if (!ours(card, 'details-height').length) card.style.overflowY = ''; };
+};
 document.addEventListener('click', (event) => {
   const button = event.target.closest('.offer__why > .button');
   if (!button) return;
   const open = button.getAttribute('aria-expanded') !== 'true';
   button.setAttribute('aria-expanded', open);
-  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  toggleDetails(button.closest('.offer'), document.getElementById(button.getAttribute('aria-controls')), open);
   button.querySelector('.button__label').textContent = open ? 'Hide details' : 'See full details';
   const icon = button.querySelector('.icon');
   icon.classList.toggle('icon--expand-less', open);

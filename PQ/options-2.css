@@ -242,10 +242,12 @@ body { background: var(--color-bg-canvas-default); }
 .pq2-offer .offer__main { grid-area: main; }
 /* The price column: 200 wide (Figma). The airline's price, the saving in positive, the price in headline.md. */
 .pq2-offer .offer__aside { grid-area: aside; grid-template-columns: var(--size-container-width-200); align-content: stretch; }
-.pq2-offer:has(> .pq2-offer__details:not([hidden])) .pq2-offer__deal {
+.pq2-offer:has(> .pq2-offer__details:not([hidden])) .pq2-offer__deal { align-self: start; }
+/* Closing (options-2.js, data-closing): the details are still fading out, but the price lets go of the sticky place at
+   once and glides back to the top of the card. */
+.pq2-offer:not([data-closing]):has(> .pq2-offer__details:not([hidden])) .pq2-offer__deal {
   position: sticky;
   top: var(--space-section-py-sm);
-  align-self: start;
 }
 .pq2-offer__deal { display: grid; align-content: space-between; gap: var(--space-component-gap-md); }
 .pq2-offer__airline-price {
