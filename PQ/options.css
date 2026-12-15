@@ -249,8 +249,8 @@
   border-radius: var(--shape-icon-container-sm);
   background: var(--color-bg-surface-default);
 }
-/* The logo files are the 124 × 124 boxes of Figma (BCDS – Token Studio – Beta, Airline logos Marketing, node 1433:35269)
-   without their white background: the mark keeps its place in the box at any size. */
+/* The logo files are the 124 × 124 boxes of Figma (BCDS – Token Studio – Beta, Airline logos XL, node 2172:62) with a
+   transparent background: the mark nearly fills the box (a minimal safe area), so it reads large at any size. */
 .offer__logo img { display: block; width: 100%; height: 100%; }
 /* No logo yet: the airline code in the same box. */
 .offer__logo--code {

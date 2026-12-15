@@ -334,7 +334,8 @@ body { background: var(--color-bg-canvas-default); }
   letter-spacing: var(--typography-body-sm-letter-spacing);
 }
 /* The airline's logo: 32 on color.bg.surface.subtle (Figma: 36 — no such size). */
-.pq2-step__logo { display: flex; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--shape-icon-container-sm); background: var(--color-bg-surface-subtle); }
+/* The XL logos nearly fill their box (Figma: Airline logos XL, node 2172:62), so the gray plate keeps a gap around them. */
+.pq2-step__logo { display: flex; width: var(--size-icon-lg); height: var(--size-icon-lg); padding: var(--space-component-px-2xs); border-radius: var(--shape-icon-container-sm); background: var(--color-bg-surface-subtle); }
 .pq2-step__logo img { display: block; width: 100%; height: 100%; }
 @media (forced-colors: active) {
   .pq2-step__marker::after, .pq2-step__icon { border-color: CanvasText; }
