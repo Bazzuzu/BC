@@ -340,3 +340,48 @@
 }
 /* A narrow cell shrinks a wide logo (BBB) instead of letting it out. */
 :is([data-breakpoint="tablet"], [data-breakpoint="mobile"]) .trust--videos .trust__badge img { max-width: 100%; object-fit: contain; }
+
+/* Trust v2 (.trust--v2 on .trust--videos, #262; Figma: BCDS – Token Studio – Beta, Trust, Size=LG - in progress
+   Mode=Dark, node 2177:2121) — the second version of the section with video cards, to compare on Home B (Home A keeps
+   the first). Desktop only; narrower — the layout of the first version. What changes:
+   — the background: over color.bg.section.inverse.default a gradient from color.bg.section.transparent to
+     color.bg.surface.positive towards the bottom right corner (in Figma 159° from 14%: no token for an angle or a stop —
+     keywords instead, the owner's choice);
+   — the reviews without a title: the date, the stars and Verified, the text, the author;
+   — the video cards square: size.container.height.400; their row reaches the edges of the section (the neighbours show
+     in its side padding), three cards on the content grid — the middle card opens in the middle (video-card.js,
+     data-video-start="card");
+   — «Accredited, Registered and Rated» — centered, typography.title.lg (the heading group sm) color.text.inverse.secondary,
+     without the text under it; the accreditation cells centered;
+   — «As Featured In» — color.text.inverse.disabled.
+   The section is a grid of three columns: the side padding (space.section.px.md and more), the content (up to
+   size.content.max-width) and the other padding; the rows stand in the content column, the video row spans all three.
+   Markup — the first version with: <section class="section section--inverse trust trust--videos trust--v2" …>;
+     a review: <div class="heading-group heading-group--xs heading-group--inverse"><p class="heading-group__text">…</p></div>
+       instead of the hgroup with a title;
+     <ul class="trust__videos" aria-label="Video reviews" data-video-start="card">;
+     <hgroup class="heading-group heading-group--sm heading-group--center heading-group--inverse trust__badges-title">
+       <h3 class="heading-group__title">Accredited, Registered and Rated</h3></hgroup>. */
+.section.trust--v2 {
+  background-image: linear-gradient(to bottom right, var(--color-bg-section-transparent), var(--color-bg-surface-positive));
+}
+.trust--v2 { padding-inline: 0; }
+.trust--v2 .trust__inner {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--space-section-px-md), 1fr)
+    [content-start] minmax(0, var(--size-content-max-width))
+    [content-end] minmax(var(--space-section-px-md), 1fr) [full-end];
+  gap: var(--space-section-gap-md) 0;
+  max-width: none;
+}
+.trust--v2 .trust__inner > * { grid-column: content; }
+/* The row to the edges of the section — desktop only; narrower it stays in the content column, as in the first version. */
+[data-breakpoint="desktop"] .trust--v2 .trust__inner > .trust__videos { grid-column: full; justify-content: safe center; }
+.trust--v2 .video-card { height: var(--size-container-height-400); }
+
+.trust--v2 .trust__badges-title .heading-group__title { color: var(--color-text-inverse-secondary); }
+.trust--v2 .trust__badge { align-items: center; text-align: center; }
+.trust--v2 .trust__badge .heading-group { align-items: center; }
+.trust--v2 .trust__badge-link { margin-inline: auto; }
+.trust--v2.section--inverse .trust__featured-title { color: var(--color-text-inverse-disabled); }

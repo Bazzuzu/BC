@@ -3,7 +3,7 @@
    heading group md, --inverse), at the bottom the words they said (typography.body.lg) in «» (#196, in the text). The whole card is one button
    that opens the video in a dialog; on hover and on keyboard focus the scrim gets lighter
    (color.bg.scrim.dark.subtle) and the play icon (play-circle, size.icon.2xl, color.icon.inverse.primary) shows in
-   the middle. Size: size.container.width.400 × size.container.height.480 (at least size.container.width.240 wide),
+   the middle; the same look without the pointer — .is-highlighted (#263, the middle card of a Trust v2 row). Size: size.container.width.400 × size.container.height.480 (at least size.container.width.240 wide),
    padding space.component.py.xl / px.xl, corners shape.card.
    Markup: <li class="video-card">
              <span class="video-card__media" aria-hidden="true"><img src="…" alt="" loading="lazy"></span>
@@ -18,8 +18,11 @@
              <iframe class="video-dialog__player" title="Video" allow="autoplay; …" allowfullscreen></iframe>
            </dialog>
    video-card.js puts the video of the card into the player — youtube-nocookie.com, from data-start, playing — and
-   takes it out when the dialog closes, so it stops. The photo turning into a few seconds of video on hover — later
-   (BACKLOG.md). Semantic tokens only (#82). */
+   takes it out when the dialog closes, so it stops. A clip on hover (#265): <video class="video-card__clip"
+   src="videos/….mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+   after the photo in .video-card__media — it plays, muted, while the pointer is over the card or the keyboard focus
+   is on it (video-card.js), and fades in over the photo (motion.duration.normal); not on touch and not with
+   prefers-reduced-motion. Semantic tokens only (#82). */
 
 .video-card {
   position: relative;
@@ -45,6 +48,17 @@
   overflow: hidden;
 }
 .video-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A clip on hover (#265): over the photo, under the scrim; shows once it plays (video-card.js). */
+.video-card__clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-move);
+}
+.video-card:not(.is-playing) .video-card__clip { opacity: 0; }
 .video-card__media::after {
   content: "";
   position: absolute;
@@ -52,7 +66,7 @@
   background: var(--color-bg-scrim-dark-default);
   transition: background-color var(--motion-duration-fast) var(--motion-easing-move);
 }
-.video-card:has(.video-card__play:is(:hover, :focus-visible)) .video-card__media::after {
+.video-card:is(:has(.video-card__play:is(:hover, :focus-visible)), .is-highlighted) .video-card__media::after {
   background: var(--color-bg-scrim-dark-subtle);
 }
 .video-card__heading, .video-card__quote { position: relative; }
@@ -91,7 +105,17 @@
   height: var(--size-icon-2xl);
   transition: opacity var(--motion-duration-fast) var(--motion-easing-move);
 }
-.video-card__play:not(:hover, :focus-visible) .video-card__icon { opacity: 0; }
+.video-card:not(.is-highlighted) .video-card__play:not(:hover, :focus-visible) .video-card__icon { opacity: 0; }
+/* Highlighted (#263; Figma: Cite Hover or Highlighted) — the card in the middle of a Trust v2 row looks hovered without
+   the pointer: the lighter scrim and the play icon tell that it plays a video. video-card.js moves .is-highlighted to
+   the card nearest the middle of the row as it scrolls. The pointer or the keyboard focus on another card of the row
+   takes the look over: one card at a time looks active. */
+.trust__videos:has(.video-card__play:is(:hover, :focus-visible))
+  .video-card.is-highlighted:not(:has(.video-card__play:is(:hover, :focus-visible))) .video-card__media::after {
+  background: var(--color-bg-scrim-dark-default);
+}
+.trust__videos:has(.video-card__play:is(:hover, :focus-visible))
+  .video-card.is-highlighted .video-card__play:not(:hover, :focus-visible) .video-card__icon { opacity: 0; }
 
 /* The video dialog: the shared modal (#102), as wide as the content allows; the player 16:9 under a header with the
    name and the close button. A low window makes the player lower — YouTube letterboxes the video. */
@@ -127,7 +151,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-card__media::after, .video-card__icon { transition: none; }
+  .video-card__media::after, .video-card__icon, .video-card__clip { transition: none; }
 }
 
 /* Accessibility: forced colors drop the scrim — the card gets a border, the play icon a system color. */
