@@ -66,7 +66,7 @@
 /* Steps on a timeline (.how-we-work--timeline, #197; Figma: BC Offline – Home page, Info section, node 9102:11601) —
    another layout of the same section: the heading group lg and four steps in equal columns
    (space.container.gap.lg apart, each from size.container.width.240). A step, parts space.component.gap.xl apart:
-   the photo (size.container.height.240, shape.image.sm, object-fit: cover), the marker — the number in a box
+   the photo (3:2 — size.media.3x2, #273; shape.image.xs, #274; object-fit: cover), the marker — the number in a box
    (typography.title.lg color.text.inverse.primary on color.bg.surface.inverse.default, space.component.px.xs around,
    shape.icon-container.sm) and the line after it (size.border.default color.border.default, space.container.gap.md
    from the box, to the end of the column) — and the heading group sm. The line runs on past the first and the last
@@ -105,8 +105,8 @@
 .how-we-work__step-photo {
   display: block;
   width: 100%;
-  height: var(--size-container-height-240);
-  border-radius: var(--shape-image-sm);
+  aspect-ratio: var(--size-media-3x2);
+  border-radius: var(--shape-image-xs);
   object-fit: cover;
 }
 .how-we-work__marker {
@@ -161,19 +161,18 @@
 
 /* Tablet and mobile (#213; Figma: Sections — How we work, Info section — Duo, node 1999:5653; Info section — Tablet,
    node 2031:38277; Info section — Mobile, node 2003:7460). 720–1199: the same row, tighter — four equal columns
-   space.container.gap.md apart (no minimum), the photos size.container.height.160. */
+   space.container.gap.md apart (no minimum), the photos 3:2 as on desktop. */
 :is([data-tablet="md"], [data-tablet="lg"]) .how-we-work__steps {
   min-width: 0;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-container-gap-md);
 }
-:is([data-tablet="md"], [data-tablet="lg"]) .how-we-work__step-photo { height: var(--size-container-height-160); }
 
 /* Below 720: the steps one under another, space.container.gap.md apart. A step: on the left the marker — the number
    and under it, space.container.gap.md lower, a line down to the end of the step; on the right,
    space.component.gap.md away, the heading group (space.component.py.xs lower, to the middle of the number) and the
-   photo under it (space.component.gap.md): on tablet up to size.container.width.480 × size.container.height.240, on
-   mobile as wide as the column × size.container.height.160. No lines past the first and the last step. The markup
+   photo under it (space.component.gap.md), 3:2: on tablet up to size.container.width.480 wide, on mobile as wide as
+   the column. No lines past the first and the last step. The markup
    keeps its order (photo, marker, heading): the grid places them. */
 :is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__steps {
   min-width: 0;
@@ -194,7 +193,6 @@
 }
 :is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__step-photo { grid-area: photo; }
 [data-tablet="sm"] .how-we-work__step-photo { max-width: var(--size-container-width-480); }
-[data-breakpoint="mobile"] .how-we-work__step-photo { height: var(--size-container-height-160); }
 :is([data-tablet="sm"], [data-breakpoint="mobile"]) .how-we-work__marker {
   grid-area: marker;
   flex-direction: column;

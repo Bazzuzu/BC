@@ -289,6 +289,7 @@
   --shape-container-default: var(--radius-0);
   --shape-container-inset: var(--radius-24);
   --shape-container-flush: var(--radius-40);
+  --shape-image-xs: var(--radius-8);
   --shape-image-sm: var(--radius-16);
   --shape-image-lg: var(--radius-24);
   --shape-icon-container-sm: var(--radius-8);
