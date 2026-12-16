@@ -10,7 +10,7 @@
 // (#258). Paying is a mock: no card data leaves the page (page.js stops every form). Events are delegated: pages are inserted
 // into index.html.
 
-import { showError } from './contact-form.js';
+import { showError } from './contact-form.js?v=5735da57';
 
 const MESSAGES = {
   'recipient-name': 'Enter the recipient’s name',

@@ -3,8 +3,8 @@
 // error; typing a valid value removes the error. Only the fields on screen are checked — the fields of an unchecked
 // option are hidden and do not hold the form back. A valid form goes on to data-next (below).
 
-import { showError } from '../components/contact-form.js';
-import { digitsOf, isAmex, templateOf, reformat } from '../components/gift-form.js';
+import { showError } from '../components/contact-form.js?v=5735da57';
+import { digitsOf, isAmex, templateOf, reformat } from '../components/gift-form.js?v=f2a66960';
 
 const MESSAGES = {
   email: 'Enter an email like name@example.com',

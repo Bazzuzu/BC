@@ -5,8 +5,8 @@
 // move between options, ↑ from the first returns to the search. Data is a mock: the departure comes from the location
 // (New York in the sandbox), recent lists live in memory.
 
-import { setPlace } from './route.js';
-import { resize } from './modal.js';
+import { setPlace } from './route.js?v=c7837602';
+import { resize } from './modal.js?v=5f07106c';
 
 const ALL = 'City, All Airports';
 const PLACES = [

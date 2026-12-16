@@ -393,7 +393,10 @@
   align-items: center;
   padding-block: var(--space-container-py-md);
 }
-[data-breakpoint="desktop"] .trust--v2 .trust__featured-title { grid-column: title; }
+/* The title — by the left edge of its cell (#269, Figma: Trust badges, node 2191:9346); Figma mutes the whole row
+   (state.opacity.muted): the logos are muted each on its own (hover lifts one, #246), the title here. */
+[data-breakpoint="desktop"] .trust--v2 .trust__featured-title { grid-column: title; text-align: left; }
+.trust--v2 .trust__featured-title { opacity: var(--state-opacity-muted); }
 [data-breakpoint="desktop"] .trust--v2 .trust__press { grid-column: logos; min-width: 0; }
 .trust--v2 .trust__badge { align-items: center; text-align: center; }
 .trust--v2 .trust__badge .heading-group { align-items: center; }

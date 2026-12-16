@@ -7,26 +7,26 @@
   <title>Business Class — Checkout on one page (test)</title>
   <!-- A draft test page (#256): the second version of the checkout — steps 1–4 (#252–#255) on one page, one form,
        the price column sticky; http://127.0.0.1:8000/checkout-onepage. Desktop. -->
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="icons/icons.css">
-  <link rel="stylesheet" href="components/button.css">
-  <link rel="stylesheet" href="components/dropdown.css">
-  <link rel="stylesheet" href="components/menu.css">
-  <link rel="stylesheet" href="components/modal.css">
-  <link rel="stylesheet" href="components/input.css">
-  <link rel="stylesheet" href="components/phone.css">
-  <link rel="stylesheet" href="components/tag.css">
-  <link rel="stylesheet" href="components/choice.css">
-  <link rel="stylesheet" href="components/heading-group.css">
-  <link rel="stylesheet" href="sections/section.css">
-  <link rel="stylesheet" href="sections/checkout.css">
+  <link rel="stylesheet" href="tokens.css?v=c8c0a03d">
+  <link rel="stylesheet" href="base.css?v=2c80b7f7">
+  <link rel="stylesheet" href="icons/icons.css?v=e28727e4">
+  <link rel="stylesheet" href="components/button.css?v=951f1663">
+  <link rel="stylesheet" href="components/dropdown.css?v=e7f76508">
+  <link rel="stylesheet" href="components/menu.css?v=a7dd5dc7">
+  <link rel="stylesheet" href="components/modal.css?v=fa633cc3">
+  <link rel="stylesheet" href="components/input.css?v=56686dcd">
+  <link rel="stylesheet" href="components/phone.css?v=d7b32877">
+  <link rel="stylesheet" href="components/tag.css?v=7318efd5">
+  <link rel="stylesheet" href="components/choice.css?v=b993df4f">
+  <link rel="stylesheet" href="components/heading-group.css?v=822a2810">
+  <link rel="stylesheet" href="sections/section.css?v=8c3de4bb">
+  <link rel="stylesheet" href="sections/checkout.css?v=ce3881b6">
 </head>
 <body>
 
 <header class="section section--brand checkout-header">
   <div class="checkout-header__inner">
-    <a class="checkout-header__logo" href="../Home-Page"><img src="images/logo-business-class.svg" alt="Business Class"></a>
+    <a class="checkout-header__logo" href="../Home-Page"><img src="images/logo-business-class.svg?v=910585ae" alt="Business Class"></a>
     <button class="dropdown dropdown--phone dropdown--inverse" type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="dropdown-call"><span class="dropdown__label"><span class="dropdown__caption">24/7 Phone Deals</span> <span class="dropdown__value">+1 888-315-7838</span></span><span class="dropdown__divider" aria-hidden="true"></span><span class="dropdown__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
   </div>
 </header>
@@ -55,7 +55,7 @@
             <div class="input phone" data-country="US">
               <label class="input__label" for="contact-phone">Phone number<span aria-hidden="true">*</span></label>
               <div class="input__field">
-                <button class="phone__country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: United States, +1" popovertarget="phone-countries" data-value="US"><img class="phone__flag" src="flags/us.svg" alt=""><span class="phone__code">+1</span><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
+                <button class="phone__country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code: United States, +1" popovertarget="phone-countries" data-value="US"><img class="phone__flag" src="flags/us.svg?v=727d0c82" alt=""><span class="phone__code">+1</span><span class="input__icon icon icon--arrow-drop-down" aria-hidden="true"></span></button>
                 <span class="phone__divider" aria-hidden="true"></span>
                 <input class="input__control phone__number" type="tel" id="contact-phone" name="phone" autocomplete="tel-national" placeholder="XXX XXX XXXX" required>
               </div>
@@ -182,12 +182,12 @@
               
             </div>
             <div class="checkout-plan">
-              <label class="checkout-plan__head" for="pay-card"><input id="pay-card" type="radio" name="payment" value="pay-card" checked aria-labelledby="pay-card-name"><span class="checkout-pay__name"><span id="pay-card-name">Credit card</span></span><span class="checkout-pay__logos" role="img" aria-label="Mastercard, American Express, Visa, Discover"><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-visa.svg" alt=""><img src="images/payment-discover.svg" alt=""></span></label>
+              <label class="checkout-plan__head" for="pay-card"><input id="pay-card" type="radio" name="payment" value="pay-card" checked aria-labelledby="pay-card-name"><span class="checkout-pay__name"><span id="pay-card-name">Credit card</span></span><span class="checkout-pay__logos" role="img" aria-label="Mastercard, American Express, Visa, Discover"><img src="images/payment-mastercard.svg?v=9589ea43" alt=""><img src="images/payment-amex.svg?v=00f7f8c6" alt=""><img src="images/payment-visa.svg?v=d1ed0c15" alt=""><img src="images/payment-discover.svg?v=fcf296c9" alt=""></span></label>
               <div class="checkout-pay__panel"><p class="checkout-secure"><span class="icon icon--verified-user" aria-hidden="true"></span>Payments are secure and encrypted.</p>
               <div class="checkout-group" role="group" aria-labelledby="card-details-title">
                 <h3 class="checkout-group__title checkout-group__title--sm" id="card-details-title">Card details</h3>
                 <div class="checkout-stack">
-                  <div class="input checkout-card-number"><label class="input__label" for="card-number">Card number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-number" type="text" name="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required><span class="input__images" role="img" aria-label="Visa, Mastercard, American Express, Discover"><img src="images/payment-visa.svg" alt="" data-brand="visa"><img src="images/payment-mastercard.svg" alt="" data-brand="mastercard"><img src="images/payment-amex.svg" alt="" data-brand="amex"><img src="images/payment-discover.svg" alt="" data-brand="discover"></span></div></div>
+                  <div class="input checkout-card-number"><label class="input__label" for="card-number">Card number<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-number" type="text" name="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required><span class="input__images" role="img" aria-label="Visa, Mastercard, American Express, Discover"><img src="images/payment-visa.svg?v=d1ed0c15" alt="" data-brand="visa"><img src="images/payment-mastercard.svg?v=9589ea43" alt="" data-brand="mastercard"><img src="images/payment-amex.svg?v=00f7f8c6" alt="" data-brand="amex"><img src="images/payment-discover.svg?v=fcf296c9" alt="" data-brand="discover"></span></div></div>
                   <div class="checkout-fields">
                     <div class="input"><label class="input__label" for="card-expiry">Expiration date<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-expiry" type="text" name="card-expiry" autocomplete="cc-exp" placeholder="MM / YY" inputmode="numeric" required></div></div>
                     <div class="input"><label class="input__label" for="card-csc">Security code<span aria-hidden="true">*</span></label><div class="input__field"><input class="input__control" id="card-csc" type="text" name="card-csc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" required><span class="input__icon icon icon--cvc" aria-hidden="true"></span></div></div>
@@ -250,14 +250,14 @@
       <section class="price-summary__block" aria-labelledby="customers-title">
         <h2 class="price-summary__block-title" id="customers-title">Customers love us!</h2>
         <p>Over <strong>70K+</strong> satisfied travelers</p>
-        <p class="price-summary__rating"><img src="images/trustpilot-logo-on-light.svg" alt="Trustpilot"><span class="price-summary__stars" role="img" aria-label="Rated 5 out of 5"><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""><img src="images/trustpilot-star.svg" alt=""></span><span class="price-summary__score">4.8</span></p>
+        <p class="price-summary__rating"><img src="images/trustpilot-logo-on-light.svg?v=6c92414d" alt="Trustpilot"><span class="price-summary__stars" role="img" aria-label="Rated 5 out of 5"><img src="images/trustpilot-star.svg?v=2fdf884e" alt=""><img src="images/trustpilot-star.svg?v=2fdf884e" alt=""><img src="images/trustpilot-star.svg?v=2fdf884e" alt=""><img src="images/trustpilot-star.svg?v=2fdf884e" alt=""><img src="images/trustpilot-star.svg?v=2fdf884e" alt=""></span><span class="price-summary__score">4.8</span></p>
       </section>
 
       <ul class="price-summary__badges" aria-label="Accreditations">
-        <li><img src="images/badge-bbb-on-light.svg" alt="BBB A+ Accredited Business"></li>
-        <li><img src="images/badge-iatan-on-light.svg" alt="IATAN"></li>
-        <li><img src="images/badge-arc-on-light.svg" alt="ARC"></li>
-        <li><img src="images/badge-iata-on-light.svg" alt="IATA"></li>
+        <li><img src="images/badge-bbb-on-light.svg?v=9a69b346" alt="BBB A+ Accredited Business"></li>
+        <li><img src="images/badge-iatan-on-light.svg?v=f5a9724c" alt="IATAN"></li>
+        <li><img src="images/badge-arc-on-light.svg?v=a8cc32f1" alt="ARC"></li>
+        <li><img src="images/badge-iata-on-light.svg?v=86f51807" alt="IATA"></li>
       </ul>
     </aside>
   </div>
@@ -287,7 +287,7 @@
                   <p class="flight__duration">Flight duration: 23h 1m</p>
                 </div>
                 <div class="flight__airline">
-                  <img src="images/airline-american-airlines.svg" alt="">
+                  <img src="images/airline-american-airlines.svg?v=1366bbf9" alt="">
                   <p><span>American Airlines</span><span class="checkout-dot" aria-hidden="true">•</span><span>DA4107</span></p>
                   <p>Boeing 747</p>
                   <p class="flight__fare"><span>Business class</span><span class="checkout-dot" aria-hidden="true">•</span><span>1 checked bag</span></p>
@@ -316,7 +316,7 @@
                   <p class="flight__duration">Flight duration: 10h 49m</p>
                 </div>
                 <div class="flight__airline">
-                  <img src="images/airline-american-airlines.svg" alt="">
+                  <img src="images/airline-american-airlines.svg?v=1366bbf9" alt="">
                   <p><span>American Airlines</span><span class="checkout-dot" aria-hidden="true">•</span><span>DA4108</span></p>
                   <p>Boeing 747</p>
                   <p class="flight__fare"><span>Business class</span><span class="checkout-dot" aria-hidden="true">•</span><span>1 checked bag</span></p>
@@ -337,13 +337,13 @@
   </div>
 </dialog>
 
-  <script type="module" src="page.js"></script>
-  <script type="module" src="components/modality.js"></script>
-  <script type="module" src="components/modal.js"></script>
-  <script type="module" src="components/menu.js"></script>
-  <script type="module" src="components/dropdown.js"></script>
-  <script type="module" src="components/phone.js"></script>
-  <script type="module" src="components/choice.js"></script>
-  <script type="module" src="sections/checkout.js"></script>
+  <script type="module" src="page.js?v=201fb800"></script>
+  <script type="module" src="components/modality.js?v=c10ba01b"></script>
+  <script type="module" src="components/modal.js?v=5f07106c"></script>
+  <script type="module" src="components/menu.js?v=c25a3b9e"></script>
+  <script type="module" src="components/dropdown.js?v=6d9b61b9"></script>
+  <script type="module" src="components/phone.js?v=56c43451"></script>
+  <script type="module" src="components/choice.js?v=c9799a9a"></script>
+  <script type="module" src="sections/checkout.js?v=aed91f83"></script>
 </body>
 </html>
