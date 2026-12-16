@@ -66,6 +66,8 @@
 
 /* Material expand_less and expand_more, 16 px — an open and a closed question (Figma: Q & A item, node 262:10761; #149). */
 .icon--expand-less { -webkit-mask-image: url(expand-less.svg); mask-image: url(expand-less.svg); }
+/* Material settings, 24 px (#267): not from Figma — the Figma library has no settings icon yet. */
+.icon--settings { -webkit-mask-image: url(settings.svg); mask-image: url(settings.svg); }
 .icon--expand-more { -webkit-mask-image: url(expand-more.svg); mask-image: url(expand-more.svg); }
 
 /* Chat, phone and mail, 32 px — ways to contact us (Figma: Contact us, node 262:11436; #151). */

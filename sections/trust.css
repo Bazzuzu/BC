@@ -351,17 +351,19 @@
    — the video cards square: size.container.height.400; their row reaches the edges of the section (the neighbours show
      in its side padding), three cards on the content grid — the middle card opens in the middle (video-card.js,
      data-video-start="card");
-   — «Accredited, Registered and Rated» — centered, typography.title.lg (the heading group sm) color.text.inverse.secondary,
-     without the text under it; the accreditation cells centered;
-   — «As Featured In» — color.text.inverse.disabled.
+   — the rows (#266; Figma of 2026-12-16): the heading and the rating, the reviews, «As Featured In», the video cards,
+     the accreditations — no lines between them; «As Featured In» is one row (.trust__featured): on desktop the title
+     in the first of six equal cells, the five media logos (no Benzinga) in the others, space.container.py.md above and
+     below; narrower — the title over the logos, as in the first version; the title color.text.inverse.disabled;
+   — the accreditations without a title over them (the names of the cells — h3), the cells centered.
    The section is a grid of three columns: the side padding (space.section.px.md and more), the content (up to
    size.content.max-width) and the other padding; the rows stand in the content column, the video row spans all three.
    Markup — the first version with: <section class="section section--inverse trust trust--videos trust--v2" …>;
      a review: <div class="heading-group heading-group--xs heading-group--inverse"><p class="heading-group__text">…</p></div>
        instead of the hgroup with a title;
-     <ul class="trust__videos" aria-label="Video reviews" data-video-start="card">;
-     <hgroup class="heading-group heading-group--sm heading-group--center heading-group--inverse trust__badges-title">
-       <h3 class="heading-group__title">Accredited, Registered and Rated</h3></hgroup>. */
+     after the reviews <div class="trust__featured"> the title h3 and the marquee of the media logos </div>, then
+     <ul class="trust__videos" aria-label="Video reviews" data-video-start="card">, then the accreditations; no
+     <hr class="trust__divider">, no title over the accreditations. */
 .section.trust--v2 {
   background-image: linear-gradient(to bottom right, var(--color-bg-section-transparent), var(--color-bg-surface-positive));
 }
@@ -380,8 +382,130 @@
 [data-breakpoint="desktop"] .trust--v2 .trust__inner > .trust__videos { grid-column: full; justify-content: safe center; }
 .trust--v2 .video-card { height: var(--size-container-height-400); }
 
-.trust--v2 .trust__badges-title .heading-group__title { color: var(--color-text-inverse-secondary); }
+/* «As Featured In» (#266): one row on desktop — the title in the first of six equal cells, the logos in the five
+   others (the marquee lays them out in equal cells while they fit, #211); narrower the title and the logos are rows of
+   the section, as in the first version. */
+.trust--v2 .trust__featured { display: contents; }
+.trust--v2 .trust__featured > * { grid-column: content; }
+[data-breakpoint="desktop"] .trust--v2 .trust__featured {
+  display: grid;
+  grid-template-columns: [title-start] 1fr [title-end logos-start] 1fr 1fr 1fr 1fr 1fr [logos-end];
+  align-items: center;
+  padding-block: var(--space-container-py-md);
+}
+[data-breakpoint="desktop"] .trust--v2 .trust__featured-title { grid-column: title; }
+[data-breakpoint="desktop"] .trust--v2 .trust__press { grid-column: logos; min-width: 0; }
 .trust--v2 .trust__badge { align-items: center; text-align: center; }
 .trust--v2 .trust__badge .heading-group { align-items: center; }
 .trust--v2 .trust__badge-link { margin-inline: auto; }
 .trust--v2.section--inverse .trust__featured-title { color: var(--color-text-inverse-disabled); }
+
+/* Row settings (#267, trust-settings.js) — a presentation tool of Trust v2, not a part of the site: the settings button
+   (icon-inverse sm, icon settings) in the top right corner of the section, space.component.py.md / px.md from it,
+   shows while the pointer is over the section, the keyboard focus is in it or the panel is open (over
+   motion.duration.normal); the panel under it (space.component.gap.sm), over the rows (layer.dropdown):
+   color.bg.surface.default, shape.card, elevation.md, size.container.width.320, padding space.component.py.md / px.md,
+   parts space.component.gap.md apart. A row: the drag handle (menu, size.icon.sm, color.icon.tertiary), the checkbox
+   and the name (typography.label.lg), up and down (icon-ghost sm); a hidden row — the name color.text.tertiary; the
+   dragged one — color.bg.surface.subtle at state.opacity.muted. A hidden row of the section — display: none. */
+.trust--v2 { position: relative; }
+.trust.trust--v2 .trust__inner > [hidden] { display: none; }
+.trust-settings {
+  position: absolute;
+  top: var(--space-component-py-md);
+  right: var(--space-component-px-md);
+  z-index: var(--layer-dropdown);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-component-gap-sm);
+  opacity: 0;
+  transition: opacity var(--motion-duration-normal) var(--motion-easing-move);
+}
+.trust--v2:is(:hover, :focus-within) .trust-settings,
+.trust-settings:has([aria-expanded="true"]) { opacity: 100%; }
+.trust-settings__toggle:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-inverse-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.trust-settings__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-md);
+  box-sizing: border-box;
+  width: var(--size-container-width-320);
+  padding: var(--space-component-py-md) var(--space-component-px-md);
+  border-radius: var(--shape-card);
+  background: var(--color-bg-surface-default);
+  box-shadow: var(--elevation-md);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+.trust-settings__panel[hidden] { display: none; }
+.trust-settings__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-component-gap-md); }
+.trust-settings__title {
+  margin: 0;
+  font-family: var(--typography-title-md-font-family);
+  font-size: var(--typography-title-md-font-size);
+  font-weight: var(--typography-title-md-font-weight);
+  line-height: var(--typography-title-md-line-height);
+  letter-spacing: var(--typography-title-md-letter-spacing);
+}
+.trust-settings__note, .trust-settings__status {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-size: var(--typography-body-sm-font-size);
+  font-weight: var(--typography-body-sm-font-weight);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+.trust-settings__status:empty { display: none; }
+.trust-settings__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-component-gap-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trust-settings__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-component-gap-sm);
+  min-height: var(--size-touch-target-min);
+  padding-inline: var(--space-component-px-xs);
+  border-radius: var(--shape-menu-item);
+  cursor: grab;
+}
+.trust-settings__item.is-dragging { background: var(--color-bg-surface-subtle); opacity: var(--state-opacity-muted); }
+.trust-settings__handle { width: var(--size-icon-sm); height: var(--size-icon-sm); background-color: var(--color-icon-tertiary); }
+.trust-settings__item input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-bg-action-primary-default);
+  cursor: pointer;
+}
+.trust-settings__item input:focus-visible {
+  outline: var(--size-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-ring-offset);
+}
+.trust-settings__item label {
+  flex: auto;
+  min-width: 0;
+  cursor: pointer;
+  font-family: var(--typography-label-lg-font-family);
+  font-size: var(--typography-label-lg-font-size);
+  font-weight: var(--typography-label-lg-font-weight);
+  line-height: var(--typography-label-lg-line-height);
+  letter-spacing: var(--typography-label-lg-letter-spacing);
+}
+.trust-settings__item.is-hidden label { color: var(--color-text-tertiary); }
+.trust-settings__foot { display: flex; justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) {
+  .trust-settings { transition: none; }
+}
+@media (forced-colors: active) {
+  .trust-settings__panel { border: var(--size-border-default) solid CanvasText; }
+  .trust-settings__handle { forced-color-adjust: none; background-color: GrayText; }
+}

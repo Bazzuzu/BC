@@ -100,7 +100,12 @@ function center(row) {
   }
 }
 // A row with a width is centered at once; a hidden one (a closed tab) — when it gets its width.
-const sized = new ResizeObserver((entries) => entries.forEach(({ target }) => { center(target); highlight(target); }));
+// A row hidden and shown again (the Trust v2 row settings, #267) has lost its scroll: it is centered again.
+const sized = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+  if (!target.clientWidth) centered.delete(target);
+  center(target);
+  highlight(target);
+}));
 // The row goes round (#196): near an end, the card at the other end moves over to it, and the scroll shifts by one
 // card, so nothing jumps on screen — after the sixth actor comes the first, before the first the sixth. Cards move,
 // they are not copied: every card stays one button with its own name. A row too short to scroll past a card at
@@ -154,6 +159,9 @@ document.addEventListener('scroll', (event) => {
 }, true);
 
 const setUp = () => document.querySelectorAll('.trust__videos').forEach((row) => {
+  // A row moved in the section (the Trust v2 row settings, #267) loses its scroll: back to the start, which the round
+  // row never reaches by itself — center it again.
+  if (centered.has(row) && row.scrollLeft === 0 && row.scrollWidth > row.clientWidth) centered.delete(row);
   center(row);
   highlight(row);
   if (!centered.has(row) || row.dataset.videoStart === 'card') sized.observe(row);
