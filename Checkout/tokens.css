@@ -157,6 +157,10 @@
   --palette-bronze-65: #b3826a;
   --palette-bronze-70: #c79072;
   --palette-bronze-95: #f2ede9;
+  --palette-deep-purple-25: #161557;
+  --palette-deep-purple-40: #414076;
+  --palette-deep-purple-60: #7c7ca3;
+  --palette-deep-purple-70: #9b9bba;
   --palette-red-alpha-8: #e4323014;
   --palette-red-alpha-16: #e4323029;
   --palette-red-alpha-24: #e432303d;
@@ -426,6 +430,10 @@
   --color-bg-surface-strong: var(--palette-black-alpha-8);
   --color-bg-surface-accent: var(--palette-bronze-95);
   --color-bg-surface-positive: var(--palette-green-alpha-8);
+  --color-bg-surface-secondary-strong: var(--palette-deep-purple-25);
+  --color-bg-surface-secondary-default: var(--palette-deep-purple-40);
+  --color-bg-surface-secondary-subtle: var(--palette-deep-purple-60);
+  --color-bg-surface-secondary-subtlest: var(--palette-deep-purple-70);
   --color-bg-surface-inverse-default: var(--palette-black-alpha-88);
   --color-bg-surface-inverse-subtle: var(--palette-black-alpha-64);
   --color-bg-surface-light-subtle: var(--palette-white-alpha-16);
